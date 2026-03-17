@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 10 — Designing Web Pages</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #22283a;
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --accent6: #ec4899;
+    --bonus: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Syne', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.8;
+  }
+
+  header h1 {
+    font-family: var(--sans);
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #fff 30%, var(--accent1) 70%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2px;
+  }
+
+  header p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-family: var(--mono);
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color 0.3s;
+  }
+
+  .section:hover {
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    cursor: pointer;
+    background: var(--surface);
+    user-select: none;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-header::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent-color, var(--accent1));
+    transition: width 0.3s;
+  }
+
+  .section.open .section-header::before {
+    width: 4px;
+  }
+
+  .section-header:hover {
+    background: var(--surface2);
+  }
+
+  .section-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.3px;
+    flex: 1;
+  }
+
+  .section-count {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .chevron {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+  }
+
+  .section.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  /* BODY */
+  .section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--surface2);
+  }
+
+  .section.open .section-body {
+    max-height: 9999px;
+  }
+
+  .section-inner {
+    padding: 24px;
+  }
+
+  /* SUBSECTION */
+  .subsection {
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .subsection-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.02);
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .subsection-header:hover {
+    background: rgba(255,255,255,0.05);
+  }
+
+  .sub-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color, var(--accent1));
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .subsection-title {
+    font-weight: 600;
+    font-size: 13px;
+    flex: 1;
+    color: #cbd5e1;
+  }
+
+  .sub-chevron {
+    font-size: 10px;
+    color: var(--muted);
+    transition: transform 0.25s;
+  }
+
+  .subsection.open .sub-chevron { transform: rotate(180deg); }
+
+  .subsection-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .subsection.open .subsection-body {
+    max-height: 9999px;
+  }
+
+  .subsection-inner {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* CONTENT ELEMENTS */
+  .point {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 6px 0;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.6;
+  }
+
+  .point::before {
+    content: '›';
+    color: var(--accent-color, var(--accent1));
+    font-size: 16px;
+    margin-top: -1px;
+    flex-shrink: 0;
+  }
+
+  .point strong {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+    font-family: var(--mono);
+  }
+
+  .compare-table th {
+    background: rgba(255,255,255,0.05);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #94a3b8;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .compare-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-table tr:hover td {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .compare-table td:first-child {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  /* PILL TAGS */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: #94a3b8;
+  }
+
+  .tag.accent {
+    background: rgba(0,212,255,0.08);
+    border-color: rgba(0,212,255,0.2);
+    color: var(--accent1);
+  }
+
+  /* BONUS BOX */
+  .bonus-section {
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: 10px;
+    position: relative;
+  }
+
+  .bonus-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bonus);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bonus-label::before {
+    content: '★';
+    font-size: 10px;
+  }
+
+  .bonus-point {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 5px 0;
+    font-size: 12px;
+    color: rgba(245,158,11,0.75);
+    line-height: 1.6;
+  }
+
+  .bonus-point::before {
+    content: '◆';
+    font-size: 10px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    color: var(--bonus);
+    opacity: 0.7;
+  }
+
+  /* EXAM TIP */
+  .exam-tip {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: rgba(124,58,237,0.08);
+    border: 1px solid rgba(124,58,237,0.25);
+    border-radius: 10px;
+  }
+
+  .exam-tip-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+
+  .exam-tip p {
+    font-size: 12px;
+    color: rgba(167,139,250,0.8);
+    line-height: 1.6;
+  }
+
+  /* COLOUR WHEEL VISUAL */
+  .colour-scheme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .colour-card {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .colour-card h4 {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #e2e8f0;
+  }
+
+  .colour-card p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .colour-swatches {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+  }
+
+  /* SECTION COLOR THEMES */
+  .theme-cyan { --accent-color: #00d4ff; }
+  .theme-purple { --accent-color: #7c3aed; }
+  .theme-green { --accent-color: #10b981; }
+  .theme-amber { --accent-color: #f59e0b; }
+  .theme-red { --accent-color: #ef4444; }
+  .theme-pink { --accent-color: #ec4899; }
+  .theme-blue { --accent-color: #3b82f6; }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 12px 0;
+  }
+
+  /* EXPAND ALL TOGGLE */
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+
+  .ctrl-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 7px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .ctrl-btn:hover {
+    background: var(--surface2);
+    color: var(--text);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  /* SCROLL REVEAL */
+  .section {
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+  .section:nth-child(7) { animation-delay: 0.35s; }
+
+  @media (max-width: 640px) {
+    .colour-scheme-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 11px; }
+    .compare-table th, .compare-table td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <header>
+    <div class="header-tag">AS ICT · Unit 2 · Topic 10</div>
+    <h1>Designing Web Pages</h1>
+    <p>// interactive exam reference mind map — click any section to expand</p>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#00d4ff"></div> Syllabus Content</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Bonus / Industry Tips</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div> Exam Tips</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#475569"></div> Comparison</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleAll(false)">COLLAPSE ALL</button>
+    <button class="ctrl-btn" onclick="toggleAll(true)">EXPAND ALL</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 1. DESIGN TOOLS -->
+  <div class="section theme-cyan" id="s1">
+    <div class="section-header" onclick="toggleSection('s1')">
+      <div class="section-icon">🗺</div>
+      <div class="section-title">Design Tools & Planning</div>
+      <div class="section-count">4 tools</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+
+        <!-- COMPARISON TABLE -->
+        <div class="subsection theme-cyan">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Comparison: Wireframe vs Mock-up vs Style Guide vs Prototype</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <table class="compare-table">
+                <tr>
+                  <th>Tool</th>
+                  <th>What it shows</th>
+                  <th>Detail level</th>
+                  <th>Purpose</th>
+                </tr>
+                <tr>
+                  <td>Wireframe</td>
+                  <td>Layout only (structure, where elements go)</td>
+                  <td>Low — no colour, no real content</td>
+                  <td>Map the skeleton of a page</td>
+                </tr>
+                <tr>
+                  <td>Mock-up</td>
+                  <td>Realistic visual incl. fonts, colours, images</td>
+                  <td>High — looks like the finished site</td>
+                  <td>Show designers/clients what it will look like</td>
+                </tr>
+                <tr>
+                  <td>Style Guide</td>
+                  <td>Typography rules, colour codes, icon rules</td>
+                  <td>Reference document</td>
+                  <td>Ensure consistency across all pages</td>
+                </tr>
+                <tr>
+                  <td>Prototype</td>
+                  <td>Working digital model (clickable)</td>
+                  <td>Functional — not full code</td>
+                  <td>User testing before full build</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-cyan">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Wireframes</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">2D blueprint of the web page layout</div>
+              <div class="point">Shows <strong>where</strong> content goes — not style or colour</div>
+              <div class="point">Like architectural plans for a building</div>
+              <div class="point">Shows: header, nav bar, main content areas, footer placement</div>
+              <div class="point">Does <strong>NOT</strong> show: colour scheme, fonts, actual images</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-cyan">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Mock-ups</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Realistic representation of what the final page will look like</div>
+              <div class="point">Contains <strong>actual text</strong> (where known), real images, colours, fonts</div>
+              <div class="point">Helps designers check if colours and fonts work well together</div>
+              <div class="point">Usually created digitally</div>
+              <div class="point">More useful than wireframe for client approval</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-cyan">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Style Guides</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Defines ALL style formatting elements for a website</div>
+              <div class="point">Includes: text hierarchy (heading/subheading/body), font styles, sizes & colours</div>
+              <div class="point">Covers: bold/italics rules, table/list formatting, button & icon styles, image guidelines</div>
+              <div class="point">Ensures any developer can add a new page while keeping consistency</div>
+              <div class="point">Makes companies appear <strong>professional</strong> across all pages</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-cyan">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Prototyping</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Working digital model — first draft of the final website</div>
+              <div class="point">Shows how the website will <strong>function</strong> and how users will interact</div>
+              <div class="point">Allows user testing → feedback before full build</div>
+              <div class="point">Avoids wasting time on a full site that needs major changes</div>
+              <div class="point">Benefit: catch usability issues <strong>early and cheaply</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-section">
+          <div class="bonus-label">Industry Bonus Tips</div>
+          <div class="bonus-point">Tools like Figma, Adobe XD & Sketch combine wireframes, mock-ups & prototypes in one app</div>
+          <div class="bonus-point">Prototypes can be low-fidelity (sketched) or high-fidelity (interactive) — hi-fi prototypes in Figma are nearly indistinguishable from real sites</div>
+          <div class="bonus-point">Style guides in large companies (e.g. Google Material Design) are public and used industry-wide</div>
+          <div class="bonus-point">Version control systems (Git) are used alongside style guides so teams don't overwrite each other's work</div>
+        </div>
+
+        <div class="exam-tip">
+          <div class="exam-tip-label">⚡ Exam Tip</div>
+          <p>In the exam you may be given a wireframe AND style guide and asked to create a mock-up or prototype. Match every formatting detail carefully — marks are lost for inconsistencies.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 2. TYPOGRAPHY -->
+  <div class="section theme-green" id="s2">
+    <div class="section-header" onclick="toggleSection('s2')">
+      <div class="section-icon">🔤</div>
+      <div class="section-title">Web Typography & Web-Safe Fonts</div>
+      <div class="section-count">2 subtopics</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+
+        <div class="subsection theme-green">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">What are Web-Safe Fonts?</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Pre-installed on virtually all devices, so they <strong>always display correctly</strong></div>
+              <div class="point">User does not need to download anything extra</div>
+              <div class="point"><strong>Common web-safe fonts:</strong></div>
+              <div class="tags">
+                <span class="tag accent">Arial</span>
+                <span class="tag accent">Georgia</span>
+                <span class="tag accent">Courier New</span>
+                <span class="tag accent">Impact</span>
+                <span class="tag accent">Tahoma</span>
+                <span class="tag accent">Times New Roman</span>
+                <span class="tag accent">Verdana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-green">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Embedding Custom / Non-Standard Fonts</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">When a web-safe font is not sufficient, fonts can be <strong>embedded</strong></div>
+              <div class="point">A small file containing font data is embedded in the web page</div>
+              <div class="point">When a user loads the page, the font file is also downloaded automatically</div>
+              <div class="point">Example using Google Fonts (googleapis.com/css?family=Asap) with a &lt;link&gt; tag + CSS font-family rule</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-section">
+          <div class="bonus-label">Industry Bonus Tips</div>
+          <div class="bonus-point">Google Fonts & Adobe Fonts are the most widely used font embedding services — free for web use</div>
+          <div class="bonus-point">CSS @font-face lets you self-host fonts for full control and faster load times</div>
+          <div class="bonus-point">Variable fonts (one file, many weights/styles) are the modern standard — dramatically reduce page weight</div>
+          <div class="bonus-point">Font pairing matters: combine a display font (headings) with a readable font (body text) — avoid using more than 2-3 fonts on one site</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 3. DESIGN PRINCIPLES -->
+  <div class="section theme-purple" id="s3">
+    <div class="section-header" onclick="toggleSection('s3')">
+      <div class="section-icon">🎨</div>
+      <div class="section-title">Effective Design Principles</div>
+      <div class="section-count">3 key areas</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+
+        <div class="subsection theme-purple">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Visual Hierarchy</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Importance of how elements <strong>stand out</strong> from each other</div>
+              <div class="point">Good hierarchy = users instantly see the most important content first</div>
+              <div class="point">Poor hierarchy = user doesn't know where to look</div>
+              <div class="divider"></div>
+              <div class="point"><strong>How to create visual hierarchy:</strong></div>
+              <div class="point"><strong>Size</strong> — larger items attract more attention</div>
+              <div class="point"><strong>Colour</strong> — brighter or contrasting colours draw the eye</div>
+              <div class="point"><strong>Alignment</strong> — unexpected alignment makes items stand out</div>
+              <div class="point"><strong>Proximity</strong> — items higher or closer to important elements get noticed first</div>
+              <div class="point"><strong>White space</strong> — more space around an item increases its visual weight</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-purple">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Flow</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">The <strong>path</strong> a designer creates for the user to follow through the website</div>
+              <div class="point">Critical for e-commerce: every step (choose colour → choose size → add to cart) must be obvious</div>
+              <div class="point">Designer must ensure each required action is in the expected order</div>
+              <div class="point">Bad flow = user gets confused, abandons task</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-purple">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Colour Theory</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Understanding how colours <strong>work together</strong>: complement, contrast, emotion</div>
+              <div class="point">Colour wheel created by Sir Isaac Newton — shows colour relationships</div>
+              <div class="divider"></div>
+              <div class="colour-scheme-grid">
+                <div class="colour-card">
+                  <h4>Complementary</h4>
+                  <p>Opposite on wheel. Create sharp contrast. Used to make items stand out.</p>
+                  <div class="colour-swatches">
+                    <div class="swatch" style="background:#f5c518"></div>
+                    <div class="swatch" style="background:#6b21a8"></div>
+                  </div>
+                  <p style="margin-top:6px;font-size:10px;color:#475569">e.g. Yellow + Purple</p>
+                </div>
+                <div class="colour-card">
+                  <h4>Analogous</h4>
+                  <p>Side-by-side on wheel. Blend well. Create a pleasing, harmonious effect. Normally 3 colours.</p>
+                  <div class="colour-swatches">
+                    <div class="swatch" style="background:#ef4444"></div>
+                    <div class="swatch" style="background:#7c3aed"></div>
+                    <div class="swatch" style="background:#4c1d95"></div>
+                  </div>
+                  <p style="margin-top:6px;font-size:10px;color:#475569">e.g. Red, Mid-purple, Dark purple</p>
+                </div>
+                <div class="colour-card">
+                  <h4>Triadic</h4>
+                  <p>Evenly spaced (120°) on wheel. Similar to complementary — all quite different, high contrast.</p>
+                  <div class="colour-swatches">
+                    <div class="swatch" style="background:#eab308"></div>
+                    <div class="swatch" style="background:#3b82f6"></div>
+                    <div class="swatch" style="background:#ef4444"></div>
+                  </div>
+                  <p style="margin-top:6px;font-size:10px;color:#475569">e.g. Yellow, Blue, Red</p>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="point"><strong>Colour emotions:</strong> Red = danger/urgent · Yellow = happy · Green = calm · Blue = trust</div>
+              <div class="point"><strong>Contrast rule (W3C):</strong> minimum 4.5:1 ratio for standard text, 3:1 for large text</div>
+              <div class="point">Background and text must contrast well — poor contrast = inaccessible, difficult to read</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-section">
+          <div class="bonus-label">Industry Bonus Tips</div>
+          <div class="bonus-point">F-pattern and Z-pattern eye tracking shows how users naturally scan a page — designers use this to position key content</div>
+          <div class="bonus-point">Gestalt principles (proximity, similarity, closure) are foundational to great UX design — not on syllabus but universally used</div>
+          <div class="bonus-point">Tools like Coolors.co and Adobe Color generate colour palettes based on colour theory rules</div>
+          <div class="bonus-point">Contrast checkers (e.g. WebAIM Contrast Checker) are used by professionals to verify WCAG ratios before launch</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 4. ACCESSIBILITY (WCAG) -->
+  <div class="section theme-amber" id="s4">
+    <div class="section-header" onclick="toggleSection('s4')">
+      <div class="section-icon">♿</div>
+      <div class="section-title">Principles of Accessibility (WCAG)</div>
+      <div class="section-count">10 guideline areas</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+
+        <div class="subsection theme-amber">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">What is WCAG?</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point"><strong>Web Content Accessibility Guidelines</strong> — standards by W3C (World Wide Web Consortium)</div>
+              <div class="point">Current version released 2001; new version under development</div>
+              <div class="point">Purpose: make websites usable for <strong>everyone</strong>, including people with disabilities</div>
+              <div class="point">W3C = organisation that sets standards for the world wide web</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-amber">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">WCAG Guideline Areas (Full Table)</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <table class="compare-table">
+                <tr>
+                  <th>Guideline Area</th>
+                  <th>Key Requirement</th>
+                </tr>
+                <tr>
+                  <td>Text Alternatives</td>
+                  <td>Alt text for images; text descriptions for CAPTCHA; text-to-speech support</td>
+                </tr>
+                <tr>
+                  <td>Time-Based Media</td>
+                  <td>Audio-only → written transcript; video → closed captions/subtitles; sign language option</td>
+                </tr>
+                <tr>
+                  <td>Adaptable</td>
+                  <td>Content works in any orientation; reduced sensory version available for users with sensory issues</td>
+                </tr>
+                <tr>
+                  <td>Distinguishable</td>
+                  <td>Dark mode option; ability to increase text size; sufficient colour contrast</td>
+                </tr>
+                <tr>
+                  <td>Keyboard Accessibility</td>
+                  <td>Every feature navigable by keyboard alone — no mouse required</td>
+                </tr>
+                <tr>
+                  <td>Enough Time</td>
+                  <td>Users must have enough time to read moving/changing content; ability to pause/stop/override timed content</td>
+                </tr>
+                <tr>
+                  <td>Seizures</td>
+                  <td>No content that flashes more than 3 times per second — can trigger seizures</td>
+                </tr>
+                <tr>
+                  <td>Navigable</td>
+                  <td>Menu bar, hyperlinks, clear titles; bypass blocks to skip sections</td>
+                </tr>
+                <tr>
+                  <td>Input Modalities</td>
+                  <td>Usable via mouse or touchscreen; dragging actions must have single-click alternative</td>
+                </tr>
+                <tr>
+                  <td>Readable</td>
+                  <td>Plain language; technical jargon explained; acronyms written in full at least once; hover definitions</td>
+                </tr>
+                <tr>
+                  <td>Predictable</td>
+                  <td>Nav bar always in same position; common content in same place on every page</td>
+                </tr>
+                <tr>
+                  <td>Input Assistance</td>
+                  <td>Error messages when wrong input entered; clear instructions for required data formats</td>
+                </tr>
+                <tr>
+                  <td>Compatible</td>
+                  <td>Works on desktops, laptops, tablets, mobile devices</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-section">
+          <div class="bonus-label">Industry Bonus Tips</div>
+          <div class="bonus-point">WCAG 2.2 was officially published in 2023 — adds new criteria around focus indicators and dragging movements</div>
+          <div class="bonus-point">Accessibility auditing tools like Lighthouse (built into Chrome DevTools) automatically check WCAG compliance</div>
+          <div class="bonus-point">In many countries, public sector websites are legally required to meet WCAG 2.1 AA standard</div>
+          <div class="bonus-point">Screen reader testing (e.g. NVDA, VoiceOver on Mac) is standard practice before any site launch</div>
+        </div>
+
+        <div class="exam-tip">
+          <div class="exam-tip-label">⚡ Exam Tip</div>
+          <p>Know at least 3–4 WCAG areas in depth with real examples (e.g. CAPTCHA text alternatives, closed captions for video). Questions often ask you to identify how a specific feature improves accessibility.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 5. NAVIGATION -->
+  <div class="section theme-red" id="s5">
+    <div class="section-header" onclick="toggleSection('s5')">
+      <div class="section-icon">🧭</div>
+      <div class="section-title">Navigation Systems (Usability)</div>
+      <div class="section-count">5 types</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+
+        <div class="subsection theme-red">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Navigation Types Compared</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <table class="compare-table">
+                <tr>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Pros</th>
+                  <th>Cons</th>
+                </tr>
+                <tr>
+                  <td>Horizontal Scroll Menu</td>
+                  <td>Displayed across top; user scrolls left-right to see all options</td>
+                  <td>Easy on mobile (finger swipe); popular in modern design</td>
+                  <td>Was previously advised against; can hide options</td>
+                </tr>
+                <tr>
+                  <td>Vertical Menu</td>
+                  <td>Displayed down the side (usually left)</td>
+                  <td>Clear view of all links; great on desktop/laptop</td>
+                  <td>Takes up too much screen on mobile; can block content</td>
+                </tr>
+                <tr>
+                  <td>Drop-Down Menu</td>
+                  <td>Hovering/clicking reveals sub-options in a box</td>
+                  <td>Saves space; organises many links neatly</td>
+                  <td>Sub-options hidden by default; may confuse some users</td>
+                </tr>
+                <tr>
+                  <td>Breadcrumb Navigation</td>
+                  <td>Trail of links showing user's path (Home › Catalog › Category › Product)</td>
+                  <td>Helps users know where they are; easy to go back</td>
+                  <td>Takes up space; only shows current path</td>
+                </tr>
+                <tr>
+                  <td>Button Groups</td>
+                  <td>Grouped related buttons (horizontal or vertical)</td>
+                  <td>All options clearly visible; good for forms</td>
+                  <td>Can clutter if too many buttons</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-red">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Common Buttons Found on Websites</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="tags">
+                <span class="tag">Cancel</span>
+                <span class="tag">Clear</span>
+                <span class="tag">Submit</span>
+                <span class="tag">Rate Now</span>
+                <span class="tag">Remind Me Later</span>
+                <span class="tag">Continue</span>
+                <span class="tag">Share</span>
+              </div>
+              <div class="point" style="margin-top:12px">Buttons are grouped <strong>horizontally or vertically</strong> by related functionality</div>
+              <div class="point">Pop-up boxes often use vertically grouped buttons</div>
+              <div class="point">Commonly used in web forms where users input personal details</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-section">
+          <div class="bonus-label">Industry Bonus Tips</div>
+          <div class="bonus-point">Hamburger menus (☰) are the modern mobile standard for collapsing navigation — not explicitly on syllabus but everywhere in practice</div>
+          <div class="bonus-point">Sticky navigation bars (fixed to top while scrolling) improve UX significantly — now default in most frameworks</div>
+          <div class="bonus-point">Breadcrumbs also benefit SEO — Google displays them in search results to show page structure</div>
+          <div class="bonus-point">UX research shows users expect the logo (top-left) to link to the home page — violating this breaks the mental model</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 6. CROSS-BROWSER & VALIDATION -->
+  <div class="section theme-pink" id="s6">
+    <div class="section-header" onclick="toggleSection('s6')">
+      <div class="section-icon">🌐</div>
+      <div class="section-title">Cross-Browser Compatibility & Code Validation</div>
+      <div class="section-count">3 subtopics</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+
+        <div class="subsection theme-pink">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Cross-Browser Compatibility</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Websites can be viewed on <strong>hundreds of devices</strong> using different browsers</div>
+              <div class="point">Must display as identically as possible across all browsers and devices</div>
+              <div class="point">Must adapt to browsers using <strong>older methods</strong> that may not support latest web features</div>
+              <div class="point">Must run on many different hardware types</div>
+              <div class="point">Goal: user can see all information and interact in all required ways, whatever device/browser</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-pink">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Functionality & Usability Testing</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Involves asking users with <strong>different devices and browsers</strong> to test the site</div>
+              <div class="point">Tests: all actions can be completed, navigation works, information displays correctly on each browser</div>
+              <div class="point">Online tools (e.g. BitBar, Browsera) test compatibility across many browsers automatically</div>
+              <div class="point">Some tools are free; others require subscription payment</div>
+              <div class="point">Developer enters the URL → tool shows how it looks on many different browsers</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-pink">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Code Validation</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point"><strong>Code validation</strong> = testing a website to see if it meets W3C's required formatting criteria</div>
+              <div class="point">W3C sets formatting standards for HTML and CSS</div>
+              <div class="point">Sites following W3C standards appear <strong>higher in search engine results</strong></div>
+              <div class="point">Ensures websites are suitable and display correctly on all web browsers</div>
+              <div class="point">W3C provides both an <strong>HTML validator</strong> and a <strong>CSS validator</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="subsection theme-pink">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">Browser Development Tools</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <div class="point">Built into all modern web browsers</div>
+              <div class="point">Inspect code and check it's suitable to run in the browser</div>
+              <div class="point">Show how long it took the website to load</div>
+              <div class="point">Allow developers to <strong>make small changes</strong> to the website while open in the browser (live editing)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-section">
+          <div class="bonus-label">Industry Bonus Tips</div>
+          <div class="bonus-point">Chrome DevTools (F12) is the industry-standard browser tool — includes network analysis, performance, accessibility audits and more</div>
+          <div class="bonus-point">BrowserStack is the leading paid tool for testing sites on real devices in the cloud</div>
+          <div class="bonus-point">CSS prefixes (-webkit-, -moz-) are used to support older browsers — tools like Autoprefixer add these automatically</div>
+          <div class="bonus-point">Responsive design (CSS media queries) is how modern sites adapt to different screen sizes — test at 320px, 768px, 1024px and 1440px breakpoints</div>
+        </div>
+
+        <div class="exam-tip">
+          <div class="exam-tip-label">⚡ Exam Tip</div>
+          <p>For a 4-mark question on cross-browser compatibility: define it (1 mark), explain why it matters (1 mark), describe what it involves technically (1 mark), give an example tool or consequence of poor compatibility (1 mark).</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ 7. KEY TERMS GLOSSARY -->
+  <div class="section theme-blue" id="s7">
+    <div class="section-header" onclick="toggleSection('s7')">
+      <div class="section-icon">📖</div>
+      <div class="section-title">Key Terms Glossary</div>
+      <div class="section-count">Quick Reference</div>
+      <div class="chevron">▼</div>
+    </div>
+    <div class="section-body">
+      <div class="section-inner">
+        <div class="subsection theme-blue">
+          <div class="subsection-header" onclick="toggleSub(this)">
+            <div class="sub-dot"></div>
+            <div class="subsection-title">All Definitions</div>
+            <div class="sub-chevron">▼</div>
+          </div>
+          <div class="subsection-body">
+            <div class="subsection-inner">
+              <table class="compare-table">
+                <tr><th>Term</th><th>Definition</th></tr>
+                <tr><td>Wireframe</td><td>A 2D blueprint of the layout of a web page</td></tr>
+                <tr><td>Mock-up</td><td>A realistic representation of what a web page will look like</td></tr>
+                <tr><td>Style guide</td><td>A document that defines all the style formatting elements for a website</td></tr>
+                <tr><td>Prototype</td><td>A working digital model of what a website will look like</td></tr>
+                <tr><td>Web-safe font</td><td>A standard font pre-installed on devices that always displays correctly without downloading</td></tr>
+                <tr><td>Visual hierarchy</td><td>Using different formatting on items to make them stand out more than others</td></tr>
+                <tr><td>Flow</td><td>The path a designer creates through a website for a user to follow</td></tr>
+                <tr><td>Colour theory</td><td>The understanding of how colours work together and how they compare and contrast</td></tr>
+                <tr><td>Disabilities</td><td>Conditions of the body or mind that make it more difficult for a person to carry out certain actions</td></tr>
+                <tr><td>WCAG</td><td>Web Content Accessibility Guidelines — guidelines setting standards for what should/shouldn't be included in websites to make them more accessible</td></tr>
+                <tr><td>W3C</td><td>World Wide Web Consortium — an organisation that sets standards for the world wide web</td></tr>
+                <tr><td>Horizontal scroll menu</td><td>A navigation menu displayed horizontally that can be scrolled left-to-right</td></tr>
+                <tr><td>Vertical menu</td><td>A navigation menu displayed top to bottom on screen, normally down the left side</td></tr>
+                <tr><td>Drop-down menu</td><td>A navigation menu that displays further options when the user hovers/clicks an option</td></tr>
+                <tr><td>Breadcrumbs</td><td>A trail of links showing how the user has navigated to a certain web page</td></tr>
+                <tr><td>Cross-browser compatibility</td><td>A website that has the design and function to work on many different browsers and devices</td></tr>
+                <tr><td>Code validation</td><td>Testing a website to see if it meets the required (W3C) criteria</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleSection(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  function toggleSub(header) {
+    const sub = header.closest('.subsection');
+    sub.classList.toggle('open');
+  }
+
+  function toggleAll(open) {
+    document.querySelectorAll('.section').forEach(s => {
+      open ? s.classList.add('open') : s.classList.remove('open');
+    });
+    document.querySelectorAll('.subsection').forEach(s => {
+      open ? s.classList.add('open') : s.classList.remove('open');
+    });
+  }
+</script>
+</body>
+</html>

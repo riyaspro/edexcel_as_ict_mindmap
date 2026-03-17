@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 11 — The Semantic Web</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #161a22;
+    --border: #1e2330;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-green: #22c55e;
+    --accent-amber: #f59e0b;
+    --accent-purple: #a855f7;
+    --accent-rose: #f43f5e;
+    --accent-teal: #14b8a6;
+    --bonus: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-head);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* --- HEADER --- */
+  header {
+    background: linear-gradient(135deg, #0f1624 0%, #0a0c10 60%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.12), transparent);
+    pointer-events: none;
+  }
+  .header-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-cyan);
+    border: 1px solid rgba(6,182,212,0.3);
+    padding: 0.3em 1em;
+    border-radius: 2em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #e2e8f0 30%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  header p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.6rem;
+    font-family: var(--font-mono);
+  }
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .legend-dot.syllabus { background: var(--accent-blue); }
+  .legend-dot.bonus { background: var(--accent-amber); }
+
+  /* --- CONTROLS --- */
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    padding: 1rem 2rem 0;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.4em 1em;
+    border-radius: 0.3em;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .ctrl-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+  /* --- MAIN GRID --- */
+  .mindmap-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+
+  /* --- CARD --- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .card:hover { border-color: rgba(59,130,246,0.3); box-shadow: 0 0 24px rgba(59,130,246,0.06); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .card-header:hover { background: rgba(255,255,255,0.02); }
+  .card.open .card-header { border-bottom-color: var(--border); }
+
+  .card-icon {
+    width: 32px; height: 32px;
+    border-radius: 0.4em;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .card-title {
+    flex: 1;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .card-arrow {
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    transition: transform 0.3s;
+  }
+  .card.open .card-arrow { transform: rotate(90deg); }
+
+  .card-body {
+    display: none;
+    padding: 0.9rem 1rem 1rem;
+  }
+  .card.open .card-body { display: block; }
+
+  /* --- CONTENT STYLES --- */
+  .item {
+    display: flex;
+    gap: 0.55rem;
+    padding: 0.4rem 0;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .item:last-child { border-bottom: none; }
+  .item-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    margin-top: 0.5em;
+    flex-shrink: 0;
+  }
+  .item strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* Tag pills */
+  .tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.1em 0.5em;
+    border-radius: 0.25em;
+    margin: 0.1em 0.15em;
+    font-weight: 500;
+  }
+  .tag-html { background: rgba(59,130,246,0.15); color: #93c5fd; border: 1px solid rgba(59,130,246,0.2); }
+  .tag-def { background: rgba(6,182,212,0.12); color: #67e8f9; border: 1px solid rgba(6,182,212,0.2); }
+
+  /* Comparison table */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    margin-top: 0.4rem;
+  }
+  .cmp-table th {
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45em 0.7em;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  .cmp-table td {
+    padding: 0.45em 0.7em;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .cmp-table tr:nth-child(even) td { background: rgba(255,255,255,0.01); }
+
+  /* Section divider */
+  .sub-heading {
+    font-size: 0.65rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0.9rem 0 0.4rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sub-heading:first-child { margin-top: 0; }
+
+  /* Bonus block */
+  .bonus-block {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-left: 3px solid var(--bonus);
+    border-radius: 0.4em;
+    padding: 0.55rem 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .bonus-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bonus);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+  }
+  .bonus-block .item {
+    border-bottom: 1px solid rgba(245,158,11,0.08);
+    color: #fcd34d;
+    font-size: 0.75rem;
+  }
+  .bonus-block .item:last-child { border-bottom: none; }
+  .bonus-block .item-dot { background: var(--bonus) !important; }
+
+  /* Color variants for cards */
+  .c-blue .card-icon { background: rgba(59,130,246,0.15); color: var(--accent-blue); }
+  .c-blue .card-title { color: #93c5fd; }
+  .c-blue .item-dot { background: var(--accent-blue); }
+
+  .c-cyan .card-icon { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+  .c-cyan .card-title { color: #67e8f9; }
+  .c-cyan .item-dot { background: var(--accent-cyan); }
+
+  .c-green .card-icon { background: rgba(34,197,94,0.12); color: var(--accent-green); }
+  .c-green .card-title { color: #86efac; }
+  .c-green .item-dot { background: var(--accent-green); }
+
+  .c-purple .card-icon { background: rgba(168,85,247,0.12); color: var(--accent-purple); }
+  .c-purple .card-title { color: #d8b4fe; }
+  .c-purple .item-dot { background: var(--accent-purple); }
+
+  .c-rose .card-icon { background: rgba(244,63,94,0.12); color: var(--accent-rose); }
+  .c-rose .card-title { color: #fda4af; }
+  .c-rose .item-dot { background: var(--accent-rose); }
+
+  .c-teal .card-icon { background: rgba(20,184,166,0.12); color: var(--accent-teal); }
+  .c-teal .card-title { color: #5eead4; }
+  .c-teal .item-dot { background: var(--accent-teal); }
+
+  .c-amber .card-icon { background: rgba(245,158,11,0.12); color: var(--accent-amber); }
+  .c-amber .card-title { color: #fcd34d; }
+  .c-amber .item-dot { background: var(--accent-amber); }
+
+  /* Wide card spans 2 cols */
+  .span2 { grid-column: span 2; }
+  @media (max-width: 680px) { .span2 { grid-column: span 1; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">AS ICT · Unit 2 · Topic 11</div>
+  <h1>The Semantic Web</h1>
+  <p>Interactive exam reference — click any section to expand</p>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot syllabus"></div> Syllabus Content</div>
+    <div class="legend-item"><div class="legend-dot bonus"></div> Bonus / Current Practice Tips</div>
+  </div>
+</header>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="toggleAll(true)">▸ Expand All</button>
+  <button class="ctrl-btn" onclick="toggleAll(false)">▾ Collapse All</button>
+</div>
+
+<div class="mindmap-container">
+<div class="grid">
+
+  <!-- 1. WHAT IS SEMANTIC MARKUP -->
+  <div class="card c-blue" id="card-1">
+    <div class="card-header" onclick="toggle('card-1')">
+      <div class="card-icon">⟨/⟩</div>
+      <div class="card-title">What is Semantic Markup?</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div><strong>Semantics</strong> = the meaning of words in a language</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Semantic markup</strong> = the meaning of each element in a markup language (HTML)</div></div>
+      <div class="item"><div class="item-dot"></div><div>Tells the browser <em>what type</em> of content is between tags, not just how it looks</div></div>
+      <div class="item"><div class="item-dot"></div><div>Browsers use tag semantics to know how to treat/display content on different devices</div></div>
+      <div class="item"><div class="item-dot"></div><div>Most important practice: use the <strong>correct tag</strong> for each element</div></div>
+
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Search engines now heavily penalise sites using generic <span class="tag tag-html">&lt;div&gt;</span> soup — semantic HTML directly boosts rankings</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. NON-SEMANTIC vs SEMANTIC -->
+  <div class="card c-cyan" id="card-2">
+    <div class="card-header" onclick="toggle('card-2')">
+      <div class="card-icon">⇄</div>
+      <div class="card-title">Non-Semantic vs Semantic HTML</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <table class="cmp-table">
+        <tr><th>Non-Semantic (pre-HTML5)</th><th>Semantic (HTML5)</th></tr>
+        <tr><td><span class="tag tag-html">&lt;div&gt;</span> Block-level, full width, generic section</td><td><span class="tag tag-html">&lt;header&gt;</span> <span class="tag tag-html">&lt;main&gt;</span> <span class="tag tag-html">&lt;footer&gt;</span> etc.</td></tr>
+        <tr><td><span class="tag tag-html">&lt;span&gt;</span> Inline, stretches only needed width</td><td><span class="tag tag-html">&lt;nav&gt;</span> <span class="tag tag-html">&lt;section&gt;</span> <span class="tag tag-html">&lt;article&gt;</span></td></tr>
+        <tr><td>No meaning given to browser about content</td><td>Browser understands structure and purpose</td></tr>
+        <tr><td>Used with CSS classes to fake structure</td><td>Built-in semantic roles — less CSS needed</td></tr>
+      </table>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;div&gt;</span> and <span class="tag tag-html">&lt;span&gt;</span> still valid — use them only for <em>styling hooks</em>, never for structure</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. STRUCTURAL SEMANTIC TAGS -->
+  <div class="card c-green" id="card-3">
+    <div class="card-header" onclick="toggle('card-3')">
+      <div class="card-icon">🏗</div>
+      <div class="card-title">Semantic Tags for Structure</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="sub-heading">Content Area Tags</div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;header&gt;</span> — company name, logo, nav elements at top</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;footer&gt;</span> — author, contact, copyright, extra nav links</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;nav&gt;</span> — navigation links between pages/sections</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;main&gt;</span> — unique page content; replaced <span class="tag tag-html">&lt;body&gt;</span> for this role; not duplicated across pages</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;section&gt;</span> — logical divisions of a page; use when content has its own heading</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;article&gt;</span> — standalone independent content (blog, news, forum post)</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;aside&gt;</span> — related but not main content; pull quotes, related links, bibliography</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>A page can have multiple <span class="tag tag-html">&lt;header&gt;</span> and <span class="tag tag-html">&lt;footer&gt;</span> tags (one per <span class="tag tag-html">&lt;article&gt;</span> or <span class="tag tag-html">&lt;section&gt;</span>)</div></div>
+        <div class="item"><div class="item-dot"></div><div>Use <span class="tag tag-html">&lt;article&gt;</span> for content you'd syndicate via RSS — it must make sense stand-alone</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. TEXTUAL SEMANTIC TAGS -->
+  <div class="card c-purple" id="card-4">
+    <div class="card-header" onclick="toggle('card-4')">
+      <div class="card-icon">Tt</div>
+      <div class="card-title">Semantic Tags for Textual Meaning</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="sub-heading">Importance & Emphasis</div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;h1&gt;</span>–<span class="tag tag-html">&lt;h6&gt;</span> — heading hierarchy; <span class="tag tag-html">&lt;h1&gt;</span> is most important</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;strong&gt;</span> — important text, renders <strong>bold</strong></div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;em&gt;</span> — emphasised text, renders <em>italic</em></div></div>
+      <div class="sub-heading">Quotations</div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;q&gt;</span> — inline quote, adds quotation marks automatically</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;blockquote&gt;</span> — large stand-alone quote, indented</div></div>
+      <div class="sub-heading">Other Text Types</div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;abbr title="…"&gt;</span> — abbreviation; hover shows full expansion. <span class="tag tag-html">&lt;acronym&gt;</span> is older equivalent</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;cite&gt;</span> — author/source citation, displays italic</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;address&gt;</span> — contact info, displays italic with line breaks</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;mark&gt;</span> — highlights text in <mark style="background:#fef08a;color:#000;padding:0 2px">yellow</mark></div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;caption&gt;</span> — table title, centred above table; must follow <span class="tag tag-html">&lt;table&gt;</span> immediately</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;figure&gt;</span> + <span class="tag tag-html">&lt;figcaption&gt;</span> — self-contained item (image/diagram) with caption</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;strong&gt;</span> vs <span class="tag tag-html">&lt;b&gt;</span>: <span class="tag tag-html">&lt;b&gt;</span> is purely visual bold; <span class="tag tag-html">&lt;strong&gt;</span> signals importance to screen readers and SEO</div></div>
+        <div class="item"><div class="item-dot"></div><div>Similarly <span class="tag tag-html">&lt;em&gt;</span> has semantic weight, <span class="tag tag-html">&lt;i&gt;</span> is purely visual — always prefer semantic versions</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. SEARCH ENGINES -->
+  <div class="card c-rose" id="card-5">
+    <div class="card-header" onclick="toggle('card-5')">
+      <div class="card-icon">🔍</div>
+      <div class="card-title">Search Engines & Semantic Code</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="sub-heading">Key Terms</div>
+      <div class="item"><div class="item-dot"></div><div><strong>Search engines</strong> — software tools that find web pages matching user search criteria</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Search engine crawlers</strong> (spiders) — bots sent to find new/updated web pages and index content</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Indexing</strong> — new information found by crawlers is organised and added to the engine's database</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Ranking</strong> — search results sorted by how well they match criteria; semantic sites rank higher</div></div>
+      <div class="sub-heading">How it Works</div>
+      <div class="item"><div class="item-dot"></div><div>Internet is <em>not organised like a library</em> — very little inherent structure</div></div>
+      <div class="item"><div class="item-dot"></div><div>Crawlers + complex algorithms search the database when a user types a query</div></div>
+      <div class="item"><div class="item-dot"></div><div>Semantic markup makes it <em>easier for algorithms</em> to scan and match content</div></div>
+      <div class="item"><div class="item-dot"></div><div>Non-semantic sites may be <strong>skipped entirely</strong> by the algorithm</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Google's crawler is called <em>Googlebot</em>; it re-crawls popular pages more frequently</div></div>
+        <div class="item"><div class="item-dot"></div><div>Core Web Vitals (speed, layout stability) now also factor into Google ranking — not just semantics</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. SEO -->
+  <div class="card c-teal" id="card-6">
+    <div class="card-header" onclick="toggle('card-6')">
+      <div class="card-icon">📈</div>
+      <div class="card-title">Search Engine Optimisation (SEO)</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div><strong>SEO</strong> = process of improving the visibility of a website in search engine results</div></div>
+      <div class="item"><div class="item-dot"></div><div>Goal: appear as high as possible in results (most users only look at first few results)</div></div>
+      <div class="item"><div class="item-dot"></div><div>Semantic markup → site is <em>search-friendly</em> → better chance of high ranking</div></div>
+      <div class="item"><div class="item-dot"></div><div>Non-search-friendly sites may not even be looked at by the algorithm</div></div>
+      <div class="sub-heading">SEO Strategies (Syllabus)</div>
+      <div class="item"><div class="item-dot"></div><div>Use correct semantic HTML tags for all content areas</div></div>
+      <div class="item"><div class="item-dot"></div><div>Use descriptive, keyword-rich headings (<span class="tag tag-html">&lt;h1&gt;</span>–<span class="tag tag-html">&lt;h6&gt;</span>)</div></div>
+      <div class="item"><div class="item-dot"></div><div>Proper use of <span class="tag tag-html">&lt;title&gt;</span> and <span class="tag tag-html">&lt;meta&gt;</span> tags</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tips — Modern SEO</div>
+        <div class="item"><div class="item-dot"></div><div>Add <span class="tag tag-html">alt</span> text to all images — crawlers read alt text, not images</div></div>
+        <div class="item"><div class="item-dot"></div><div>Schema.org structured data (JSON-LD) extends semantic meaning further for rich search snippets</div></div>
+        <div class="item"><div class="item-dot"></div><div>Mobile-first indexing: Google primarily uses mobile version of your site for ranking</div></div>
+        <div class="item"><div class="item-dot"></div><div>HTTPS and page load speed are official ranking factors since 2021</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. WAI-ARIA OVERVIEW -->
+  <div class="card c-amber" id="card-7">
+    <div class="card-header" onclick="toggle('card-7')">
+      <div class="card-icon">♿</div>
+      <div class="card-title">WAI-ARIA Overview</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div><strong>WAI-ARIA</strong> = Web Accessibility Initiative — Accessible Rich Internet Applications</div></div>
+      <div class="item"><div class="item-dot"></div><div>Technical specification by the <strong>World Wide Web Consortium (W3C)</strong></div></div>
+      <div class="item"><div class="item-dot"></div><div>Provides additional semantics to HTML tags to make websites more accessible</div></div>
+      <div class="item"><div class="item-dot"></div><div>Mainly used by <strong>assistive technologies</strong> (e.g. screen readers)</div></div>
+      <div class="item"><div class="item-dot"></div><div>Every website should be accessible to users <em>regardless of any disabilities</em></div></div>
+      <div class="sub-heading">4 Main ARIA Additions</div>
+      <div class="item"><div class="item-dot"></div><div>① <strong>Roles</strong></div></div>
+      <div class="item"><div class="item-dot"></div><div>② <strong>States and Properties</strong></div></div>
+      <div class="item"><div class="item-dot"></div><div>③ <strong>Live Regions</strong></div></div>
+      <div class="item"><div class="item-dot"></div><div>④ <strong>Enhanced Keyboard Navigation</strong></div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Rule of thumb: "No ARIA is better than bad ARIA" — incorrect aria attributes can break accessibility worse than having none</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. ARIA ROLES -->
+  <div class="card c-blue" id="card-8">
+    <div class="card-header" onclick="toggle('card-8')">
+      <div class="card-icon">🎭</div>
+      <div class="card-title">ARIA — Roles</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div>Information added to an HTML tag to show what <strong>role</strong> the element has</div></div>
+      <div class="item"><div class="item-dot"></div><div>Example: a 2D icon intended as a button — screen reader may not know it's a button without a role</div></div>
+      <div class="item"><div class="item-dot"></div><div>Add <span class="tag tag-def">role="button"</span> to the tag to inform screen readers</div></div>
+      <div class="sub-heading">Elements That Can Have Roles</div>
+      <div class="item"><div class="item-dot"></div><div>Menus, toolbars, images, lists, forms, links</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Native semantic tags already imply roles — e.g. <span class="tag tag-html">&lt;button&gt;</span> has implicit role="button". Only add ARIA roles when using non-semantic elements</div></div>
+        <div class="item"><div class="item-dot"></div><div>Common roles: <span class="tag tag-def">role="dialog"</span>, <span class="tag tag-def">role="alert"</span>, <span class="tag tag-def">role="tabpanel"</span>, <span class="tag tag-def">role="menu"</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. ARIA STATES & PROPERTIES -->
+  <div class="card c-cyan" id="card-9">
+    <div class="card-header" onclick="toggle('card-9')">
+      <div class="card-icon">🔘</div>
+      <div class="card-title">ARIA — States & Properties</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div>Paired with roles to show the <strong>current state</strong> of an element</div></div>
+      <div class="item"><div class="item-dot"></div><div>Example: checkbox — screen reader cannot see if it's checked or unchecked without state info</div></div>
+      <div class="item"><div class="item-dot"></div><div>Add <span class="tag tag-def">aria-checked="false"</span> (or "true") to the checkbox tag</div></div>
+      <div class="item"><div class="item-dot"></div><div>Can add state/property to same elements that can have roles</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Common properties: <span class="tag tag-def">aria-label</span> (names an element), <span class="tag tag-def">aria-labelledby</span> (references another element's text), <span class="tag tag-def">aria-describedby</span></div></div>
+        <div class="item"><div class="item-dot"></div><div>States change dynamically via JS; properties are more static descriptions</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. LIVE REGIONS -->
+  <div class="card c-green" id="card-10">
+    <div class="card-header" onclick="toggle('card-10')">
+      <div class="card-icon">📡</div>
+      <div class="card-title">ARIA — Live Regions</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div>Used when page content <strong>changes without a full page reload</strong></div></div>
+      <div class="item"><div class="item-dot"></div><div>Example: adding item to shopping cart — visual number updates, but screen reader doesn't re-describe the whole page</div></div>
+      <div class="item"><div class="item-dot"></div><div>Attribute <span class="tag tag-def">aria-live</span> added to the HTML tag containing dynamic content</div></div>
+      <div class="sub-heading">aria-live Values</div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-def">aria-live="polite"</span> — announces update <em>after</em> current speech finishes (default recommended)</div></div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-def">aria-live="assertive"</span> — <em>interrupts</em> current announcement immediately; only for time-critical updates</div></div>
+      <div class="item"><div class="item-dot"></div><div>Overusing "assertive" is disruptive/irritating to the user</div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Live regions are critical in Single Page Applications (React, Vue, Angular) where the URL may not change but content updates constantly</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. KEYBOARD NAV -->
+  <div class="card c-purple" id="card-11">
+    <div class="card-header" onclick="toggle('card-11')">
+      <div class="card-icon">⌨</div>
+      <div class="card-title">ARIA — Enhanced Keyboard Navigation</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div>Website must be <strong>fully keyboard accessible</strong> for users who cannot use a mouse</div></div>
+      <div class="item"><div class="item-dot"></div><div>Achieved by adding <span class="tag tag-def">aria-keyshortcuts</span> to a tag</div></div>
+      <div class="item"><div class="item-dot"></div><div>Example: <span class="tag tag-def">aria-keyshortcuts="Control+Alt+Delete"</span></div></div>
+      <div class="bonus-block">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Native HTML elements (<span class="tag tag-html">&lt;button&gt;</span>, <span class="tag tag-html">&lt;a&gt;</span>, <span class="tag tag-html">&lt;input&gt;</span>) are keyboard-focusable by default — custom elements need <span class="tag tag-def">tabindex="0"</span></div></div>
+        <div class="item"><div class="item-dot"></div><div>WCAG 2.1 (accessibility standard) requires all functionality to be accessible via keyboard alone</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. COMPARISON: HTML5 Semantic vs ARIA -->
+  <div class="card c-rose span2" id="card-12">
+    <div class="card-header" onclick="toggle('card-12')">
+      <div class="card-icon">⚖</div>
+      <div class="card-title">Comparison: HTML5 Semantic Markup vs WAI-ARIA</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <table class="cmp-table">
+        <tr>
+          <th>Aspect</th>
+          <th>HTML5 Semantic Markup</th>
+          <th>WAI-ARIA</th>
+        </tr>
+        <tr>
+          <td>Purpose</td>
+          <td>Define structure and meaning of page content</td>
+          <td>Add extra accessibility semantics to any element</td>
+        </tr>
+        <tr>
+          <td>Used by</td>
+          <td>Browsers, search engines, screen readers</td>
+          <td>Primarily assistive technologies (screen readers)</td>
+        </tr>
+        <tr>
+          <td>How applied</td>
+          <td>Choice of HTML tag (e.g. <span class="tag tag-html">&lt;nav&gt;</span> instead of <span class="tag tag-html">&lt;div&gt;</span>)</td>
+          <td>Attributes added to existing tags (e.g. <span class="tag tag-def">role="button"</span>)</td>
+        </tr>
+        <tr>
+          <td>Benefit for SEO</td>
+          <td>✅ Direct and significant impact</td>
+          <td>Minimal direct SEO benefit</td>
+        </tr>
+        <tr>
+          <td>Benefit for Accessibility</td>
+          <td>✅ Good baseline</td>
+          <td>✅ Fills gaps HTML5 can't address (dynamic content, complex widgets)</td>
+        </tr>
+        <tr>
+          <td>When needed</td>
+          <td>Always — foundational good practice</td>
+          <td>When native HTML semantics are insufficient</td>
+        </tr>
+        <tr>
+          <td>Example</td>
+          <td><span class="tag tag-html">&lt;button&gt;</span> Click me <span class="tag tag-html">&lt;/button&gt;</span></td>
+          <td><span class="tag tag-html">&lt;div</span> <span class="tag tag-def">role="button"</span> <span class="tag tag-def">tabindex="0"</span><span class="tag tag-html">&gt;</span> Click me <span class="tag tag-html">&lt;/div&gt;</span></td>
+        </tr>
+      </table>
+      <div class="bonus-block" style="margin-top:0.75rem">
+        <div class="bonus-label">⚡ Bonus Tip</div>
+        <div class="item"><div class="item-dot"></div><div>Best practice: use semantic HTML5 first, then add ARIA only where HTML5 falls short. Never replace semantic HTML with ARIA if a native element exists</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 13. COMPARISON: q vs blockquote / strong vs b / em vs i -->
+  <div class="card c-teal" id="card-13">
+    <div class="card-header" onclick="toggle('card-13')">
+      <div class="card-icon">≈</div>
+      <div class="card-title">Key Tag Comparisons</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="sub-heading">&lt;q&gt; vs &lt;blockquote&gt;</div>
+      <table class="cmp-table">
+        <tr><th>&lt;q&gt;</th><th>&lt;blockquote&gt;</th></tr>
+        <tr><td>Inline quote within paragraph</td><td>Large standalone quote</td></tr>
+        <tr><td>Adds quotation marks automatically</td><td>Indents the entire block</td></tr>
+      </table>
+      <div class="sub-heading" style="margin-top:0.75rem">&lt;strong&gt; vs &lt;b&gt;</div>
+      <table class="cmp-table">
+        <tr><th>&lt;strong&gt;</th><th>&lt;b&gt;</th></tr>
+        <tr><td>Semantic — signals importance</td><td>Visual only — just bold styling</td></tr>
+        <tr><td>Screen readers emphasise it</td><td>Screen readers ignore importance</td></tr>
+      </table>
+      <div class="sub-heading" style="margin-top:0.75rem">&lt;em&gt; vs &lt;i&gt;</div>
+      <table class="cmp-table">
+        <tr><th>&lt;em&gt;</th><th>&lt;i&gt;</th></tr>
+        <tr><td>Semantic emphasis (stressed reading)</td><td>Visual italic only</td></tr>
+        <tr><td>Screen readers change tone</td><td>No tonal change</td></tr>
+      </table>
+      <div class="sub-heading" style="margin-top:0.75rem">&lt;abbr&gt; vs &lt;acronym&gt;</div>
+      <table class="cmp-table">
+        <tr><th>&lt;abbr&gt;</th><th>&lt;acronym&gt;</th></tr>
+        <tr><td>Current standard — use this</td><td>Older tag, deprecated in HTML5</td></tr>
+        <tr><td>Works the same way with title attribute</td><td>Avoid in modern development</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 14. EXAM PRACTICE ANSWERS -->
+  <div class="card c-amber" id="card-14">
+    <div class="card-header" onclick="toggle('card-14')">
+      <div class="card-icon">📝</div>
+      <div class="card-title">Exam Practice — Model Answers</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="sub-heading">Q1 — What is semantic markup? [2 marks]</div>
+      <div class="item"><div class="item-dot"></div><div>Semantic markup is the use of HTML tags that carry meaning about the type of content they contain. It tells the browser what role each element plays (e.g. navigation, header, main content) rather than just how it should look.</div></div>
+      <div class="sub-heading">Q2 — Non-semantic tag? [1 mark]</div>
+      <div class="item"><div class="item-dot"></div><div>Answer: <strong>D — &lt;div&gt;</strong> (gives browser no information about content type)</div></div>
+      <div class="sub-heading">Q3 — &lt;nav&gt; better than &lt;span&gt; for navigation? [2 marks]</div>
+      <div class="item"><div class="item-dot"></div><div><span class="tag tag-html">&lt;nav&gt;</span> is a semantic tag that tells the browser/screen reader this area contains navigation links. <span class="tag tag-html">&lt;span&gt;</span> is non-semantic and gives no meaning, so assistive technologies cannot identify it as a navigation area.</div></div>
+      <div class="sub-heading">Q4 — What are live regions in WAI-ARIA? [2 marks]</div>
+      <div class="item"><div class="item-dot"></div><div>A live region is an area of a web page whose content may change dynamically without the page reloading. The <span class="tag tag-def">aria-live</span> attribute alerts assistive technologies (e.g. screen readers) to announce changes to visually impaired users who would otherwise miss the update.</div></div>
+    </div>
+  </div>
+
+  <!-- 15. CHECKPOINT ANSWERS -->
+  <div class="card c-blue" id="card-15">
+    <div class="card-header" onclick="toggle('card-15')">
+      <div class="card-icon">✔</div>
+      <div class="card-title">Checkpoint Quick Answers</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div><strong>1. Semantic markup?</strong> HTML tags that convey meaning about content type to the browser</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>2. &lt;div&gt; and &lt;span&gt;?</strong> Generic non-semantic containers — <span class="tag tag-html">&lt;div&gt;</span> block-level, <span class="tag tag-html">&lt;span&gt;</span> inline</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>3. Two HTML5 structure tags?</strong> Any two: <span class="tag tag-html">&lt;header&gt;</span>, <span class="tag tag-html">&lt;footer&gt;</span>, <span class="tag tag-html">&lt;nav&gt;</span>, <span class="tag tag-html">&lt;main&gt;</span>, <span class="tag tag-html">&lt;section&gt;</span>, <span class="tag tag-html">&lt;article&gt;</span>, <span class="tag tag-html">&lt;aside&gt;</span></div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>4. Replaced &lt;body&gt;?</strong> <span class="tag tag-html">&lt;main&gt;</span></div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>5. Why textual semantic markup?</strong> Tells browser the importance/type of text (heading, emphasis, quote) so it displays and reads correctly</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>6. SEO?</strong> Process of improving website visibility/position in search engine results</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>7. Semantic markup assists SEO?</strong> Makes site search-friendly so crawlers can easily scan/match content → higher ranking</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>8. Roles?</strong> ARIA information added to an HTML tag to tell assistive technology what purpose/function an element serves</div></div>
+    </div>
+  </div>
+
+  <!-- 16. KEY TERMS GLOSSARY -->
+  <div class="card c-cyan" id="card-16">
+    <div class="card-header" onclick="toggle('card-16')">
+      <div class="card-icon">📖</div>
+      <div class="card-title">Key Terms Glossary</div>
+      <div class="card-arrow">▶</div>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div><strong>HTML5</strong> — latest version of HTML markup language; introduced semantic structural tags</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>HTML tags</strong> — keywords included in web pages to define structure and presentation</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Semantic</strong> — the meaning of a word</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Search engines</strong> — software tools that find web pages matching user search criteria</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Search engine crawlers</strong> — search engine bots that connect to websites on the internet to download and index content</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>SEO</strong> — process of improving the visibility of a website in search engine results</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>WAI-ARIA</strong> — Web Accessibility Initiative – Accessible Rich Internet Applications; W3C technical spec for web accessibility</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Screen reader</strong> — assistive technology that reads page content aloud for visually impaired users</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Indexing</strong> — organising and adding new web information found by crawlers to a search engine's database</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Ranking</strong> — ordering search results by how well they match the search criteria</div></div>
+    </div>
+  </div>
+
+</div><!-- /grid -->
+</div><!-- /container -->
+
+<script>
+  function toggle(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+  function toggleAll(open) {
+    document.querySelectorAll('.card').forEach(c => {
+      if (open) c.classList.add('open');
+      else c.classList.remove('open');
+    });
+  }
+</script>
+</body>
+</html>

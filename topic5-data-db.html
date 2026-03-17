@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 5 – Data & Databases | Exam Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #171b22;
+    --border: #1e2330;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-violet: #8b5cf6;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-bonus: #fb923c;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --glow-blue: rgba(59,130,246,0.15);
+    --glow-cyan: rgba(6,182,212,0.15);
+    --glow-violet: rgba(139,92,246,0.15);
+    --glow-emerald: rgba(16,185,129,0.15);
+    --glow-amber: rgba(245,158,11,0.15);
+    --glow-rose: rgba(244,63,94,0.15);
+    --glow-bonus: rgba(251,146,60,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .topic-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    border: 1px solid rgba(6,182,212,0.3);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    background: rgba(6,182,212,0.06);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 60%, #3b82f6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Grid layout */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 16px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .card:hover {
+    border-color: var(--card-accent, var(--accent-blue));
+    box-shadow: 0 0 0 1px var(--card-accent, var(--accent-blue)), 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+    position: relative;
+  }
+  .card-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--card-accent, var(--accent-blue));
+    border-radius: 3px 0 0 3px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .card-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+  .card-badge {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .chevron {
+    color: var(--text-muted);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+  .card.open .chevron { transform: rotate(180deg); }
+
+  /* Card body */
+  .card-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display: block; }
+
+  /* Sections within card */
+  .section {
+    margin-top: 16px;
+  }
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent-blue));
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* Points list */
+  .points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .points li {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    padding-left: 16px;
+    position: relative;
+  }
+  .points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--card-accent, var(--accent-blue));
+    font-size: 10px;
+    top: 3px;
+  }
+  .points li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .compare-table th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 7px 10px;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .th-a { color: var(--accent-cyan); }
+  .th-b { color: var(--accent-violet); }
+
+  /* SQL code blocks */
+  .sql-block {
+    background: #0d1117;
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 6px 0;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-x: auto;
+  }
+  .sql-kw { color: #60a5fa; font-weight: 500; }
+  .sql-str { color: #34d399; }
+  .sql-num { color: #fbbf24; }
+  .sql-sym { color: #f472b6; }
+  .sql-comment { color: #475569; font-style: italic; }
+
+  /* Key-value pairs (for key types) */
+  .kv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .kv-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kv-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--card-accent, var(--accent-blue));
+    margin-bottom: 4px;
+  }
+  .kv-value {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* Relationship diagram */
+  .rel-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 8px 0;
+  }
+  .rel-box {
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    min-width: 70px;
+  }
+  .rel-arrow {
+    color: var(--accent-blue);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .rel-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* Bonus tip */
+  .bonus-tip {
+    background: rgba(251,146,60,0.07);
+    border: 1px solid rgba(251,146,60,0.25);
+    border-left: 3px solid var(--accent-bonus);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
+  .bonus-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-bonus);
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .bonus-tip p {
+    font-size: 11px;
+    color: #fdba74;
+    line-height: 1.6;
+  }
+  .bonus-tip ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+  }
+  .bonus-tip ul li {
+    font-size: 11px;
+    color: #fdba74;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .bonus-tip ul li::before {
+    content: '★';
+    position: absolute;
+    left: 0;
+    color: var(--accent-bonus);
+    font-size: 9px;
+    top: 3px;
+  }
+
+  /* Tag pills */
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin: 2px 2px 0 0;
+  }
+
+  /* SQL command reference table */
+  .cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .cmd-table th {
+    text-align: left;
+    padding: 7px 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--accent-blue);
+    border-bottom: 1px solid var(--border);
+  }
+  .cmd-table td {
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .cmd-table tr:last-child td { border-bottom: none; }
+  .cmd-kw {
+    font-family: 'JetBrains Mono', monospace;
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+
+  /* Full-width card */
+  .card.full { grid-column: 1 / -1; }
+
+  @media (max-width: 480px) {
+    .kv-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <header>
+    <div class="topic-tag">Unit 1 · Topic 5 · AS ICT</div>
+    <h1>Data &amp; Databases</h1>
+    <p class="subtitle">Interactive exam reference · click any card to expand</p>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#06b6d4"></span>Core Concepts</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#8b5cf6"></span>Database Structure</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Relationships</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>SQL Queries</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#f43f5e"></span>Data Modification</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Advanced SQL</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#fb923c"></span>★ Bonus Tips</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ═══════════════════ 1. DATA vs INFORMATION ═══════════════════ -->
+    <div class="card" style="--card-accent: #06b6d4">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">🧩</span>
+          <span class="card-title">Data vs Information</span>
+        </div>
+        <span class="card-badge" style="background:rgba(6,182,212,0.12);color:#06b6d4">Core</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">Definitions</div>
+          <ul class="points">
+            <li><strong>Data</strong> — raw text, values, symbols, images or sound with NO meaning on its own</li>
+            <li><strong>Information</strong> — data that has been given a context to give it meaning</li>
+            <li><strong>Formula:</strong> Data + Meaning/Context = Information</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Example</div>
+          <ul class="points">
+            <li>Data: <strong>1008</strong> → no meaning alone</li>
+            <li>Information: "There are 1008 official Pokémon" → context applied</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Key Terms</div>
+          <ul class="points">
+            <li><strong>Context</strong> — the conditions in which something exists</li>
+            <li><strong>Data type</strong> — way of grouping data (text, number, currency, date, time)</li>
+            <li><strong>Format</strong> — the way in which data is arranged (e.g. 2 d.p. for currency)</li>
+          </ul>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <p>In exam questions, "data" and "information" are NOT interchangeable. Always check whether context/meaning has been applied — if not, it's data. Examiners specifically test this distinction.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 2. STRUCTURED vs UNSTRUCTURED ═══════════════════ -->
+    <div class="card" style="--card-accent: #06b6d4">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">🗂️</span>
+          <span class="card-title">Structured vs Unstructured Data</span>
+        </div>
+        <span class="card-badge" style="background:rgba(6,182,212,0.12);color:#06b6d4">Core</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">Comparison</div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="th-a">Structured Data</th>
+                <th class="th-b">Unstructured Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Has a defined format/structure</td>
+                <td>No set structure or format</td>
+              </tr>
+              <tr>
+                <td>Built around a specific data type</td>
+                <td>Can mix many different data types</td>
+              </tr>
+              <tr>
+                <td>Easy to search &amp; analyse</td>
+                <td>Difficult to search &amp; analyse</td>
+              </tr>
+              <tr>
+                <td>Usually quantitative</td>
+                <td>Often qualitative</td>
+              </tr>
+              <tr>
+                <td>Example: price $1.95 (float, 2 d.p.)</td>
+                <td>Example: email message body</td>
+              </tr>
+              <tr>
+                <td>Example: date/time of email</td>
+                <td>Example: social media post</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section">
+          <div class="section-title">Collecting customer data — trade-offs</div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="th-a">Structured format</th>
+                <th class="th-b">Unstructured format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>✅ Easy to analyse &amp; use results</td>
+                <td>✅ Customer can give any response (freedom)</td>
+              </tr>
+              <tr>
+                <td>❌ Restricts customer response</td>
+                <td>❌ Very difficult to analyse; no set format</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section">
+          <div class="section-title">Related terms</div>
+          <ul class="points">
+            <li><strong>Qualitative data</strong> — cannot be easily measured; e.g. written descriptions</li>
+            <li><strong>Quantitative data</strong> — can be measured; set of numeric values</li>
+            <li><strong>Machine learning</strong> — AI that relies on structured data to learn &amp; improve</li>
+          </ul>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>Modern NoSQL databases (MongoDB, Cassandra) are specifically designed to store unstructured/semi-structured data — relevant for current industry context.</li>
+            <li>In real systems, most data is "semi-structured" (e.g. JSON/XML) — somewhere between the two extremes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 3. DATA EXTRACTION ═══════════════════ -->
+    <div class="card" style="--card-accent: #06b6d4">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">⛏️</span>
+          <span class="card-title">Data Extraction &amp; Data Mining</span>
+        </div>
+        <span class="card-badge" style="background:rgba(6,182,212,0.12);color:#06b6d4">Core</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">Definition</div>
+          <ul class="points">
+            <li><strong>Data extraction</strong> — collecting data from various sources and processing it to create meaningful information</li>
+            <li><strong>Data mining</strong> — process organisations use to collect large amounts of data and process it to find useful information</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Benefits of data extraction</div>
+          <ul class="points">
+            <li>Improve daily actions &amp; procedures</li>
+            <li>Create more sales or better services</li>
+            <li>Inform marketing campaigns</li>
+            <li>Guide new product development</li>
+            <li>Determine future investments</li>
+            <li>Benchmark against competitors</li>
+            <li>Identify next technological advances</li>
+          </ul>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>Modern term: <strong>Business Intelligence (BI)</strong> — tools like Power BI and Tableau are used for this process today.</li>
+            <li>GDPR (2018) legally governs how organisations extract and store personal data in the EU/UK — organisations must have a lawful basis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 4. DATABASE STRUCTURE ═══════════════════ -->
+    <div class="card" style="--card-accent: #8b5cf6">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">🗄️</span>
+          <span class="card-title">Database Structure</span>
+        </div>
+        <span class="card-badge" style="background:rgba(139,92,246,0.12);color:#8b5cf6">Structure</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">Core Components</div>
+          <div class="kv-grid">
+            <div class="kv-item">
+              <div class="kv-label">Table</div>
+              <div class="kv-value">A collection of related data structured in rows &amp; columns</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Field</div>
+              <div class="kv-value">An individual piece of data = one <strong>column</strong> in the table</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Record</div>
+              <div class="kv-value">Collection of all fields for one item = one <strong>row</strong> in the table</div>
+            </div>
+            <div class="kv-item">
+              <div class="kv-label">Entity</div>
+              <div class="kv-value">Another name for a single table in a database</div>
+            </div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">Simple vs Relational Database</div>
+          <ul class="points">
+            <li><strong>Simple database</strong> — one table only</li>
+            <li><strong>Relational database</strong> — multiple tables linked together using keys</li>
+          </ul>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>Remember: field = column, record = row. A common exam mistake is swapping them.</li>
+            <li>Modern databases follow "normalisation" rules (1NF, 2NF, 3NF) to reduce redundancy — worth reading about for deeper understanding, though not required by this syllabus.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 5. TYPES OF KEYS ═══════════════════ -->
+    <div class="card" style="--card-accent: #8b5cf6">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">🔑</span>
+          <span class="card-title">Types of Keys</span>
+        </div>
+        <span class="card-badge" style="background:rgba(139,92,246,0.12);color:#8b5cf6">Structure</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">Three Key Types</div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th style="color:#8b5cf6">Key Type</th>
+                <th style="color:#8b5cf6">Definition</th>
+                <th style="color:#8b5cf6">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:#10b981">Primary Key</strong></td>
+                <td>Field where every value is unique for each record</td>
+                <td>Unique identifier for every record</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#60a5fa">Foreign Key</strong></td>
+                <td>A primary key from one table appearing in another table</td>
+                <td>Creates a link / relationship between two tables</td>
+              </tr>
+              <tr>
+                <td><strong style="color:#f59e0b">Composite Key</strong></td>
+                <td>Two or more fields combined to create a unique identifier</td>
+                <td>Used when no single field is unique on its own</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section">
+          <div class="section-title">Benefits of a Primary Key</div>
+          <ul class="points">
+            <li>Prevents duplicate records being created</li>
+            <li>Helps with updating or deleting a specific record</li>
+            <li>Sets up relationship links between different tables</li>
+          </ul>
+        </div>
+        <div class="section">
+          <div class="section-title">Composite Key Example</div>
+          <ul class="points">
+            <li>Song title + Artist combined → very unlikely same artist releases same title twice</li>
+            <li>Neither field alone is unique; together they form a unique identifier</li>
+          </ul>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>In practice, auto-incrementing integers (1, 2, 3...) or UUIDs are the most common primary keys in real systems.</li>
+            <li>A foreign key enforces <strong>referential integrity</strong> — you can't add a foreign key value that doesn't exist in the parent table.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 6. RELATIONSHIPS ═══════════════════ -->
+    <div class="card" style="--card-accent: #10b981">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">🔗</span>
+          <span class="card-title">Relationships Between Entities</span>
+        </div>
+        <span class="card-badge" style="background:rgba(16,185,129,0.12);color:#10b981">Relations</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">One-to-One (1:1)</div>
+          <div class="rel-diagram">
+            <div>
+              <div class="rel-box">Student</div>
+              <div class="rel-label">One</div>
+            </div>
+            <span class="rel-arrow">——</span>
+            <div>
+              <div class="rel-box">Emergency Contact</div>
+              <div class="rel-label">One</div>
+            </div>
+          </div>
+          <ul class="points">
+            <li>One record in Entity A links to exactly one record in Entity B</li>
+            <li>Created by primary key → foreign key link</li>
+            <li>Example: one student has one emergency contact</li>
+          </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <div class="section-title">One-to-Many (1:M)</div>
+          <div class="rel-diagram">
+            <div>
+              <div class="rel-box">Student</div>
+              <div class="rel-label">One</div>
+            </div>
+            <span class="rel-arrow">——◀</span>
+            <div>
+              <div class="rel-box">Classes</div>
+              <div class="rel-label">Many</div>
+            </div>
+          </div>
+          <ul class="points">
+            <li>One record in Entity A links to multiple records in Entity B</li>
+            <li>Created by primary key → foreign key; foreign key side holds multiple records</li>
+            <li>Example: one student takes many classes</li>
+            <li>Most common relationship type in practice</li>
+          </ul>
+        </div>
+        <div class="divider"></div>
+        <div class="section">
+          <div class="section-title">Many-to-Many (M:M)</div>
+          <div class="rel-diagram">
+            <div>
+              <div class="rel-box">Customers</div>
+              <div class="rel-label">Many</div>
+            </div>
+            <span class="rel-arrow">◀——▶</span>
+            <div>
+              <div class="rel-box">Products</div>
+              <div class="rel-label">Many</div>
+            </div>
+          </div>
+          <ul class="points">
+            <li>Multiple records in A relate to multiple records in B</li>
+            <li>❌ <strong>NOT directly implemented</strong> in a relational database — bad for record keeping</li>
+            <li>✅ Resolved by creating a <strong>joining entity</strong> (junction table) between the two tables</li>
+            <li>Joining entity has its own primary key; the original PKs become foreign keys in it</li>
+            <li>This creates two 1:M relationships instead</li>
+            <li>Example: Customer → Orders (joining entity) → Products</li>
+          </ul>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>Entity Relationship Diagrams (ERDs) use crow's foot notation in industry (not just boxes and arrows).</li>
+            <li>The junction/joining table pattern is used everywhere in real databases: e.g. user_roles, order_items, student_courses tables.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 7. SQL — SELECTING DATA ═══════════════════ -->
+    <div class="card" style="--card-accent: #3b82f6">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">🔍</span>
+          <span class="card-title">SQL — Selecting Data</span>
+        </div>
+        <span class="card-badge" style="background:rgba(59,130,246,0.12);color:#3b82f6">SQL</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">Basic SELECT</div>
+          <div class="sql-block">
+            <span class="sql-kw">SELECT</span> field <span class="sql-kw">FROM</span> table<span class="sql-sym">;</span><br>
+            <span class="sql-kw">SELECT</span> Song_title, Genre <span class="sql-kw">FROM</span> Songs<span class="sql-sym">;</span><br>
+            <span class="sql-kw">SELECT</span> <span class="sql-sym">*</span> <span class="sql-kw">FROM</span> Songs<span class="sql-sym">;</span>
+            <span class="sql-comment">  -- * means ALL fields</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">WHERE — filtering records</div>
+          <div class="sql-block">
+            <span class="sql-kw">SELECT</span> Song_title, Artist <span class="sql-kw">FROM</span> Songs<br>
+            &nbsp;&nbsp;<span class="sql-kw">WHERE</span> Artist <span class="sql-sym">=</span> <span class="sql-str">'T. Singer'</span><span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">SELECT</span> Song_title, Artist <span class="sql-kw">FROM</span> Songs<br>
+            &nbsp;&nbsp;<span class="sql-kw">WHERE</span> Number_of_sales <span class="sql-sym">&gt;</span> <span class="sql-num">10000</span><span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">SELECT</span> Song_title <span class="sql-kw">FROM</span> Songs<br>
+            &nbsp;&nbsp;<span class="sql-kw">WHERE</span> Song_title <span class="sql-sym">&lt;=</span> <span class="sql-str">'M'</span><span class="sql-sym">;</span>
+            <span class="sql-comment"> -- works on text too</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">AND / OR / NOT</div>
+          <div class="sql-block">
+            <span class="sql-comment">-- AND: both conditions must be true</span><br>
+            <span class="sql-kw">WHERE</span> Artist <span class="sql-sym">=</span> <span class="sql-str">'T. Singer'</span> <span class="sql-kw">AND</span> Genre <span class="sql-sym">=</span> <span class="sql-str">'Rock'</span><br><br>
+            <span class="sql-comment">-- OR: either condition true</span><br>
+            <span class="sql-kw">WHERE</span> Artist <span class="sql-sym">=</span> <span class="sql-str">'T. Singer'</span> <span class="sql-kw">OR</span> Genre <span class="sql-sym">=</span> <span class="sql-str">'Rock'</span><br><br>
+            <span class="sql-comment">-- NOT: excludes matching records</span><br>
+            <span class="sql-kw">WHERE</span> <span class="sql-kw">NOT</span> Genre <span class="sql-sym">=</span> <span class="sql-str">'Rock'</span>
+          </div>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip — Exam Alert</div>
+          <ul>
+            <li>Text values must be in <strong>single quotes</strong>: <code style="color:#34d399">'Rock'</code></li>
+            <li>Numeric values must NOT be in quotes: <code style="color:#fbbf24">10000</code></li>
+            <li>Field/table names are case-sensitive — must match exactly</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 8. SQL — MODIFYING DATA ═══════════════════ -->
+    <div class="card" style="--card-accent: #f43f5e">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">✏️</span>
+          <span class="card-title">SQL — Insert, Update &amp; Delete</span>
+        </div>
+        <span class="card-badge" style="background:rgba(244,63,94,0.12);color:#f43f5e">Modify</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">INSERT — add a new record</div>
+          <div class="sql-block">
+            <span class="sql-kw">INSERT INTO</span> table <span class="sql-kw">VALUES</span> (val1, val2, val3)<span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">INSERT INTO</span> Songs <span class="sql-kw">VALUES</span><br>
+            &nbsp;&nbsp;(<span class="sql-num">005</span>, <span class="sql-str">'Forever'</span>, <span class="sql-str">'The 2 Rs'</span>, <span class="sql-str">'Rock'</span>, <span class="sql-num">5000</span>)<span class="sql-sym">;</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">UPDATE — amend an existing record</div>
+          <div class="sql-block">
+            <span class="sql-kw">UPDATE</span> table <span class="sql-kw">SET</span> field <span class="sql-sym">=</span> value<br>
+            &nbsp;&nbsp;<span class="sql-kw">WHERE</span> condition<span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">UPDATE</span> Songs <span class="sql-kw">SET</span> Artist <span class="sql-sym">=</span> <span class="sql-str">'The 3 Rs'</span><br>
+            &nbsp;&nbsp;<span class="sql-kw">WHERE</span> Artist <span class="sql-sym">=</span> <span class="sql-str">'The 2 Rs'</span><span class="sql-sym">;</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">DELETE — remove a record</div>
+          <div class="sql-block">
+            <span class="sql-kw">DELETE FROM</span> table <span class="sql-kw">WHERE</span> condition<span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">DELETE FROM</span> Songs <span class="sql-kw">WHERE</span> Song_ID <span class="sql-sym">=</span> <span class="sql-num">005</span><span class="sql-sym">;</span>
+          </div>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>Always use WHERE with DELETE — omitting it deletes ALL records in the table!</li>
+            <li>Use the primary key in DELETE's WHERE clause to avoid accidentally deleting wrong records (e.g. if two songs share a title).</li>
+            <li>In production systems, a "soft delete" (setting a deleted_at timestamp) is preferred over hard DELETE.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 9. SQL — MULTI-TABLE & ADVANCED ═══════════════════ -->
+    <div class="card" style="--card-accent: #f59e0b">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">⚡</span>
+          <span class="card-title">SQL — Multi-Table &amp; Advanced</span>
+        </div>
+        <span class="card-badge" style="background:rgba(245,158,11,0.12);color:#f59e0b">Advanced</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="section">
+          <div class="section-title">INNER JOIN — search across tables</div>
+          <div class="sql-block">
+            <span class="sql-kw">SELECT</span> table.field <span class="sql-kw">FROM</span> table1<br>
+            &nbsp;&nbsp;<span class="sql-kw">INNER JOIN</span> table2<br>
+            &nbsp;&nbsp;<span class="sql-kw">ON</span> table1.field <span class="sql-sym">=</span> table2.field<span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">SELECT</span> Songs.SongID, Artists.Artist<br>
+            &nbsp;&nbsp;<span class="sql-kw">FROM</span> Songs <span class="sql-kw">INNER JOIN</span> Artists<br>
+            &nbsp;&nbsp;<span class="sql-kw">ON</span> Songs.ArtistID <span class="sql-sym">=</span> Artists.ArtistID<span class="sql-sym">;</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">UNION — combine results from two tables</div>
+          <div class="sql-block">
+            <span class="sql-kw">SELECT</span> field <span class="sql-kw">FROM</span> table1<br>
+            &nbsp;&nbsp;<span class="sql-kw">UNION</span><br>
+            <span class="sql-kw">SELECT</span> field <span class="sql-kw">FROM</span> table2<span class="sql-sym">;</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">COUNT, GROUP BY, ORDER BY</div>
+          <div class="sql-block">
+            <span class="sql-kw">SELECT COUNT</span>(<span class="sql-sym">*</span>) <span class="sql-kw">FROM</span> Songs<span class="sql-sym">;</span>
+            <span class="sql-comment">  -- counts all records</span><br><br>
+            <span class="sql-kw">SELECT COUNT</span>(Song_ID), Genre<br>
+            &nbsp;&nbsp;<span class="sql-kw">FROM</span> Songs <span class="sql-kw">GROUP BY</span> Genre<span class="sql-sym">;</span><br><br>
+            <span class="sql-kw">SELECT COUNT</span>(Song_ID), Genre<br>
+            &nbsp;&nbsp;<span class="sql-kw">FROM</span> Songs <span class="sql-kw">GROUP BY</span> Genre<br>
+            &nbsp;&nbsp;<span class="sql-kw">ORDER BY</span> COUNT(Song_ID) <span class="sql-kw">DESC</span><span class="sql-sym">;</span>
+            <span class="sql-comment"> -- highest first</span><br><br>
+            <span class="sql-comment">-- Use ASC for lowest-to-highest</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">Wildcards with LIKE</div>
+          <div class="sql-block">
+            <span class="sql-comment">-- % = any number of characters</span><br>
+            <span class="sql-kw">WHERE</span> Artist <span class="sql-kw">LIKE</span> <span class="sql-str">'T%'</span>
+            <span class="sql-comment">  -- starts with T</span><br>
+            <span class="sql-kw">WHERE</span> Artist <span class="sql-kw">LIKE</span> <span class="sql-str">'%es'</span>
+            <span class="sql-comment"> -- ends with 'es'</span><br><br>
+            <span class="sql-comment">-- _ = exactly ONE character</span><br>
+            <span class="sql-kw">WHERE</span> Genre <span class="sql-kw">LIKE</span> <span class="sql-str">'P__'</span>
+            <span class="sql-comment">  -- P + 2 chars e.g. Pop</span>
+          </div>
+        </div>
+        <div class="bonus-tip">
+          <div class="bonus-label">★ Bonus Tip</div>
+          <ul>
+            <li>INNER JOIN only returns rows where there's a match in BOTH tables. In real practice, LEFT JOIN (returns all from left table) is used more frequently.</li>
+            <li>Modern SQL also has HAVING (like WHERE but for GROUP BY results): <code style="color:#fdba74">HAVING COUNT(*) > 1</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 10. SQL COMMAND REFERENCE ═══════════════════ -->
+    <div class="card full" style="--card-accent: #3b82f6">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">📋</span>
+          <span class="card-title">Complete SQL Command Reference (Table 5.6)</span>
+        </div>
+        <span class="card-badge" style="background:rgba(59,130,246,0.12);color:#3b82f6">Reference</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <table class="cmd-table">
+          <thead>
+            <tr><th>Command</th><th>Description</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="cmd-kw">SELECT</td><td>Select records from one or more tables</td></tr>
+            <tr><td class="cmd-kw">FROM</td><td>Specifies which table to select or delete data from</td></tr>
+            <tr><td class="cmd-kw">WHERE</td><td>Filter records for certain criteria</td></tr>
+            <tr><td class="cmd-kw">AND</td><td>Multiple criteria — finds records meeting ALL criteria</td></tr>
+            <tr><td class="cmd-kw">OR</td><td>Multiple criteria — finds records meeting AT LEAST ONE criteria</td></tr>
+            <tr><td class="cmd-kw">NOT</td><td>Records containing certain criteria are discarded from results</td></tr>
+            <tr><td class="cmd-kw">INSERT INTO</td><td>Insert a new record into a table</td></tr>
+            <tr><td class="cmd-kw">VALUES</td><td>Specifies values to insert into a table</td></tr>
+            <tr><td class="cmd-kw">UPDATE</td><td>Change an existing record in a database</td></tr>
+            <tr><td class="cmd-kw">SET</td><td>Specifies which data should be updated in the database</td></tr>
+            <tr><td class="cmd-kw">DELETE</td><td>Delete a record from a database</td></tr>
+            <tr><td class="cmd-kw">INNER JOIN</td><td>Selects records from multiple tables with matching values</td></tr>
+            <tr><td class="cmd-kw">ON</td><td>Defines the join condition — where the tables should be joined</td></tr>
+            <tr><td class="cmd-kw">UNION</td><td>Combines two or more sets of results from SELECT searches</td></tr>
+            <tr><td class="cmd-kw">COUNT</td><td>Counts the number of records matching a certain criteria</td></tr>
+            <tr><td class="cmd-kw">GROUP BY</td><td>Groups records in a database by one or more fields</td></tr>
+            <tr><td class="cmd-kw">ORDER BY</td><td>Orders a set of results from a search</td></tr>
+            <tr><td class="cmd-kw">DESC</td><td>Orders results in descending order (highest first)</td></tr>
+            <tr><td class="cmd-kw">ASC</td><td>Orders results in ascending order (lowest first)</td></tr>
+            <tr><td class="cmd-kw">LIKE</td><td>Searches for a specific pattern; used with wildcard searches</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ 11. EXAM TIPS SUMMARY ═══════════════════ -->
+    <div class="card full" style="--card-accent: #fb923c">
+      <div class="card-header" onclick="toggle(this)">
+        <div class="header-left">
+          <span class="card-icon">⭐</span>
+          <span class="card-title">Exam &amp; Practice Bonus Tips Summary</span>
+        </div>
+        <span class="card-badge" style="background:rgba(251,146,60,0.15);color:#fb923c">★ Bonus</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="kv-grid" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))">
+
+          <div class="bonus-tip" style="margin-top:0">
+            <div class="bonus-label">★ SQL Syntax Rules</div>
+            <ul>
+              <li>Text values → single quotes: <code style="color:#34d399">'Pop'</code></li>
+              <li>Numbers → no quotes: <code style="color:#fbbf24">10000</code></li>
+              <li>Field/table names are case-sensitive</li>
+              <li>Always end with semicolon <code style="color:#f472b6">;</code></li>
+            </ul>
+          </div>
+
+          <div class="bonus-tip" style="margin-top:0">
+            <div class="bonus-label">★ Key Mistakes to Avoid</div>
+            <ul>
+              <li>Confusing field (column) with record (row)</li>
+              <li>Using DELETE without WHERE — deletes all!</li>
+              <li>Treating data and information as the same</li>
+              <li>Forgetting composite keys need 2+ fields</li>
+            </ul>
+          </div>
+
+          <div class="bonus-tip" style="margin-top:0">
+            <div class="bonus-label">★ Modern Context (not on syllabus)</div>
+            <ul>
+              <li>NoSQL DBs (MongoDB) handle unstructured data</li>
+              <li>GDPR governs personal data use in UK/EU</li>
+              <li>BI tools (Power BI, Tableau) automate data extraction</li>
+              <li>Cloud databases (AWS RDS, Azure SQL) are industry standard</li>
+            </ul>
+          </div>
+
+          <div class="bonus-tip" style="margin-top:0">
+            <div class="bonus-label">★ Relationship Quick Recall</div>
+            <ul>
+              <li>1:1 → one PK links to one FK (e.g. student–passport)</li>
+              <li>1:M → most common; one PK to many FK</li>
+              <li>M:M → never direct; use junction table</li>
+              <li>Always resolved into two 1:M relationships</li>
+            </ul>
+          </div>
+
+          <div class="bonus-tip" style="margin-top:0">
+            <div class="bonus-label">★ Wildcard Cheatsheet</div>
+            <ul>
+              <li><code style="color:#fdba74">%</code> → any number of characters (0 or more)</li>
+              <li><code style="color:#fdba74">_</code> → exactly one character</li>
+              <li><code style="color:#fdba74">T%</code> → starts with T</li>
+              <li><code style="color:#fdba74">%es</code> → ends with "es"</li>
+              <li><code style="color:#fdba74">P__</code> → P followed by exactly 2 chars</li>
+            </ul>
+          </div>
+
+          <div class="bonus-tip" style="margin-top:0">
+            <div class="bonus-label">★ Checkpoint Answers (Quick)</div>
+            <ul>
+              <li>Structured = set format; Unstructured = no format</li>
+              <li>Data extraction → meaningful info for decisions</li>
+              <li>Field = column; Record = row</li>
+              <li>Primary key = unique identifier per record</li>
+              <li>SQL = Structured Query Language for database searches</li>
+              <li>SELECT = choose fields to output</li>
+              <li>UPDATE = change existing data</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+</div>
+
+<script>
+  function toggle(header) {
+    const card = header.parentElement;
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

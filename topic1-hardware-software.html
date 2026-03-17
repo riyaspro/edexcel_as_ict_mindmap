@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 1: Hardware & Software — Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #1e2330;
+    --accent-blue: #3b82f6;
+    --accent-cyan: #06b6d4;
+    --accent-violet: #8b5cf6;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-orange: #f97316;
+    --bonus: #fbbf24;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --glow-blue: rgba(59,130,246,0.15);
+    --glow-cyan: rgba(6,182,212,0.15);
+    --glow-violet: rgba(139,92,246,0.15);
+    --glow-green: rgba(16,185,129,0.15);
+    --glow-amber: rgba(245,158,11,0.15);
+    --glow-rose: rgba(244,63,94,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  .grid > * { min-width: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 10;
+    padding: 40px 60px 30px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(59,130,246,0.05) 0%, transparent 100%);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .header-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--accent-cyan);
+    text-transform: uppercase;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.3);
+    padding: 5px 12px;
+    border-radius: 4px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-cyan) 50%, var(--accent-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    margin-top: 6px;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .legend-bonus {
+    background: var(--bonus);
+    box-shadow: 0 0 8px rgba(251,191,36,0.5);
+  }
+
+  /* Search */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px;
+    width: 260px;
+    transition: border-color 0.2s;
+  }
+
+  .search-bar:focus-within {
+    border-color: var(--accent-blue);
+  }
+
+  .search-bar input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .search-bar input::placeholder { color: var(--text-muted); }
+
+  .search-icon { color: var(--text-muted); font-size: 14px; }
+
+  /* Nav tabs */
+  .nav {
+    position: relative;
+    z-index: 10;
+    padding: 0 60px;
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    position: relative;
+  }
+
+  .nav-tab:hover { color: var(--text-dim); }
+
+  .nav-tab.active {
+    color: var(--text);
+    border-bottom-color: var(--accent-cyan);
+  }
+
+  .nav-tab .dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 7px;
+    vertical-align: middle;
+  }
+
+  /* Main content */
+  .content {
+    position: relative;
+    z-index: 5;
+    padding: 40px 60px;
+    display: none;
+  }
+
+  .content.active { display: block; }
+
+  /* Section header */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Cards grid */
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.25s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 12px 12px 0 0;
+    transition: opacity 0.3s;
+    opacity: 0.6;
+  }
+
+  .card:hover {
+    border-color: rgba(255,255,255,0.08);
+    transform: translateY(-2px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  /* Color variants */
+  .card-blue::before { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+  .card-blue:hover { box-shadow: 0 8px 32px var(--glow-blue); }
+
+  .card-violet::before { background: linear-gradient(90deg, var(--accent-violet), #a78bfa); }
+  .card-violet:hover { box-shadow: 0 8px 32px var(--glow-violet); }
+
+  .card-green::before { background: linear-gradient(90deg, var(--accent-green), #34d399); }
+  .card-green:hover { box-shadow: 0 8px 32px var(--glow-green); }
+
+  .card-amber::before { background: linear-gradient(90deg, var(--accent-amber), #fcd34d); }
+  .card-amber:hover { box-shadow: 0 8px 32px var(--glow-amber); }
+
+  .card-rose::before { background: linear-gradient(90deg, var(--accent-rose), #fb7185); }
+  .card-rose:hover { box-shadow: 0 8px 32px var(--glow-rose); }
+
+  .card-cyan::before { background: linear-gradient(90deg, var(--accent-cyan), #67e8f9); }
+  .card-cyan:hover { box-shadow: 0 8px 32px var(--glow-cyan); }
+
+  .card-orange::before { background: linear-gradient(90deg, var(--accent-orange), #fdba74); }
+  .card-orange:hover { box-shadow: 0 8px 32px rgba(249,115,22,0.15); }
+
+  /* Card elements */
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-blue { background: rgba(59,130,246,0.15); }
+  .icon-violet { background: rgba(139,92,246,0.15); }
+  .icon-green { background: rgba(16,185,129,0.15); }
+  .icon-amber { background: rgba(245,158,11,0.15); }
+  .icon-rose { background: rgba(244,63,94,0.15); }
+  .icon-cyan { background: rgba(6,182,212,0.15); }
+  .icon-orange { background: rgba(249,115,22,0.15); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+  }
+
+  .card-subtitle {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Tags */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  .tag-blue { background: rgba(59,130,246,0.12); color: #93c5fd; border: 1px solid rgba(59,130,246,0.2); }
+  .tag-violet { background: rgba(139,92,246,0.12); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.2); }
+  .tag-green { background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.2); }
+  .tag-amber { background: rgba(245,158,11,0.12); color: #fcd34d; border: 1px solid rgba(245,158,11,0.2); }
+  .tag-rose { background: rgba(244,63,94,0.12); color: #fda4af; border: 1px solid rgba(244,63,94,0.2); }
+  .tag-cyan { background: rgba(6,182,212,0.12); color: #a5f3fc; border: 1px solid rgba(6,182,212,0.2); }
+  .tag-orange { background: rgba(249,115,22,0.12); color: #fdba74; border: 1px solid rgba(249,115,22,0.2); }
+
+  /* List items */
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .item-list li {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  .item-list li::before {
+    content: '—';
+    color: var(--text-muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .item-list li strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Key term highlight */
+  .kw {
+    color: var(--accent-cyan);
+    font-weight: 500;
+  }
+
+  /* Bonus tip */
+  .bonus-card {
+    background: rgba(251,191,36,0.05);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    position: relative;
+    min-width: 0;
+  }
+
+  .bonus-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--bonus), transparent);
+    border-radius: 10px 10px 0 0;
+  }
+
+  .bonus-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bonus);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bonus-label::before {
+    content: '★';
+    font-size: 10px;
+  }
+
+  .bonus-text {
+    font-size: 11px;
+    color: #fef3c7;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  /* Expandable card */
+  .expandable .card-body {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .expandable.open .card-body { display: block; }
+
+  .expand-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--text-muted);
+    cursor: pointer;
+    margin-top: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: none;
+    border: none;
+    padding: 0;
+    transition: color 0.2s;
+  }
+
+  .expand-btn:hover { color: var(--text-dim); }
+
+  .expand-icon {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-style: normal;
+  }
+
+  .expandable.open .expand-icon { transform: rotate(180deg); }
+
+  /* Table */
+  .mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 10px;
+    table-layout: fixed;
+    word-break: break-word;
+  }
+
+  .mini-table th {
+    text-align: left;
+    padding: 7px 10px;
+    background: rgba(255,255,255,0.03);
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+
+  .mini-table td {
+    padding: 7px 10px;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    line-height: 1.5;
+    vertical-align: top;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+
+  .mini-table td:first-child {
+    color: var(--text);
+    font-weight: 500;
+    white-space: normal;
+    word-break: break-word;
+    width: 38%;
+  }
+
+  .mini-table td:last-child {
+    width: 62%;
+  }
+
+  /* For 3-column tables, distribute evenly */
+  .mini-table th:first-child,
+  .mini-table td:first-child:not(:only-child) {
+    width: auto;
+  }
+
+  .mini-table tr:last-child td { border-bottom: none; }
+
+  /* Binary visual */
+  .binary-demo {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 12px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .binary-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 4px;
+  }
+
+  .binary-cell {
+    flex: 1;
+    text-align: center;
+    padding: 6px 4px;
+    font-size: 10px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .binary-cell.val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    border-top: none;
+  }
+
+  .binary-cell.active { color: var(--accent-green); }
+  .binary-cell.val.active { color: var(--accent-green); }
+
+  .binary-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* Exam tip */
+  .exam-tip {
+    background: rgba(59,130,246,0.06);
+    border: 1px solid rgba(59,130,246,0.2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+
+  .exam-tip-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .exam-tip-label::before { content: '📋'; font-size: 10px; }
+
+  .exam-tip p {
+    font-size: 11px;
+    color: #bfdbfe;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  /* Pill badge */
+  .pill {
+    display: inline-block;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    text-transform: uppercase;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+
+  .pill-blue { background: rgba(59,130,246,0.2); color: #93c5fd; }
+  .pill-green { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .pill-amber { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .pill-rose { background: rgba(244,63,94,0.2); color: #fda4af; }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 28px 0; }
+
+  /* Search highlight */
+  .highlight { background: rgba(251,191,36,0.3); border-radius: 2px; }
+
+  /* Scroll hint */
+  .scroll-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    padding: 8px 0;
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .header { padding: 24px 20px 20px; }
+    .nav { padding: 0 20px; }
+    .content { padding: 24px 20px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+
+  /* Animated entrance */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .content.active .card {
+    animation: fadeUp 0.3s ease both;
+  }
+
+  .content.active .card:nth-child(1) { animation-delay: 0.02s; }
+  .content.active .card:nth-child(2) { animation-delay: 0.05s; }
+  .content.active .card:nth-child(3) { animation-delay: 0.08s; }
+  .content.active .card:nth-child(4) { animation-delay: 0.11s; }
+  .content.active .card:nth-child(5) { animation-delay: 0.14s; }
+  .content.active .card:nth-child(6) { animation-delay: 0.17s; }
+  .content.active .card:nth-child(7) { animation-delay: 0.20s; }
+  .content.active .card:nth-child(8) { animation-delay: 0.23s; }
+
+  /* Sticky nav */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10,12,16,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="header-badge">Unit 1 · Topic 1 · AS ICT</div>
+      <h1>Hardware &amp; Software</h1>
+      <div class="header-sub">Interactive Exam Reference · Pearson Cambridge</div>
+    </div>
+    <div>
+      <div class="search-bar">
+        <span class="search-icon">⌕</span>
+        <input type="text" placeholder="Search concepts..." id="searchInput" oninput="doSearch(this.value)">
+      </div>
+      <div class="legend" style="margin-top:12px;">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent-cyan)"></div> Syllabus content</div>
+        <div class="legend-item"><div class="legend-dot legend-bonus"></div> Bonus / current practice tips</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--accent-blue)"></div> Exam tips</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-nav">
+  <div class="nav" id="nav">
+    <button class="nav-tab active" onclick="showTab(0)" data-tab="0"><span class="dot" style="background:var(--accent-cyan)"></span>Overview</button>
+    <button class="nav-tab" onclick="showTab(1)" data-tab="1"><span class="dot" style="background:var(--accent-blue)"></span>Devices &amp; Features</button>
+    <button class="nav-tab" onclick="showTab(2)" data-tab="2"><span class="dot" style="background:var(--accent-violet)"></span>Storage &amp; Memory</button>
+    <button class="nav-tab" onclick="showTab(3)" data-tab="3"><span class="dot" style="background:var(--accent-green)"></span>Connectivity</button>
+    <button class="nav-tab" onclick="showTab(4)" data-tab="4"><span class="dot" style="background:var(--accent-amber)"></span>Performance</button>
+    <button class="nav-tab" onclick="showTab(5)" data-tab="5"><span class="dot" style="background:var(--accent-rose)"></span>Binary &amp; Data</button>
+    <button class="nav-tab" onclick="showTab(6)" data-tab="6"><span class="dot" style="background:var(--accent-orange)"></span>Software</button>
+    <button class="nav-tab" onclick="showTab(7)" data-tab="7"><span class="dot" style="background:#a78bfa)"></span>Key Terms</button>
+  </div>
+</div>
+
+<!-- TAB 0: OVERVIEW -->
+<div class="content active" id="tab-0">
+  <div class="section-title">Topic Overview</div>
+  <div class="grid grid-4">
+    <div class="card card-cyan">
+      <div class="card-header">
+        <div class="card-icon icon-cyan">🖥️</div>
+        <div><div class="card-title">Devices &amp; Features</div><div class="card-subtitle">Hardware types</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Features vs Functions distinction</li>
+        <li>Portability, Performance, Storage</li>
+        <li>UI, Connectivity, Media support</li>
+        <li>Energy, Expansion, Security</li>
+      </ul>
+    </div>
+    <div class="card card-violet">
+      <div class="card-header">
+        <div class="card-icon icon-violet">💾</div>
+        <div><div class="card-title">Storage &amp; Memory</div><div class="card-subtitle">HDD, SSD, RAM, ROM</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Magnetic vs Solid-state</li>
+        <li>RAID storage types</li>
+        <li>ROM (non-volatile) vs RAM (volatile)</li>
+        <li>Embedded systems &amp; firmware</li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">🔗</div>
+        <div><div class="card-title">Connectivity</div><div class="card-subtitle">Wired &amp; wireless</div></div>
+      </div>
+      <ul class="item-list">
+        <li>USB, HDMI, VGA, DisplayPort</li>
+        <li>WiFi (WNIC), Bluetooth, NFC</li>
+        <li>USB-C universal standard</li>
+        <li>IoT &amp; Technological Convergence</li>
+      </ul>
+    </div>
+    <div class="card card-amber">
+      <div class="card-header">
+        <div class="card-icon icon-amber">⚡</div>
+        <div><div class="card-title">Performance Factors</div><div class="card-subtitle">5 assessment factors</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Speed (GHz &amp; cores)</li>
+        <li>Capacity, Portability</li>
+        <li>Bandwidth, Power efficiency</li>
+      </ul>
+    </div>
+    <div class="card card-rose">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🔢</div>
+        <div><div class="card-title">Binary &amp; Data</div><div class="card-subtitle">Number systems</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Denary ↔ Binary conversion</li>
+        <li>File size units (KiB, MiB, GiB)</li>
+        <li>Transfer time expressions</li>
+        <li>ASCII encoding</li>
+      </ul>
+    </div>
+    <div class="card card-orange">
+      <div class="card-header">
+        <div class="card-icon icon-orange">⚙️</div>
+        <div><div class="card-title">Software</div><div class="card-subtitle">Systems &amp; Application</div></div>
+      </div>
+      <ul class="item-list">
+        <li>OS roles: devices, processes, users, security</li>
+        <li>Free, Open-source, Proprietary</li>
+        <li>Licence types (single/multi/network)</li>
+        <li>Patches, Updates, Upgrades</li>
+      </ul>
+    </div>
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">📋</div>
+        <div><div class="card-title">Exam Skills</div><div class="card-subtitle">How to answer</div></div>
+      </div>
+      <ul class="item-list">
+        <li>When discussing features — pick a device you know well</li>
+        <li>Always justify answers with context</li>
+        <li>Check: odd denary → binary ends in 1</li>
+        <li>Use real-world examples in analysis questions</li>
+      </ul>
+      <div class="exam-tip">
+        <div class="exam-tip-label">Exam Tip</div>
+        <p>If a question doesn't name a device, choose one you're confident discussing. Don't be adventurous.</p>
+      </div>
+    </div>
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">📚</div>
+        <div><div class="card-title">Learning Objectives</div><div class="card-subtitle">What you must know</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Features &amp; functions of computers, peripherals, mobiles, storage, embedded systems</li>
+        <li>Technologies used by devices &amp; their effects</li>
+        <li>Technological convergence</li>
+        <li>Firmware definition</li>
+        <li>Binary/denary conversion &amp; file size calculation</li>
+        <li>OS purpose &amp; functions</li>
+        <li>Software types, licences &amp; updates</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 1: DEVICES & FEATURES -->
+<div class="content" id="tab-1">
+  <div class="section-title">Features &amp; Functions of Devices</div>
+  <div class="grid grid-2">
+
+    <div class="card card-cyan">
+      <div class="card-header">
+        <div class="card-icon icon-cyan">📱</div>
+        <div><div class="card-title">Feature vs Function</div><div class="card-subtitle">Core distinction</div></div>
+      </div>
+      <ul class="item-list">
+        <li><strong>Feature</strong> = a distinctive/characteristic part of a device (e.g. touchscreen, metal case)</li>
+        <li><strong>Function</strong> = how a device is used / what it is used for (e.g. make calls, play games)</li>
+        <li>The same feature can serve different functions for different users</li>
+      </ul>
+      <div class="tags">
+        <span class="tag tag-cyan">Feature</span>
+        <span class="tag tag-cyan">Function</span>
+        <span class="tag tag-cyan">Device</span>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🎒</div>
+        <div><div class="card-title">Portability</div><div class="card-subtitle">Ease of carrying a device</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Smaller = more portable (fits in pocket/bag)</li>
+        <li>Important for: mobile phones, tablets, external storage</li>
+        <li>Less important for: desktop PC, games console, smart TV</li>
+        <li>Trade-off: very small devices may have fewer features or be fragile</li>
+        <li>More storage built in → larger &amp; heavier → less portable</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Modern ultrabooks like MacBook Air and Surface Pro push portability limits — under 1.2 kg while maintaining full processor performance. Useful real-world example for exam analysis questions.</div>
+      </div>
+    </div>
+
+    <div class="card card-violet">
+      <div class="card-header">
+        <div class="card-icon icon-violet">🖱️</div>
+        <div><div class="card-title">User Interface</div><div class="card-subtitle">How users interact with devices</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Mouse: 2 buttons + scroll wheel (hardware-based UI)</li>
+        <li>Desktop PC: graphical UI — windows, icons, menus, pointers</li>
+        <li>Touchscreen: screen acts as display AND input device combined</li>
+        <li>Simple UI = 2 buttons; Complex UI = text entry, icons, voice</li>
+        <li>UI must be as simple as possible for the user to use easily</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Voice UIs (like Siri, Alexa, Google Assistant) are now a key UI type not in older textbooks. Natural Language Processing (NLP) has made voice a primary interface on smart speakers and modern phones.</div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">🔒</div>
+        <div><div class="card-title">Security Features</div><div class="card-subtitle">Protecting device data</div></div>
+      </div>
+      <ul class="item-list">
+        <li><strong>Password:</strong> basic but vulnerable to brute-force software</li>
+        <li><strong>Biometric devices:</strong> use biological data (fingerprint, facial features, iris, voice)</li>
+        <li>Biometric data is extremely difficult to fake → more secure</li>
+        <li><strong>Chip and PIN</strong></li>
+        <li><strong>RFID tags:</strong> track devices, prevent loss</li>
+        <li><strong>NFC:</strong> contactless payments, data sharing in close proximity</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Multi-factor authentication (MFA) — combining password + biometric + OTP — is current industry standard. This extends the syllabus concept of layered security and is worth mentioning in evaluation questions.</div>
+      </div>
+    </div>
+
+    <div class="card card-amber">
+      <div class="card-header">
+        <div class="card-icon icon-amber">🌐</div>
+        <div><div class="card-title">Technological Convergence</div><div class="card-subtitle">Multiple technologies → one device</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Two or more devices combined to create a single device/product/service</li>
+        <li>Example: Smart TV = TV + web browser + webcam + streaming</li>
+        <li>Example: Tablet = computer + camera + GPS + phone</li>
+        <li><strong>IoT (Internet of Things):</strong> everyday devices (fridge, toaster, washing machine) connected to internet via sensors</li>
+        <li>IoT uses sensors (e.g. car park monitors, temperature sensors)</li>
+        <li>Enabled by miniaturisation of microprocessors</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Wearables (smartwatches, fitness trackers) are a prime exam example of convergence — they combine GPS, heart rate sensor, storage, Bluetooth, display and sometimes NFC for payments into a device smaller than a watch.</div>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🧩</div>
+        <div><div class="card-title">Expansion Capability</div><div class="card-subtitle">Adding to a device</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Some devices have a fixed structure — nothing can be added</li>
+        <li><strong>Expansion capacity:</strong> ability to add parts (e.g. more storage via micro SD card)</li>
+        <li>Important for: desktop PCs, games consoles, NAS</li>
+        <li>Many modern phones have no expansion slot (fixed storage)</li>
+        <li>Expansion can increase performance but also device size</li>
+      </ul>
+    </div>
+
+    <div class="card card-cyan">
+      <div class="card-header">
+        <div class="card-icon icon-cyan">🔋</div>
+        <div><div class="card-title">Energy Consumption</div><div class="card-subtitle">Power use by devices</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Low energy consumption = more convenient (less charging) + eco-friendly + cost-effective</li>
+        <li>Battery life affects portability: 2-hour battery = less useful for portable use</li>
+        <li>Most modern batteries use liquid electrolyte (lithium)</li>
+        <li>Solid-state batteries in development: smaller, more efficient, longer-lasting</li>
+        <li>SSDs use less power than HDDs (no moving parts)</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Energy Star ratings and low-power modes (like ARM chips in Apple Silicon) are industry benchmarks. Apple's M-series chips dramatically cut power use vs Intel — great example of performance + power efficiency trade-offs.</div>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">📡</div>
+        <div><div class="card-title">Media Support</div><div class="card-subtitle">Storage media types</div></div>
+      </div>
+      <ul class="item-list">
+        <li><strong>Memory cards</strong> (e.g. SD cards): removable, transferable between devices</li>
+        <li><strong>Flash memory</strong> (e.g. USB drives): portable, no moving parts</li>
+        <li><strong>Optical disks</strong> (CD/DVD/Blu-ray): fragile, plastic waste concern, being phased out</li>
+        <li>Many modern computers no longer include optical drives</li>
+        <li>Cloud storage increasingly replacing physical media</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Cloud storage (Google Drive, OneDrive, iCloud) has largely replaced optical media. As cloud adoption grows, local media support may matter less — relevant when evaluating device media features.</div>
+      </div>
+    </div>
+
+    <!-- Sensors table card -->
+    <div class="card card-violet expandable" onclick="toggleExpand(this)">
+      <div class="card-header">
+        <div class="card-icon icon-violet">📡</div>
+        <div><div class="card-title">Sensors</div><div class="card-subtitle">Input devices from surroundings</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Collect data from the immediate environment</li>
+        <li>Used across devices: tablets → washing machines</li>
+      </ul>
+      <button class="expand-btn">See sensor types <i class="expand-icon">▾</i></button>
+      <div class="card-body">
+        <table class="mini-table">
+          <tr><th>Sensor</th><th>Function</th></tr>
+          <tr><td>Light sensor</td><td>Adjusts screen brightness; measures heart rate (smartwatch)</td></tr>
+          <tr><td>Accelerometer</td><td>Detects device orientation; changes screen rotation</td></tr>
+          <tr><td>Motion sensor</td><td>Counts steps; detects gaming movement</td></tr>
+          <tr><td>Temperature sensor</td><td>Measures water temperature in smart washing machines</td></tr>
+          <tr><td>GPS</td><td>Satellite-based navigation; locates lost/stolen devices</td></tr>
+        </table>
+        <div class="bonus-card">
+          <div class="bonus-label">Bonus Tip</div>
+          <div class="bonus-text">Modern phones now have barometers (altitude), magnetometers (compass), proximity sensors (screen off during calls), and SpO2 sensors (blood oxygen). These expand IoT capabilities considerably.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">📍</div>
+        <div><div class="card-title">GPS</div><div class="card-subtitle">Global Positioning System</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Satellite-based navigation system</li>
+        <li>Used for: directions, locating lost/stolen devices</li>
+        <li>Hardware is very small (&lt; size of a battery) → fits in most devices</li>
+        <li>Increases power usage (system constantly active)</li>
+        <li>Used by: surveyors, pilots, scientists, rescue workers</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 2: STORAGE & MEMORY -->
+<div class="content" id="tab-2">
+  <div class="section-title">Storage &amp; Memory</div>
+  <div class="grid grid-2">
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">💿</div>
+        <div><div class="card-title">Storage Types</div><div class="card-subtitle">How data is physically stored</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Type</th><th>How it works</th><th>Used in</th></tr>
+        <tr><td>Magnetic (HDD)</td><td>Electromagnets store data on spinning disks; has moving parts</td><td>Desktops, servers</td></tr>
+        <tr><td>Solid-state (SSD)</td><td>Electronics/integrated circuits; no moving parts</td><td>Laptops, phones, tablets</td></tr>
+        <tr><td>Optical (CD/DVD)</td><td>Laser reads/writes data; fragile; mostly legacy</td><td>Old PCs, archiving</td></tr>
+      </table>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">NVMe SSDs (connected via PCIe) are now standard in high-performance laptops — up to 7x faster than SATA SSDs. Great example for speed/performance questions.</div>
+      </div>
+    </div>
+
+    <div class="card card-violet">
+      <div class="card-header">
+        <div class="card-icon icon-violet">🗄️</div>
+        <div><div class="card-title">RAID Storage</div><div class="card-subtitle">Redundant Array of Independent Disks</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Multiple storage devices combined to act as one larger device</li>
+        <li><strong>RAID 0:</strong> increases performance — used in supercomputers</li>
+        <li><strong>RAID 1:</strong> data protection — mirrors data across all drives; if one fails, data is safe</li>
+        <li>Can be cheaper than buying one large capacity drive</li>
+        <li>Used when intensive tasks need large amounts of data read/written quickly</li>
+      </ul>
+      <div class="exam-tip">
+        <div class="exam-tip-label">Exam Tip</div>
+        <p>RAID 0 = performance. RAID 1 = redundancy/backup. Don't mix them up.</p>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">🧠</div>
+        <div><div class="card-title">Memory Types</div><div class="card-subtitle">RAM vs ROM</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Type</th><th>Volatile?</th><th>Content</th></tr>
+        <tr><td>RAM</td><td>Yes (volatile)</td><td>Data &amp; programs currently running</td></tr>
+        <tr><td>ROM</td><td>No (non-volatile)</td><td>Start-up instructions for the device</td></tr>
+      </table>
+      <ul class="item-list" style="margin-top:10px;">
+        <li>More RAM → better performance (can process more tasks simultaneously)</li>
+        <li>More RAM = larger device = less portable</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Modern devices use LPDDR5 RAM (Low Power DDR5) — faster and more energy-efficient than standard DDR5. Apple's Unified Memory Architecture merges CPU/GPU RAM for efficiency.</div>
+      </div>
+    </div>
+
+    <div class="card card-amber">
+      <div class="card-header">
+        <div class="card-icon icon-amber">🔧</div>
+        <div><div class="card-title">Embedded Systems</div><div class="card-subtitle">Dedicated-purpose devices</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Has a <strong>single function or limited functions</strong></li>
+        <li>Has <strong>dedicated hardware</strong></li>
+        <li><strong>Not easily reprogrammed</strong> by the user</li>
+        <li><strong>Built into a single electronic chip</strong></li>
+        <li>Hardware = <strong>microprocessor</strong> (small version of a processor)</li>
+        <li>Examples: digital alarm clock, robot vacuum cleaner, smart TV, smart watch, security system, air conditioning system, electronic calculator</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Modern cars contain 50–100+ embedded systems (ABS, engine control, airbags, infotainment). Raspberry Pi is a popular single-board computer that demonstrates miniaturisation — it performs computer functions on a single board.</div>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <div class="card-header">
+        <div class="card-icon icon-rose">📟</div>
+        <div><div class="card-title">Firmware</div><div class="card-subtitle">Basic instructions for operation</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Software stored in ROM within embedded systems</li>
+        <li>Contains basic instructions allowing a system to function</li>
+        <li>Contains: <strong>BIOS</strong> (Basic Input/Output System) + <strong>Bootloader</strong></li>
+        <li><strong>BIOS:</strong> set of instructions to boot up; initialises hardware; prepares OS</li>
+        <li><strong>Bootloader:</strong> responsible for loading the operating system</li>
+        <li>In a general-purpose computer, firmware is stored in ROM (not a single chip)</li>
+      </ul>
+      <div class="exam-tip">
+        <div class="exam-tip-label">Exam Tip</div>
+        <p>BIOS initialises hardware → Bootloader loads the OS. Remember this sequence.</p>
+      </div>
+    </div>
+
+    <div class="card card-cyan">
+      <div class="card-header">
+        <div class="card-icon icon-cyan">⚡</div>
+        <div><div class="card-title">Miniaturisation</div><div class="card-subtitle">Making devices smaller</div></div>
+      </div>
+      <ul class="item-list">
+        <li>More <strong>transistors</strong> fitted onto an <strong>integrated circuit (IC)</strong></li>
+        <li>Device can be made smaller but retain similar functions</li>
+        <li>ICs used in <strong>embedded systems</strong></li>
+        <li>Allows convergence: multiple technologies in one small device</li>
+        <li>Example: Raspberry Pi — full computer on a single board</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 3: CONNECTIVITY -->
+<div class="content" id="tab-3">
+  <div class="section-title">Connectivity</div>
+  <div class="grid grid-2">
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔌</div>
+        <div><div class="card-title">Wired Connections</div><div class="card-subtitle">Physical cable types</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Cable</th><th>Use</th><th>Speed/Notes</th></tr>
+        <tr><td>USB (A/B/C)</td><td>Peripherals, storage, charging</td><td>USB3 faster than USB2; USB-C universal</td></tr>
+        <tr><td>HDMI</td><td>High-def video + audio</td><td>Faster than VGA; better viewing quality</td></tr>
+        <tr><td>VGA</td><td>Older monitor connections</td><td>Slower data than HDMI</td></tr>
+        <tr><td>DisplayPort (DP)</td><td>High-res monitor connection</td><td>Higher bandwidth than HDMI</td></tr>
+        <tr><td>Ethernet</td><td>Wired network connection</td><td>Reliable, fast, no interference</td></tr>
+      </table>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Thunderbolt 4 (uses USB-C connector) carries data at 40Gbps and can also carry DisplayPort video and power — a single cable can charge, display, and transfer data simultaneously. Increasingly common on modern laptops.</div>
+      </div>
+    </div>
+
+    <div class="card card-cyan">
+      <div class="card-header">
+        <div class="card-icon icon-cyan">📶</div>
+        <div><div class="card-title">Wireless Connections</div><div class="card-subtitle">No physical port required</div></div>
+      </div>
+      <ul class="item-list">
+        <li><strong>WiFi:</strong> requires WNIC (Wireless Network Interface Card) built into device</li>
+        <li><strong>Bluetooth:</strong> requires Bluetooth chip; short-range device communication</li>
+        <li><strong>NFC (Near Field Communication):</strong> very close proximity; contactless payments; sharing photos</li>
+        <li>Wireless → device can be smaller (no port needed) → more portable</li>
+        <li>Devices needing portability must have wireless connection</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">WiFi 6 (802.11ax) and WiFi 7 (802.11be) are the latest standards — faster, less congested in high-density areas. 5G cellular connectivity is also now a key wireless feature of mobile devices, enabling IoT at scale.</div>
+      </div>
+    </div>
+
+    <div class="card card-violet">
+      <div class="card-header">
+        <div class="card-icon icon-violet">🔌</div>
+        <div><div class="card-title">USB Types</div><div class="card-subtitle">Connectors &amp; standards</div></div>
+      </div>
+      <ul class="item-list">
+        <li>All USB cables: wide flat <strong>Type A</strong> at computer/power adapter end</li>
+        <li><strong>USB2:</strong> original speed standard</li>
+        <li><strong>USB3:</strong> faster data transmission than USB2 (SuperSpeed)</li>
+        <li><strong>USB-C:</strong> most recent; universal standard; symmetrical plug; charges + transfers data + video</li>
+        <li><strong>Micro USB:</strong> for power banks, older wireless headphones</li>
+        <li><strong>Apple Lightning:</strong> proprietary (being replaced by USB-C)</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">EU mandated USB-C as the universal charger standard for all mobile devices from 2024. Apple switched iPhone 15 to USB-C as a result. This is a great real-world example of standardisation in connectivity.</div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">📲</div>
+        <div><div class="card-title">NFC &amp; QR Codes</div><div class="card-subtitle">Short-range &amp; visual connectivity</div></div>
+      </div>
+      <ul class="item-list">
+        <li><strong>NFC:</strong> secure encryption; very close proximity; contactless payments; share data (photos) between phones</li>
+        <li><strong>QR Code:</strong> type of barcode; stores data (link to web page, document); scanned via digital camera</li>
+        <li>QR: processed by device → opens web page automatically</li>
+        <li>Beneficial: stores large amounts of info difficult to print on a product</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">QR codes surged post-COVID for menus, check-ins, and payments. Dynamic QR codes (where the URL can be changed without reprinting) are now widely used in marketing and logistics tracking.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 4: PERFORMANCE -->
+<div class="content" id="tab-4">
+  <div class="section-title">Performance Assessment Factors</div>
+  <div class="grid grid-2">
+
+    <div class="card card-amber">
+      <div class="card-header">
+        <div class="card-icon icon-amber">⚡</div>
+        <div><div class="card-title">Speed</div><div class="card-subtitle">Processor clock speed &amp; cores</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Measured in <strong>gigahertz (GHz)</strong></li>
+        <li>1 GHz = 1 billion instructions per second</li>
+        <li>3.5 GHz processes more instructions than 2.4 GHz</li>
+        <li><strong>Cores:</strong> each core processes one instruction at a time</li>
+        <li>Dual-core = 2 simultaneous; quad-core = 4 simultaneous</li>
+        <li>More cores → better multitasking performance</li>
+      </ul>
+      <div class="exam-tip">
+        <div class="exam-tip-label">Exam Tip</div>
+        <p>More cores doesn't always mean faster for single-threaded tasks. Mention both clock speed and core count when discussing processor speed.</p>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Modern processors use heterogeneous core designs — Apple M4 has performance cores and efficiency cores. This maximises speed when needed while conserving battery when idle.</div>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">💾</div>
+        <div><div class="card-title">Capacity</div><div class="card-subtitle">Amount of storage</div></div>
+      </div>
+      <ul class="item-list">
+        <li>How much data can be stored</li>
+        <li>More storage capacity = higher performance (more user convenience)</li>
+        <li>A device that stores more data is often seen as higher performance</li>
+        <li>More storage hardware = larger device = less portable</li>
+      </ul>
+    </div>
+
+    <div class="card card-cyan">
+      <div class="card-header">
+        <div class="card-icon icon-cyan">📡</div>
+        <div><div class="card-title">Bandwidth</div><div class="card-subtitle">Network data transfer speed</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Maximum amount of data transferable per unit time across a network</li>
+        <li>Measured in <strong>Gigabytes per second (Gbps)</strong></li>
+        <li>40 Gbps bandwidth → can send 40 GB in 1 second</li>
+        <li>Higher bandwidth = more data sent at once = higher performance</li>
+        <li>Allows devices on the network to receive needed data faster</li>
+      </ul>
+      <div class="bonus-card">
+        <div class="bonus-label">Bonus Tip</div>
+        <div class="bonus-text">Bandwidth is shared between all users on a network. In exam questions about networks, mention contention — if many users share bandwidth simultaneously, each user gets less effective bandwidth.</div>
+      </div>
+    </div>
+
+    <div class="card card-green">
+      <div class="card-header">
+        <div class="card-icon icon-green">🔋</div>
+        <div><div class="card-title">Power Efficiency</div><div class="card-subtitle">Energy use per task</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Devices using energy more slowly = higher performance perception</li>
+        <li>More convenient (less frequent charging)</li>
+        <li>More cost-effective (less electricity used)</li>
+        <li>Kinder to the environment</li>
+        <li>Low power use = typically better for portability</li>
+      </ul>
+    </div>
+
+    <div class="card card-violet">
+      <div class="card-header">
+        <div class="card-icon icon-violet">📊</div>
+        <div><div class="card-title">Performance Summary Table</div><div class="card-subtitle">5 factors at a glance</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Factor</th><th>Key metric</th><th>Trade-off</th></tr>
+        <tr><td>Speed</td><td>GHz + core count</td><td>Higher power use</td></tr>
+        <tr><td>Capacity</td><td>GB / TB storage</td><td>Larger, heavier device</td></tr>
+        <tr><td>Portability</td><td>Size &amp; weight</td><td>Fewer features</td></tr>
+        <tr><td>Bandwidth</td><td>Gbps</td><td>Network infrastructure cost</td></tr>
+        <tr><td>Power efficiency</td><td>W (watts)</td><td>May limit speed</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-rose">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🧮</div>
+        <div><div class="card-title">Processor Details</div><div class="card-subtitle">How processors work</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Processes all data and instructions input to the device</li>
+        <li><strong>Two main performance aspects:</strong> clock speed (GHz) + number of cores</li>
+        <li>To get higher performance, processors are often larger</li>
+        <li>Larger processor → less portable device</li>
+        <li>Data mining tasks require high performance processors + large storage</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 5: BINARY & DATA -->
+<div class="content" id="tab-5">
+  <div class="section-title">Binary, Data &amp; File Sizes</div>
+  <div class="grid grid-2">
+
+    <div class="card card-rose">
+      <div class="card-header">
+        <div class="card-icon icon-rose">🔢</div>
+        <div><div class="card-title">Number Systems</div><div class="card-subtitle">Denary &amp; Binary</div></div>
+      </div>
+      <ul class="item-list">
+        <li><strong>Analogue:</strong> continuous data; processed by humans</li>
+        <li><strong>Digital:</strong> discrete data; processed by computers (binary)</li>
+        <li><strong>Denary:</strong> base-10; values 0–9; units increase in multiples of 10</li>
+        <li><strong>Binary:</strong> base-2; values 0 and 1; units increase in multiples of 2</li>
+        <li>Computers ONLY process binary; analogue data must be converted</li>
+      </ul>
+    </div>
+
+    <div class="card card-violet">
+      <div class="card-header">
+        <div class="card-icon icon-violet">🔄</div>
+        <div><div class="card-title">Denary → Binary</div><div class="card-subtitle">Conversion method</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Start at highest unit; ask: is number ≥ unit?</li>
+        <li>Yes → mark 1, subtract unit value; No → mark 0</li>
+        <li>Continue right through all units</li>
+      </ul>
+      <!-- 8-bit binary visual demo for 150 -->
+      <div class="binary-demo" id="binaryDemo">
+        <div style="font-size:10px; color:var(--text-muted); margin-bottom:8px;">Example: 13 in 4-bit binary</div>
+        <div class="binary-row">
+          <div class="binary-cell">8</div>
+          <div class="binary-cell">4</div>
+          <div class="binary-cell">2</div>
+          <div class="binary-cell">1</div>
+        </div>
+        <div class="binary-row">
+          <div class="binary-cell val active">1</div>
+          <div class="binary-cell val active">1</div>
+          <div class="binary-cell val">0</div>
+          <div class="binary-cell val active">1</div>
+        </div>
+        <div class="binary-label">8+4+1 = 13 → Binary: <span style="color:var(--accent-cyan)">1101</span></div>
+      </div>
+      <div class="exam-tip" style="margin-top:12px;">
+        <div class="exam-tip-label">Exam Tip</div>
+        <p>Quick check: if denary number is odd, binary must end in 1. If even, binary ends in 0.</p>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔄</div>
+        <div><div class="card-title">Binary → Denary</div><div class="card-subtitle">Conversion method</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Write binary digits under unit values (128, 64, 32, 16, 8, 4, 2, 1)</li>
+        <li>Add up all the unit values that have a 1 underneath</li>
+        <li>Example: 01011101 → 64+16+8+4+1 = <strong>93</strong></li>
+      </ul>
+      <div class="binary-demo">
+        <div style="font-size:10px; color:var(--text-muted); margin-bottom:8px;">Example: 01011101 → Denary</div>
+        <div class="binary-row">
+          <div class="binary-cell">128</div>
+          <div class="binary-cell">64</div>
+          <div class="binary-cell">32</div>
+          <div class="binary-cell">16</div>
+          <div class="binary-cell">8</div>
+          <div class="binary-cell">4</div>
+          <div class="binary-cell">2</div>
+          <div class="binary-cell">1</div>
+        </div>
+        <div class="binary-row">
+          <div class="binary-cell val">0</div>
+          <div class="binary-cell val active">1</div>
+          <div class="binary-cell val">0</div>
+          <div class="binary-cell val active">1</div>
+          <div class="binary-cell val active">1</div>
+          <div class="binary-cell val active">1</div>
+          <div class="binary-cell val">0</div>
+          <div class="binary-cell val active">1</div>
+        </div>
+        <div class="binary-label">64+16+8+4+1 = <span style="color:var(--accent-green); font-weight:600;">93</span></div>
+      </div>
+    </div>
+
+    <div class="card card-green expandable" onclick="toggleExpand(this)">
+      <div class="card-header">
+        <div class="card-icon icon-green">📏</div>
+        <div><div class="card-title">File Size Units (IEC)</div><div class="card-subtitle">KiB, MiB, GiB, TiB</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Unit</th><th>Equal to</th></tr>
+        <tr><td>Bit</td><td>Smallest measure of data</td></tr>
+        <tr><td>Nibble</td><td>4 bits</td></tr>
+        <tr><td>Byte</td><td>8 bits</td></tr>
+        <tr><td>KiB (kibibyte)</td><td>1024 bytes</td></tr>
+        <tr><td>MiB (mebibyte)</td><td>1024 KiB</td></tr>
+        <tr><td>GiB (gibibyte)</td><td>1024 MiB</td></tr>
+        <tr><td>TiB (tebibyte)</td><td>1024 GiB</td></tr>
+      </table>
+      <button class="expand-btn" onclick="event.stopPropagation(); toggleExpand(this.parentElement)">SI units comparison <i class="expand-icon">▾</i></button>
+      <div class="card-body">
+        <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;">SI units (more familiar for storage marketing):</div>
+        <table class="mini-table">
+          <tr><th>Unit</th><th>Equal to</th></tr>
+          <tr><td>kB (kilobyte)</td><td>1000 bytes</td></tr>
+          <tr><td>MB (megabyte)</td><td>1000 kB</td></tr>
+          <tr><td>GB (gigabyte)</td><td>1000 MB</td></tr>
+          <tr><td>TB (terabyte)</td><td>1000 GB</td></tr>
+        </table>
+        <div class="bonus-card">
+          <div class="bonus-label">Bonus Tip</div>
+          <div class="bonus-text">This is why a 1TB hard drive shows ~931 GiB in your OS! Drive manufacturers use SI (1000-based) but OS reports IEC (1024-based). Common source of confusion — great exam knowledge.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-amber">
+      <div class="card-header">
+        <div class="card-icon icon-amber">📁</div>
+        <div><div class="card-title">Calculating File Size</div><div class="card-subtitle">Text file example</div></div>
+      </div>
+      <ul class="item-list">
+        <li>Each character in a text file = <strong>1 byte</strong> (using ASCII)</li>
+        <li>3072-character text file = 3072 bytes = 24,576 bits (×8) = 3 KiB (÷1024)</li>
+        <li>ASCII = American Standard Code for Information Interchange</li>
+      </ul>
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:12px; font-size:11px; color:var(--text-dim);">
+        <div style="color:var(--text-muted); font-size:9px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:8px;">Formula chain:</div>
+        <div>Characters × 8 = <span style="color:var(--accent-cyan)">bits</span></div>
+        <div style="margin-top:4px;">Characters = <span style="color:var(--accent-green)">bytes</span></div>
+        <div style="margin-top:4px;">Bytes ÷ 1024 = <span style="color:var(--accent-amber)">KiB</span></div>
+      </div>
+    </div>
+
+    <div class="card card-rose">
+      <div class="card-header">
+        <div class="card-icon icon-rose">⏱️</div>
+        <div><div class="card-title">Transfer Time Expression</div><div class="card-subtitle">Write the calculation, not the answer</div></div>
+      </div>
+      <ul class="item-list">
+        <li>You must write an <strong>expression</strong> (not calculate the final value)</li>
+        <li>Numerator: convert file size to bits (×8, ×1024 for KiB, ×1024 for MiB)</li>
+        <li>Denominator: convert connection speed to bits per second (×1000 for kbps, ×1000 for Mbps, ×1000 for Gbps)</li>
+      </ul>
+      <div style="background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:12px;">
+        <div style="font-size:10px; color:var(--text-muted); margin-bottom:8px; letter-spacing:0.08em; text-transform:uppercase;">Example: 10 MiB file over 10 Gbps</div>
+        <div style="font-size:13px; color:var(--accent-cyan); font-family: 'DM Mono', monospace; text-align:center; padding:8px 0;">
+          10 × 8 × 1024 × 1024<br>
+          <div style="height:1px; background:var(--border); margin:6px 0;"></div>
+          10 × 1000 × 1000 × 1000
+        </div>
+        <div style="font-size:10px; color:var(--text-muted); margin-top:8px;">Result in seconds</div>
+      </div>
+      <div class="exam-tip" style="margin-top:12px;">
+        <div class="exam-tip-label">Exam Tip</div>
+        <p>Gigabit connections: do NOT multiply by 8 again in denominator — it's already in gigabits. Only multiply by 1000 three times for the Gbps conversion.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 6: SOFTWARE -->
+<div class="content" id="tab-6">
+  <div class="section-title">Software</div>
+  <div class="grid grid-2">
+
+    <div class="card card-orange">
+      <div class="card-header">
+        <div class="card-icon icon-orange">⚙️</div>
+        <div><div class="card-title">Systems vs Application Software</div><div class="card-subtitle">Two main types</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Type</th><th>Purpose</th><th>Examples</th></tr>
+        <tr><td>Systems software</td><td>Maintains computer; provides services to the computer</td><td>OS, antivirus, firewall, drivers, disk defrag, compression</td></tr>
+        <tr><td>Application software</td><td>Provides services needed by the user</td><td>Word processor, spreadsheet, database, photo/video editor, browser, games</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-blue">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🖥️</div>
+        <div><div class="card-title">Operating System Roles</div><div class="card-subtitle">4 main management areas</div></div>
+      </div>
+      <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(min(200px,100%), 1fr)); gap:10px; margin-top:10px;">
+        <div style="background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:10px;">
+          <div style="font-size:10px; color:var(--accent-blue); font-weight:600; margin-bottom:6px; letter-spacing:0.08em;">DEVICES</div>
+          <ul class="item-list">
+            <li>Manages peripheral devices (keyboard, mouse, monitor, printer, scanner)</li>
+            <li>Uses <strong>drivers</strong> for compatibility</li>
+            <li>Handles <strong>interrupts</strong> (signals to processor)</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:10px;">
+          <div style="font-size:10px; color:var(--accent-violet); font-weight:600; margin-bottom:6px; letter-spacing:0.08em;">PROCESSES</div>
+          <ul class="item-list">
+            <li>Moves data to/from storage and RAM</li>
+            <li>Allocates memory to tasks</li>
+            <li>Prevents two tasks accessing same memory</li>
+            <li><strong>Multitasking:</strong> processes multiple tasks simultaneously</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:10px;">
+          <div style="font-size:10px; color:var(--accent-green); font-weight:600; margin-bottom:6px; letter-spacing:0.08em;">USERS</div>
+          <ul class="item-list">
+            <li>Provides GUI (windows, icons, menus, pointers)</li>
+            <li>Multiple user accounts on one computer</li>
+            <li>File management (open, close, move, delete, copy)</li>
+            <li>Platform for running application software</li>
+          </ul>
+        </div>
+        <div style="background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:10px;">
+          <div style="font-size:10px; color:var(--accent-rose); font-weight:600; margin-bottom:6px; letter-spacing:0.08em;">SECURITY</div>
+          <ul class="item-list">
+            <li>Username and password for accounts</li>
+            <li>Access levels for data (restrict viewing)</li>
+            <li>Keeps data confidential</li>
+            <li>Runs antivirus, anti-malware, firewall</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-violet expandable" onclick="toggleExpand(this)">
+      <div class="card-header">
+        <div class="card-icon icon-violet">📜</div>
+        <div><div class="card-title">Sources of Software</div><div class="card-subtitle">Free, Open-source, Proprietary</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Source</th><th>Description</th><th>Example</th></tr>
+        <tr><td>Free software</td><td>User can study, modify, share source code; fee may apply</td><td>Firefox</td></tr>
+        <tr><td>Open-source</td><td>Similar to free; nearly always no fee; community-developed</td><td>Audacity</td></tr>
+        <tr><td>Proprietary</td><td>Source code protected; cannot study/modify/redistribute; extensively tested; support provided</td><td>Microsoft Office</td></tr>
+      </table>
+      <button class="expand-btn" onclick="event.stopPropagation(); toggleExpand(this.parentElement)">Creative Commons licences <i class="expand-icon">▾</i></button>
+      <div class="card-body">
+        <div style="font-size:11px; color:var(--text-dim); margin-bottom:8px;"><strong>Creative Commons</strong> — provides standard copyright licence terms:</div>
+        <ul class="item-list">
+          <li><strong>Attribution:</strong> must credit the author</li>
+          <li><strong>Share Alike:</strong> modifications must use same licence</li>
+          <li><strong>Non-commercial:</strong> non-commercial use only</li>
+          <li><strong>No derivatives:</strong> can modify but cannot share modifications</li>
+        </ul>
+        <div class="bonus-card">
+          <div class="bonus-label">Bonus Tip</div>
+          <div class="bonus-text">Linux (open-source OS) powers the majority of web servers and Android phones. The GPL (General Public License) is the most common open-source licence — it requires derivatives to also be open-source (copyleft). Worth distinguishing from permissive licences like MIT/Apache.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-green expandable" onclick="toggleExpand(this)">
+      <div class="card-header">
+        <div class="card-icon icon-green">🔑</div>
+        <div><div class="card-title">Software Licences</div><div class="card-subtitle">Types of licensing models</div></div>
+      </div>
+      <table class="mini-table">
+        <tr><th>Licence</th><th>Description</th></tr>
+        <tr><td>Single user</td><td>One user; installed on one computer</td></tr>
+        <tr><td>Multiple user</td><td>Set number of computers; usually same building</td></tr>
+        <tr><td>Institutional</td><td>All computers in an organisation; fee based on approx. user count</td></tr>
+        <tr><td>Fixed term</td><td>Use for a fixed period; renew or cancel; e.g. Microsoft Office subscription</td></tr>
+        <tr><td>Indefinite</td><td>One-time fee; use forever (perpetual licence)</td></tr>
+        <tr><td>Network</td><td>Installed on server; all network clients can use it</td></tr>
+      </table>
+      <button class="expand-btn" onclick="event.stopPropagation(); toggleExpand(this.parentElement)">Software updates <i class="expand-icon">▾</i></button>
+      <div class="card-body">
+        <table class="mini-table">
+          <tr><th>Update type</th><th>Description</th></tr>
+          <tr><td>Patch</td><td>Quick-fix; fixes errors or security vulnerabilities; open-source patches may be poor if community stops developing</td></tr>
+          <tr><td>Automatic update</td><td>No user consent needed; applied automatically; recommended to keep security current</td></tr>
+          <tr><td>Upgrade</td><td>Whole new version; lots of new features; replaces old version completely</td></tr>
+        </table>
+        <div style="margin-top:10px; font-size:11px; color:var(--text-dim);"><strong style="color:var(--text)">Compatibility issues:</strong> updates may cause software to not function on older hardware (e.g. OS update drops support for old processors)</div>
+        <div class="bonus-card">
+          <div class="bonus-label">Bonus Tip</div>
+          <div class="bonus-text">SaaS (Software as a Service) — like Google Docs, Adobe Creative Cloud — is now the dominant software delivery model. Users pay a subscription (fixed-term licence) and always receive automatic updates. Eliminates compatibility issues between versions.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TAB 7: KEY TERMS -->
+<div class="content" id="tab-7">
+  <div class="section-title">Key Terms Glossary</div>
+  <div class="grid grid-3">
+
+    <div class="card card-cyan">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Hardware &amp; Devices</div>
+      <table class="mini-table">
+        <tr><td>Device</td><td>An electronic piece of technology</td></tr>
+        <tr><td>Feature</td><td>A distinctive part of a device</td></tr>
+        <tr><td>Function</td><td>A way a device can be used</td></tr>
+        <tr><td>Hardware</td><td>Physical parts of a device you can see and touch</td></tr>
+        <tr><td>Portability</td><td>How easy it is to carry a device</td></tr>
+        <tr><td>Performance</td><td>How well a device performs its intended purpose</td></tr>
+        <tr><td>Application</td><td>Software designed to perform a specific task</td></tr>
+        <tr><td>Supercomputer</td><td>Computer with very high level of performance</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-blue">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Storage &amp; Memory</div>
+      <table class="mini-table">
+        <tr><td>Data</td><td>Text, values, symbols, images, sound in raw form</td></tr>
+        <tr><td>Storage</td><td>Piece of hardware used to store data</td></tr>
+        <tr><td>Magnetic storage</td><td>Uses electromagnets to store data</td></tr>
+        <tr><td>Solid-state storage</td><td>Stores data on silicon chips</td></tr>
+        <tr><td>RAM</td><td>Volatile memory; stores currently running data/programs</td></tr>
+        <tr><td>ROM</td><td>Non-volatile memory; stores start-up instructions</td></tr>
+        <tr><td>Non-volatile storage</td><td>Retains data when power removed</td></tr>
+        <tr><td>Volatile storage</td><td>Loses data when power removed</td></tr>
+        <tr><td>Data mining</td><td>Analysing large databases to find patterns and trends</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-violet">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Embedded Systems &amp; Firmware</div>
+      <table class="mini-table">
+        <tr><td>Embedded system</td><td>System with a dedicated purpose</td></tr>
+        <tr><td>Microprocessor</td><td>Small processor where all data processed on single/limited ICs</td></tr>
+        <tr><td>Integrated circuit (IC)</td><td>Set of small electronics circuits on a single chip</td></tr>
+        <tr><td>Transistor</td><td>Very small component that controls flow of electricity</td></tr>
+        <tr><td>Firmware</td><td>Basic instructions that allow a system to function</td></tr>
+        <tr><td>BIOS</td><td>Instructions that control input/output and boot the computer</td></tr>
+        <tr><td>Bootloader</td><td>Part of firmware; loads the operating system</td></tr>
+        <tr><td>General-purpose computer</td><td>Computer used for a large range of different tasks</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-green">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Connectivity</div>
+      <table class="mini-table">
+        <tr><td>Connectivity</td><td>Ability to connect devices to other devices</td></tr>
+        <tr><td>Wired connection</td><td>Method of connecting devices using cables</td></tr>
+        <tr><td>Wireless connection</td><td>Method of connecting devices using radio waves</td></tr>
+        <tr><td>Port</td><td>Connection point into which a cable is plugged</td></tr>
+        <tr><td>WNIC</td><td>Hardware that allows a device to connect to a wireless network</td></tr>
+        <tr><td>Bluetooth chip</td><td>Hardware that allows Bluetooth connection</td></tr>
+        <tr><td>Storage media</td><td>Type of storage that can be used for a device (e.g. SD card, USB)</td></tr>
+        <tr><td>Expansion capacity</td><td>Ability to add parts to a device</td></tr>
+        <tr><td>QR code</td><td>Type of barcode that stores data such as a website link</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-amber">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Data &amp; Numbers</div>
+      <table class="mini-table">
+        <tr><td>Analogue</td><td>Continuous data; the data processed by humans</td></tr>
+        <tr><td>Digital</td><td>Discrete data; processed by computers</td></tr>
+        <tr><td>Binary</td><td>Number system using values 0 and 1</td></tr>
+        <tr><td>Denary</td><td>Number system using values 0 to 9</td></tr>
+        <tr><td>Bandwidth</td><td>Maximum data transferable from one device to another in a set time</td></tr>
+        <tr><td>Energy</td><td>Amount of electricity used by a device</td></tr>
+        <tr><td>GPS</td><td>Satellite-based navigation system</td></tr>
+        <tr><td>Sensor</td><td>Type of input device that captures data from immediate surroundings</td></tr>
+        <tr><td>Touchscreen</td><td>Input device that allows user to touch a screen to input data</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-rose">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Software</div>
+      <table class="mini-table">
+        <tr><td>Software</td><td>Instructions that tell a computer what to do</td></tr>
+        <tr><td>Systems software</td><td>Software providing services needed by the computer</td></tr>
+        <tr><td>Application software</td><td>Software providing services needed by the user</td></tr>
+        <tr><td>Database</td><td>A collection of data that is related</td></tr>
+        <tr><td>Operating system</td><td>Systems software that manages hardware and software in a computer</td></tr>
+        <tr><td>Driver</td><td>Systems software that allows devices to communicate with the OS</td></tr>
+        <tr><td>Interrupt</td><td>Signal sent to the processor to get its attention</td></tr>
+        <tr><td>Multitasking</td><td>Multiple tasks executed by a computer at the same time</td></tr>
+        <tr><td>Free software</td><td>Allows user to study, modify and share source code</td></tr>
+        <tr><td>Open-source software</td><td>Similar to free; no fee charged for source code</td></tr>
+        <tr><td>Proprietary software</td><td>Software not distributed with source code</td></tr>
+        <tr><td>Creative Commons</td><td>Organisation providing licences for software distribution</td></tr>
+        <tr><td>Software patch</td><td>Quick-fix to correct errors or improve functionality</td></tr>
+        <tr><td>Software upgrade</td><td>New version with lots of new features</td></tr>
+        <tr><td>Automatic software update</td><td>Setting to install updates without user intervention</td></tr>
+        <tr><td>Compatibility issues</td><td>Update causes software to not function properly</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-orange">
+      <div style="font-size:10px; color:var(--text-muted); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:12px;">Convergence &amp; Security</div>
+      <table class="mini-table">
+        <tr><td>Technological convergence</td><td>Two or more devices combined into one device/product/service</td></tr>
+        <tr><td>IoT (Internet of Things)</td><td>Everyday devices + sensors connected to the internet</td></tr>
+        <tr><td>Biological data</td><td>Data that belongs to a human (fingerprint, iris, facial features, voice)</td></tr>
+        <tr><td>Biometric device</td><td>Security device that uses biological data as a form of password</td></tr>
+        <tr><td>User interface</td><td>Part of a device that a person uses to interact with the device</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div class="scroll-hint" style="padding: 30px; position:relative; z-index:5;">
+  Made for exam preparation · Topic 1 Hardware &amp; Software · ★ = bonus current practice tips
+</div>
+
+<script>
+  function showTab(index) {
+    document.querySelectorAll('.content').forEach((el, i) => {
+      el.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.nav-tab').forEach((el, i) => {
+      el.classList.toggle('active', i === index);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleExpand(card) {
+    card.classList.toggle('open');
+  }
+
+  function doSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      // Remove all highlights
+      document.querySelectorAll('.highlight').forEach(el => {
+        el.outerHTML = el.textContent;
+      });
+      return;
+    }
+    // Simple highlight: just show matching tab hint
+    // Find cards containing the term
+    let found = [];
+    document.querySelectorAll('.content').forEach((tab, i) => {
+      if (tab.textContent.toLowerCase().includes(q)) {
+        found.push(i);
+      }
+    });
+    if (found.length > 0) {
+      showTab(found[0]);
+    }
+  }
+</script>
+</body>
+</html>

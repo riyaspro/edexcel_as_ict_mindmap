@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Systems — Topic 4 Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --surface: #111318;
+    --surface2: #181b22;
+    --border: #252830;
+    --accent-blue: #4d9fff;
+    --accent-cyan: #00e5cc;
+    --accent-purple: #a855f7;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+    --accent-green: #22c55e;
+    --text-primary: #e8eaf0;
+    --text-secondary: #8b8fa8;
+    --text-dim: #4a4f64;
+    --bonus: #fbbf24;
+    --bonus-bg: rgba(251,191,36,0.06);
+    --bonus-border: rgba(251,191,36,0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(77,159,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,159,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .sections-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .sections-grid { grid-template-columns: 1fr; } }
+
+  /* Header */
+  .header { text-align: center; margin-bottom: 56px; }
+  .header-tag {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent-cyan);
+    border: 1px solid rgba(0,229,204,0.3);
+    padding: 4px 14px; border-radius: 2px; margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 5vw, 52px); font-weight: 800;
+    line-height: 1.05; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #e8eaf0 0%, #4d9fff 50%, #00e5cc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 10px;
+  }
+  .header-sub { font-size: 13px; color: var(--text-secondary); letter-spacing: 0.05em; }
+
+  /* Legend */
+  .legend { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-secondary); letter-spacing: 0.05em; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .legend-stripe {
+    width: 16px; height: 8px; border-radius: 2px;
+    background: repeating-linear-gradient(45deg, var(--bonus) 0px, var(--bonus) 2px, transparent 2px, transparent 6px);
+    border: 1px solid var(--bonus-border);
+  }
+
+  /* Section card */
+  .section { border-radius: 6px; overflow: visible; border: 1px solid var(--border); background: var(--surface); transition: border-color 0.2s; }
+  .section:hover { border-color: rgba(77,159,255,0.2); }
+
+  /* Section image banner */
+  .section-img {
+    width: 100%; height: 110px; object-fit: cover;
+    display: block; border-radius: 5px 5px 0 0;
+    filter: brightness(0.55) saturate(0.7);
+    transition: filter 0.3s;
+  }
+  .section.open .section-img { filter: brightness(0.7) saturate(0.85); }
+
+  .section-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 20px; cursor: pointer; user-select: none;
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: rgba(255,255,255,0.02); }
+  .section-icon {
+    width: 30px; height: 30px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; flex: 1; }
+  .section-meta { font-size: 10px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
+  .chevron { width: 18px; height: 18px; color: var(--text-dim); transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); flex-shrink: 0; }
+  .section.open .chevron { transform: rotate(180deg); }
+  .section-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+  .section.open .section-body { display: block; }
+
+  /* Subsection */
+  .subsection { margin-top: 14px; border-radius: 4px; overflow: visible; border: 1px solid var(--border); background: var(--surface2); }
+  .sub-header { display: flex; align-items: center; gap: 10px; padding: 11px 16px; cursor: pointer; user-select: none; transition: background 0.15s; border-radius: 4px; }
+  .sub-header:hover { background: rgba(255,255,255,0.02); }
+  .sub-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .sub-title { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; flex: 1; }
+  .sub-chevron { width: 14px; height: 14px; color: var(--text-dim); transition: transform 0.2s; }
+  .subsection.open .sub-chevron { transform: rotate(180deg); }
+  .sub-body { display: none; padding: 12px 16px 16px; border-top: 1px solid var(--border); }
+  .subsection.open .sub-body { display: block; }
+
+  /* Sub image */
+  .sub-img {
+    width: 100%; height: 90px; object-fit: cover;
+    border-radius: 3px; margin-bottom: 10px;
+    filter: brightness(0.6) saturate(0.6);
+    display: block;
+  }
+
+  /* Content */
+  .point-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+  .point-list li { display: flex; gap: 10px; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+  .point-list li::before { content: '→'; color: var(--text-dim); flex-shrink: 0; margin-top: 1px; }
+  .point-list li strong { color: var(--text-primary); font-weight: 500; }
+
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
+  .compare-table th { font-family: 'Syne', sans-serif; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  .compare-table td { padding: 8px 12px; border-bottom: 1px solid rgba(37,40,48,0.5); color: var(--text-secondary); line-height: 1.5; vertical-align: top; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
+
+  .bonus-tip { background: var(--bonus-bg); border: 1px solid var(--bonus-border); border-left: 3px solid var(--bonus); border-radius: 4px; padding: 10px 14px; margin-top: 10px; font-size: 11px; color: rgba(251,191,36,0.85); line-height: 1.6; }
+  .bonus-tip::before { content: '★ BONUS TIP — not in syllabus'; display: block; font-size: 9px; letter-spacing: 0.15em; font-weight: 500; color: var(--bonus); margin-bottom: 4px; text-transform: uppercase; }
+
+  .exam-tip { background: rgba(77,159,255,0.05); border: 1px solid rgba(77,159,255,0.2); border-left: 3px solid var(--accent-blue); border-radius: 4px; padding: 10px 14px; margin-top: 10px; font-size: 11px; color: rgba(77,159,255,0.9); line-height: 1.6; }
+  .exam-tip::before { content: '📋 EXAM TIP'; display: block; font-size: 9px; letter-spacing: 0.15em; font-weight: 500; margin-bottom: 4px; }
+
+  .symbol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .symbol-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; font-size: 11px; }
+  .symbol-name { font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .symbol-desc { color: var(--text-secondary); line-height: 1.5; }
+  .symbol-shape { font-size: 10px; margin-bottom: 4px; color: var(--text-dim); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag { font-size: 10px; padding: 3px 10px; border-radius: 2px; letter-spacing: 0.04em; border: 1px solid; background: rgba(255,255,255,0.01); }
+
+  .label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px; margin-top: 12px; }
+  .inline-code { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 1px 6px; border-radius: 2px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--accent-cyan); }
+
+  /* Section icon bg colours */
+  .s1 .section-icon { background: rgba(77,159,255,0.12); }
+  .s3 .section-icon { background: rgba(168,85,247,0.10); }
+  .s4 .section-icon { background: rgba(245,158,11,0.10); }
+  .s5 .section-icon { background: rgba(244,63,94,0.10); }
+  .s6 .section-icon { background: rgba(34,197,94,0.10); }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <div class="header">
+    <div class="header-tag">Unit 1 · Topic 4</div>
+    <h1>IT Systems</h1>
+    <div class="header-sub">Interactive Exam Reference — Click any section to expand</div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#4d9fff"></span> Core Concept</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#a855f7"></span> Diagrams</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span> Exam Strategy</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#22c55e"></span> Glossary</div>
+    <div class="legend-item"><span class="legend-stripe"></span> Bonus Tips (real-world / not in syllabus)</div>
+  </div>
+
+  <div class="sections-grid">
+
+  <!-- ═══ SECTION 1: Components ═══ -->
+  <div class="section s1" id="s1">
+    <img class="section-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/SCS_Server_room.jpg/1280px-SCS_Server_room.jpg" alt="Server room hardware" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s1')">
+      <div class="section-icon">🖥</div>
+      <div class="section-title">Components of an IT System</div>
+      <div class="section-meta">Core Concept</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <p class="label">Definition</p>
+      <ul class="point-list">
+        <li>An <strong>IT system</strong> is all the hardware and software combined to create a whole system — more than just a single computer</li>
+        <li>IT systems are broken into <strong>four main components</strong></li>
+      </ul>
+
+      <div class="subsection" id="c1">
+        <div class="sub-header" onclick="toggle('c1')">
+          <span class="sub-dot" style="background:#4d9fff"></span>
+          <span class="sub-title">The Four Components</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <img class="sub-img" src="https://aeroscena.com/wp-content/uploads/2020/12/Contactless-airport-boarding-biometric-technology-with-SITA-Airport-Technology-scaled.jpg" alt="Airport check-in system" onerror="this.style.display='none'">
+          <table class="compare-table">
+            <tr><th>Component</th><th>Definition</th><th>Airport Check-In Examples</th></tr>
+            <tr><td>Hardware</td><td>All physical devices that are part of the system</td><td>Scale, barcode scanner, keyboard, display, printer, speaker</td></tr>
+            <tr><td>Software</td><td>All computer programs that are part of the system</td><td>User interface, OS, database, utility software</td></tr>
+            <tr><td>Processes</td><td>All different steps and actions carried out using the system</td><td>Weighing luggage, scanning boarding pass, printing label</td></tr>
+            <tr><td>People</td><td>All users and individuals that use the system</td><td>Passenger checking in, travel company employee</td></tr>
+          </table>
+          <div class="bonus-tip">Modern frameworks sometimes treat <strong>data</strong> as a 5th implicit component — everything a system does involves moving, transforming, and storing data.</div>
+        </div>
+      </div>
+
+      <div class="subsection" id="c2">
+        <div class="sub-header" onclick="toggle('c2')">
+          <span class="sub-dot" style="background:#4d9fff"></span>
+          <span class="sub-title">Decomposition & Sub-Systems</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <img class="sub-img" src="https://media.geeksforgeeks.org/wp-content/uploads/20230412183344/Module-Decomposition-in-System-Design.webp" alt="Module decomposition diagram" onerror="this.style.display='none'">
+          <ul class="point-list">
+            <li><strong>Decomposition:</strong> Breaking a problem, design or system into smaller parts to analyse it more easily</li>
+            <li><strong>Sub-system:</strong> A smaller individual section of a larger system</li>
+            <li>Airport check-in decomposes into: <span class="inline-code">sub-system 1: weighing luggage</span> and <span class="inline-code">sub-system 2: scanning boarding pass</span></li>
+            <li>Decomposition makes large, complex systems easier to evaluate and understand</li>
+          </ul>
+          <div class="exam-tip">If asked "state the name given to the process of breaking a system down into sub-systems" — the answer is simply <strong>decomposition</strong>. One word, one mark.</div>
+          <div class="bonus-tip">In modern software engineering this maps to <strong>microservices architecture</strong> — large applications are broken into small, independently deployable services, just like sub-systems.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 2: Dataflow Diagrams ═══ -->
+  <div class="section s3" id="s2">
+    <img class="section-img" src="https://www.lucidchart.com/blog/wp-content/uploads/2017/11/What-is-a-Data-Flow-Diagram.png" alt="Dataflow diagram example" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s2')">
+      <div class="section-icon">📊</div>
+      <div class="section-title">Dataflow Diagrams (DFDs)</div>
+      <div class="section-meta">Diagrams</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <ul class="point-list">
+        <li>A <strong>dataflow diagram</strong> visually illustrates how data moves through a system</li>
+        <li>Shows: how data enters (input), what processes occur, where it is stored, where it goes (output)</li>
+        <li>Helps organisations understand complex data movement in large systems</li>
+      </ul>
+
+      <div class="subsection" id="d1">
+        <div class="sub-header" onclick="toggle('d1')">
+          <span class="sub-dot" style="background:#a855f7"></span>
+          <span class="sub-title">DFD Symbols</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <div class="symbol-grid">
+            <div class="symbol-card">
+              <div class="symbol-shape">○ Oval (solid outline)</div>
+              <div class="symbol-name" style="color:#a855f7">Data Source</div>
+              <div class="symbol-desc">A place where data enters or leaves the system</div>
+            </div>
+            <div class="symbol-card">
+              <div class="symbol-shape">○ Oval (dashed / shadow)</div>
+              <div class="symbol-name" style="color:#a855f7">Duplicate Data Source</div>
+              <div class="symbol-desc">Same entity interacting at a different point with different data</div>
+            </div>
+            <div class="symbol-card">
+              <div class="symbol-shape">▭ Rectangle</div>
+              <div class="symbol-name" style="color:#4d9fff">Process</div>
+              <div class="symbol-desc">A process that happens within the system</div>
+            </div>
+            <div class="symbol-card">
+              <div class="symbol-shape">▭ Open-ended rectangle</div>
+              <div class="symbol-name" style="color:#00e5cc">Data Store</div>
+              <div class="symbol-desc">A place where data is stored (e.g. a database)</div>
+            </div>
+          </div>
+          <div class="symbol-card" style="margin-top:8px">
+            <div class="symbol-shape">→ Arrow with label</div>
+            <div class="symbol-name" style="color:#f59e0b">Data Flow Arrow</div>
+            <div class="symbol-desc">Shows which way data is flowing — always carries a label naming the data being transmitted</div>
+          </div>
+          <div class="exam-tip">Always label your arrows — this is where marks are most commonly dropped. Use the open-ended rectangle for data stores, not a plain rectangle (which is a process).</div>
+          <div class="bonus-tip">In real projects, DFDs come in levels: a <strong>Level 0 (Context Diagram)</strong> shows the whole system as one bubble; Level 1 breaks it into sub-processes.</div>
+        </div>
+      </div>
+
+      <div class="subsection" id="d2">
+        <div class="sub-header" onclick="toggle('d2')">
+          <span class="sub-dot" style="background:#a855f7"></span>
+          <span class="sub-title">Airport Check-In DFD — Breakdown</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <img class="sub-img" src="https://img.freepik.com/free-photo/automated-check-in-kiosk-airport_23-2149189539.jpg" alt="Airport check-in kiosk" onerror="this.style.display='none'">
+          <p class="label">Data Sources</p>
+          <div class="tags">
+            <span class="tag" style="border-color:rgba(168,85,247,0.4);color:#a855f7">Barcode Scanner</span>
+            <span class="tag" style="border-color:rgba(168,85,247,0.4);color:#a855f7">Weighing Scales</span>
+            <span class="tag" style="border-color:rgba(168,85,247,0.4);color:#a855f7">Customer</span>
+          </div>
+          <p class="label">Processes</p>
+          <div class="tags">
+            <span class="tag" style="border-color:rgba(77,159,255,0.4);color:#4d9fff">1 · Process Barcode Data</span>
+            <span class="tag" style="border-color:rgba(77,159,255,0.4);color:#4d9fff">2 · Process Luggage Weight</span>
+            <span class="tag" style="border-color:rgba(77,159,255,0.4);color:#4d9fff">3 · Print Luggage Label</span>
+          </div>
+          <p class="label">Data Stores</p>
+          <div class="tags">
+            <span class="tag" style="border-color:rgba(0,229,204,0.4);color:#00e5cc">D1: Customer Flights DB</span>
+            <span class="tag" style="border-color:rgba(0,229,204,0.4);color:#00e5cc">D2: Luggage Details DB</span>
+          </div>
+          <p class="label">Key data flows</p>
+          <ul class="point-list">
+            <li>Barcode scanner → Process 1: <strong>Barcode data</strong></li>
+            <li>Process 1 → D1: <strong>Customer data</strong> (stored)</li>
+            <li>Weighing scales → Process 2: <strong>Weight reading</strong></li>
+            <li>Process 2 → D2: <strong>Luggage details</strong> (stored)</li>
+            <li>Process 3 → Customer: <strong>Ticket / luggage label</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 3: Flowcharts ═══ -->
+  <div class="section s3" id="s3">
+    <img class="section-img" src="https://www.programiz.com/sites/tutorial2program/files/flowchart-introduction.png" alt="Flowchart example" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s3')">
+      <div class="section-icon">🔀</div>
+      <div class="section-title">Flowcharts</div>
+      <div class="section-meta">Diagrams</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <ul class="point-list">
+        <li>A <strong>flowchart</strong> visually represents the steps and decision points in a process within a system</li>
+        <li>Can include multiple processes and decisions within a system</li>
+        <li>Regularly used by IT specialists and programmers to plan a system</li>
+      </ul>
+      <p class="label">What a flowchart shows</p>
+      <div class="tags">
+        <span class="tag" style="border-color:rgba(168,85,247,0.3);color:#a855f7">Inputs</span>
+        <span class="tag" style="border-color:rgba(168,85,247,0.3);color:#a855f7">Outputs</span>
+        <span class="tag" style="border-color:rgba(168,85,247,0.3);color:#a855f7">Actions</span>
+        <span class="tag" style="border-color:rgba(168,85,247,0.3);color:#a855f7">Decisions</span>
+        <span class="tag" style="border-color:rgba(168,85,247,0.3);color:#a855f7">Sequence of steps</span>
+      </div>
+
+      <div class="subsection" id="f1">
+        <div class="sub-header" onclick="toggle('f1')">
+          <span class="sub-dot" style="background:#a855f7"></span>
+          <span class="sub-title">Flowchart Symbols</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <img class="sub-img" src="https://boardmix.com/wp-content/uploads/2023/06/flowchart-symbols.png" alt="Flowchart symbols reference" onerror="this.style.display='none'">
+          <div class="symbol-grid">
+            <div class="symbol-card">
+              <div class="symbol-shape">⬭ Rounded rectangle</div>
+              <div class="symbol-name" style="color:#f43f5e">Terminator</div>
+              <div class="symbol-desc">Shows where the flowchart starts and stops</div>
+            </div>
+            <div class="symbol-card">
+              <div class="symbol-shape">▱ Parallelogram</div>
+              <div class="symbol-name" style="color:#4d9fff">Input / Output</div>
+              <div class="symbol-desc">Any input or output of data to/from the system</div>
+            </div>
+            <div class="symbol-card">
+              <div class="symbol-shape">▭ Rectangle</div>
+              <div class="symbol-name" style="color:#00e5cc">Process</div>
+              <div class="symbol-desc">Any process that happens within the system</div>
+            </div>
+            <div class="symbol-card">
+              <div class="symbol-shape">◇ Diamond</div>
+              <div class="symbol-name" style="color:#f59e0b">Decision</div>
+              <div class="symbol-desc">A decision point — branches to Yes/No paths</div>
+            </div>
+          </div>
+          <div class="symbol-card" style="margin-top:8px">
+            <div class="symbol-shape">▭ Rectangle with double vertical borders</div>
+            <div class="symbol-name" style="color:#a855f7">Subprocess</div>
+            <div class="symbol-desc">Where a subprocess occurs — drawn separately to keep the main flowchart clean</div>
+          </div>
+          <div class="exam-tip">Draw all 6 symbols from memory. Decision diamonds must have <em>both</em> Yes and No branches — missing one loses marks.</div>
+        </div>
+      </div>
+
+      <div class="subsection" id="f2">
+        <div class="sub-header" onclick="toggle('f2')">
+          <span class="sub-dot" style="background:#a855f7"></span>
+          <span class="sub-title">Subprocesses</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <ul class="point-list">
+            <li>Parts of a flowchart can be split into a <strong>subprocess</strong> — a separate named section called from the main flowchart</li>
+            <li>Makes the main flowchart <strong>smaller and easier to understand</strong></li>
+            <li>The subprocess symbol in the main chart marks where the subprocess is called</li>
+            <li>Example: certificate-award logic extracted as a subprocess so the main chart only shows the student loop</li>
+          </ul>
+          <div class="bonus-tip">This directly maps to <strong>functions / methods / subroutines</strong> in programming. Advantages: reduced duplication, easier testing in isolation, easier maintenance.</div>
+        </div>
+      </div>
+
+      <div class="subsection" id="f3">
+        <div class="sub-header" onclick="toggle('f3')">
+          <span class="sub-dot" style="background:#a855f7"></span>
+          <span class="sub-title">Music Quiz Certificate — Worked Example</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <p class="label">Certificate Criteria</p>
+          <ul class="point-list">
+            <li><strong>Gold:</strong> score ≥ 75</li>
+            <li><strong>Silver:</strong> score ≥ 65</li>
+            <li><strong>Bronze:</strong> score ≥ 50</li>
+            <li><strong>Participation:</strong> score &lt; 50</li>
+          </ul>
+          <p class="label">Flowchart Elements</p>
+          <ul class="point-list">
+            <li><strong>Inputs:</strong> Number of students, student name, student score</li>
+            <li><strong>Outputs:</strong> Certificate type per student</li>
+            <li><strong>Processes:</strong> Store data; set count to 0; add 1 to count</li>
+            <li><strong>Decisions:</strong> Does count = number of students? Is score ≥ 75? ≥ 65? ≥ 50?</li>
+          </ul>
+          <div class="exam-tip">The certificate-selection block can be extracted as a subprocess. In the main flowchart, a subprocess symbol replaces all four decision diamonds — making it cleaner to read.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 4: DFD vs Flowchart ═══ -->
+  <div class="section s4" id="s4">
+    <img class="section-img" src="https://www.smartsheet.com/sites/default/files/styles/1300px/public/2021-09/IC-Data-Flow-Diagram-Example.jpg" alt="DFD vs flowchart comparison" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s4')">
+      <div class="section-icon">⚖️</div>
+      <div class="section-title">DFD vs Flowchart</div>
+      <div class="section-meta">Key Comparison</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <table class="compare-table">
+        <tr><th></th><th>Dataflow Diagram</th><th>Flowchart</th></tr>
+        <tr><td>Purpose</td><td>Shows how data moves through a system</td><td>Shows sequence of steps and decisions in a process</td></tr>
+        <tr><td>Focus</td><td>Data movement: sources, stores, processes</td><td>Process logic: steps, decisions, loops</td></tr>
+        <tr><td>Decision symbols?</td><td>❌ None</td><td>✅ Diamond (Yes/No)</td></tr>
+        <tr><td>Data Stores?</td><td>✅ Open-ended rectangle</td><td>❌ Not shown</td></tr>
+        <tr><td>I/O symbol</td><td>Oval (data source)</td><td>Parallelogram</td></tr>
+        <tr><td>Subprocess?</td><td>❌ Not directly</td><td>✅ Double-bordered rectangle</td></tr>
+        <tr><td>Typical exam scenario</td><td>Online shop, hospital records, stock management</td><td>Username validation, discount logic, quiz scoring</td></tr>
+      </table>
+      <div class="exam-tip">Read the exam question carefully: "draw a dataflow diagram" and "draw a flowchart" require completely different symbols and structures. They cannot be swapped.</div>
+      <div class="bonus-tip">In industry both are used: DFDs during <strong>requirements analysis</strong>, flowcharts during <strong>development planning</strong>. They are complementary, not interchangeable.</div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 5: Design & Evaluation ═══ -->
+  <div class="section s5" id="s5">
+    <img class="section-img" src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=1345910472724868" alt="Restaurant QR ordering system" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s5')">
+      <div class="section-icon">🎯</div>
+      <div class="section-title">Designing & Evaluating IT Systems</div>
+      <div class="section-meta">Design · Evaluation</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection" id="e1">
+        <div class="sub-header" onclick="toggle('e1')">
+          <span class="sub-dot" style="background:#f43f5e"></span>
+          <span class="sub-title">System Design</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <ul class="point-list">
+            <li><strong>Design:</strong> A plan of what the requirements are for a system</li>
+            <li><strong>Design Brief:</strong> The document where the design requirements are recorded — set by the client/organisation</li>
+            <li>DFDs and flowcharts represent different aspects of the same system design</li>
+            <li>Exams ask you to draw or complete a DFD or flowchart to represent a given IT system</li>
+          </ul>
+          <div class="bonus-tip">In modern development, design briefs evolve into <strong>User Stories</strong> (Agile) or formal <strong>Requirements Specifications</strong> (Waterfall). Tools like Figma (UI) and Lucidchart (diagrams) are modern equivalents.</div>
+        </div>
+      </div>
+
+      <div class="subsection" id="e2">
+        <div class="sub-header" onclick="toggle('e2')">
+          <span class="sub-dot" style="background:#f43f5e"></span>
+          <span class="sub-title">Fit for Purpose & Evaluation</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <ul class="point-list">
+            <li><strong>Evaluate:</strong> To assess and judge how suitable a system is and how closely it matches the design</li>
+            <li><strong>Fit for Purpose:</strong> All original requirements from the design brief are met by the final system</li>
+            <li>Requirements must be clearly set before development so the system can be measured against them</li>
+          </ul>
+          <p class="label">7 Evaluation Questions</p>
+          <ul class="point-list">
+            <li>What <strong>digital devices</strong> are included?</li>
+            <li>What <strong>peripheral devices</strong> are included? <em>(keyboard, mouse, printer, headset)</em></li>
+            <li>What <strong>storage devices</strong> are included?</li>
+            <li>What <strong>processes</strong> are carried out by the system?</li>
+            <li>Does the system meet each requirement in the <strong>design brief</strong>?</li>
+            <li>What are the <strong>advantages</strong>?</li>
+            <li>What are the <strong>disadvantages</strong>?</li>
+          </ul>
+          <div class="exam-tip">For a 2-mark "fit for purpose" question: (1) original requirements assessed against final system, (2) if requirements are all met → deemed fit for purpose.</div>
+          <div class="bonus-tip">In industry this is <strong>User Acceptance Testing (UAT)</strong>. Post-launch, <strong>KPIs</strong> continuously evaluate whether the system remains fit for purpose.</div>
+        </div>
+      </div>
+
+      <div class="subsection" id="e3">
+        <div class="sub-header" onclick="toggle('e3')">
+          <span class="sub-dot" style="background:#f43f5e"></span>
+          <span class="sub-title">Restaurant System — Worked Evaluation</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <img class="sub-img" src="https://www.qrcode-tiger.com/wp-content/uploads/2022/09/QR-code-restaurant-menu.webp" alt="Restaurant QR code ordering" onerror="this.style.display='none'">
+          <p class="label">Design Brief Requirements</p>
+          <ul class="point-list">
+            <li>Allow users to see menu and order from their table</li>
+            <li>Easy to update the menu regularly</li>
+            <li>Order sent to kitchen and easy for chefs to see</li>
+            <li>Keep costs minimum — avoid buying many new devices</li>
+            <li>Concern: purely online system loses function if connection drops</li>
+          </ul>
+          <p class="label">Evaluation Table</p>
+          <table class="compare-table">
+            <tr><th>Question</th><th>Answer</th></tr>
+            <tr><td>Digital device?</td><td>Customer's mobile phone</td></tr>
+            <tr><td>Peripheral?</td><td>Printer in the kitchen</td></tr>
+            <tr><td>Storage?</td><td>1 TB HDD in kitchen computer</td></tr>
+            <tr><td>Process?</td><td>Order sent from mobile to kitchen computer</td></tr>
+            <tr><td>Brief met?</td><td>Mostly ✓ — online-only concern was noted but not resolved</td></tr>
+            <tr><td>Advantage</td><td>Customers order from table without needing staff</td></tr>
+            <tr><td>Disadvantage</td><td>Printed kitchen orders could easily be lost</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 6: Glossary ═══ -->
+  <div class="section s6" id="s6">
+    <img class="section-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Writing_exam.jpg/1280px-Writing_exam.jpg" alt="Study and exam notes" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s6')">
+      <div class="section-icon">📖</div>
+      <div class="section-title">Key Terms Glossary</div>
+      <div class="section-meta">Quick Reference</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+      <table class="compare-table">
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td>IT System</td><td>All hardware and software combined to create a whole system</td></tr>
+        <tr><td>Decomposition</td><td>Breaking a problem, design or system into smaller parts to analyse it</td></tr>
+        <tr><td>Sub-system</td><td>A smaller individual section of a larger system</td></tr>
+        <tr><td>Dataflow Diagram</td><td>A diagram showing how data flows through different parts of a system</td></tr>
+        <tr><td>Flowchart</td><td>A diagram showing the sequence of processes and decisions in a system</td></tr>
+        <tr><td>Subprocess</td><td>A section of a flowchart split into a separate named section, called from the main flowchart</td></tr>
+        <tr><td>Design</td><td>A plan of what the requirements are for a system</td></tr>
+        <tr><td>Design Brief</td><td>The document where requirements for a system are noted by the client/organisation</td></tr>
+        <tr><td>Evaluate</td><td>To assess and judge how suitable a system is and how closely it matches the design</td></tr>
+        <tr><td>Fit for Purpose</td><td>The final system meets all original requirements from the design brief</td></tr>
+        <tr><td>Peripheral</td><td>Hardware attached to a computer (keyboard, mouse, printer, headset)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION 7: Exam Strategy ═══ -->
+  <div class="section s4" id="s7">
+    <img class="section-img" src="https://examstudyexpert.com/wp-content/uploads/2019/04/note-taking-strategies-student-696x464.jpg" alt="Exam revision strategy" onerror="this.style.display='none'">
+    <div class="section-header" onclick="toggle('s7')">
+      <div class="section-icon">🏆</div>
+      <div class="section-title">Exam Strategy & Question Bank</div>
+      <div class="section-meta">Exam Prep</div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="section-body">
+
+      <div class="subsection" id="q1">
+        <div class="sub-header" onclick="toggle('q1')">
+          <span class="sub-dot" style="background:#f59e0b"></span>
+          <span class="sub-title">Common Question Types & Model Answers</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <table class="compare-table">
+            <tr><th>Question</th><th>Marks</th><th>Model Answer</th></tr>
+            <tr><td>Give one other component of an IT system (besides hardware)</td><td>[1]</td><td>Any one of: software / processes / people</td></tr>
+            <tr><td>State the name of the process of breaking a system into sub-systems</td><td>[1]</td><td>Decomposition</td></tr>
+            <tr><td>Explain what 'fit for purpose' means</td><td>[2]</td><td>Original requirements from design brief assessed against final system [1] — if all met, deemed fit for purpose [1]</td></tr>
+            <tr><td>Draw a flowchart to show [a given process]</td><td>[4–6]</td><td>Terminator → Input(s) → Process(es) → Decision(s) with Yes/No → Output(s) → Terminator. Correct symbols throughout.</td></tr>
+            <tr><td>Draw a dataflow diagram to show [a given system]</td><td>[4–6]</td><td>Data sources (ovals), processes (rectangles), data stores (open rectangles). Label ALL arrows.</td></tr>
+            <tr><td>State one advantage and one disadvantage of a given IT system</td><td>[2]</td><td>Reference specific features from the scenario — not generic answers.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="subsection" id="q2">
+        <div class="sub-header" onclick="toggle('q2')">
+          <span class="sub-dot" style="background:#f59e0b"></span>
+          <span class="sub-title">General Exam Advice</span>
+          <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="sub-body">
+          <ul class="point-list">
+            <li>Practise DFDs and flowcharts for everyday systems: traffic light, vending machine, train ticket machine, self-checkout, security alarm</li>
+            <li>For DFDs: always include data sources, processes AND data stores — missing any category loses marks</li>
+            <li>For flowcharts: every decision diamond must have both Yes and No paths clearly drawn</li>
+            <li>The subprocess symbol is distinct from a process rectangle — examiners mark on this</li>
+            <li>For evaluation questions: structure answers around the 7 evaluation questions, always tying back to the design brief</li>
+          </ul>
+          <div class="bonus-tip">Plan diagrams in <strong>pencil first</strong> before committing. Under exam pressure, students forget data stores in DFDs or miss a No branch in flowcharts — planning prevents both.</div>
+          <div class="bonus-tip">Weak evaluation answers say "it meets the brief." Strong answers quote the <strong>specific requirement</strong>, state whether it was met, and give evidence — the same pattern used in real-world QA reports.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  </div><!-- /sections-grid -->
+</div>
+
+<script>
+  function toggle(id) {
+    document.getElementById(id).classList.toggle('open');
+  }
+</script>
+</body>
+</html>

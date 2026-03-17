@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Topic 8 – Interactive Mind Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0d14;
+    --surface: #111620;
+    --border: #1e2638;
+    --accent1: #00e5ff;
+    --accent2: #ff6b6b;
+    --accent3: #a8ff78;
+    --accent4: #ffb347;
+    --accent5: #c778dd;
+    --accent6: #56cdfc;
+    --text: #e8eaf0;
+    --muted: #6b7a99;
+    --glow1: rgba(0,229,255,0.15);
+    --glow2: rgba(255,107,107,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid bg */
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none; z-index:0;
+  }
+
+  header {
+    position: relative; z-index:2;
+    text-align:center;
+    padding: 48px 20px 20px;
+  }
+  header .badge {
+    display:inline-block;
+    font-family:'Space Mono',monospace;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color: var(--accent1);
+    border: 1px solid var(--accent1);
+    padding: 4px 14px; border-radius:2px;
+    margin-bottom:16px;
+    box-shadow: 0 0 12px var(--glow1);
+  }
+  header h1 {
+    font-size: clamp(28px,5vw,52px);
+    font-weight:800; line-height:1.1;
+    background: linear-gradient(120deg, var(--accent1), var(--accent5), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+    margin-bottom:10px;
+  }
+  header p {
+    font-size:14px; color:var(--muted); font-family:'Space Mono',monospace;
+  }
+
+  .instructions {
+    text-align:center; margin: 0 auto 32px; max-width:600px;
+    font-size:13px; color:var(--muted);
+    font-family:'Space Mono',monospace;
+    padding: 0 20px;
+  }
+  .instructions span { color:var(--accent1); }
+
+  /* === MIND MAP GRID === */
+  .mindmap {
+    position:relative; z-index:2;
+    max-width:1400px; margin:0 auto;
+    padding: 0 20px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  /* === CARD === */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-4px); }
+
+  .card-header {
+    display:flex; align-items:center; gap:12px;
+    padding: 16px 20px;
+    cursor:pointer;
+    position:relative;
+    user-select:none;
+  }
+  .card-header::after {
+    content:'';
+    position:absolute; inset:0;
+    opacity:0.07;
+    transition: opacity 0.3s;
+  }
+  .card:hover .card-header::after { opacity:0.13; }
+
+  .card-icon {
+    font-size:22px; flex-shrink:0;
+    width:42px; height:42px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card-title {
+    font-size:16px; font-weight:700; flex:1;
+  }
+  .card-arrow {
+    font-size:12px; color:var(--muted);
+    transition: transform 0.3s;
+    font-family:'Space Mono',monospace;
+  }
+  .card.open .card-arrow { transform: rotate(180deg); }
+
+  .card-body {
+    display:none; padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .card.open .card-body { display:block; }
+
+  /* Color themes per card */
+  .c1 { --cc: var(--accent1); }
+  .c2 { --cc: var(--accent2); }
+  .c3 { --cc: var(--accent3); }
+  .c4 { --cc: var(--accent4); }
+  .c5 { --cc: var(--accent5); }
+  .c6 { --cc: var(--accent6); }
+  .c7 { --cc: #ff9f7f; }
+  .c8 { --cc: #7fff9f; }
+
+  .card { border-color: color-mix(in srgb, var(--cc) 20%, var(--border)); }
+  .card:hover { box-shadow: 0 8px 40px color-mix(in srgb, var(--cc) 15%, transparent); }
+  .card-header::after { background: var(--cc); }
+  .card-icon { background: color-mix(in srgb, var(--cc) 15%, transparent); color: var(--cc); }
+  .card-title { color: var(--cc); }
+
+  /* === SECTIONS inside card === */
+  .section {
+    margin-top: 14px;
+  }
+  .section-title {
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    color: var(--cc);
+    font-family:'Space Mono',monospace;
+    margin-bottom:8px;
+    padding-bottom:4px;
+    border-bottom: 1px solid color-mix(in srgb, var(--cc) 25%, transparent);
+  }
+
+  /* bullets */
+  ul.pts {
+    list-style:none; padding:0;
+  }
+  ul.pts li {
+    font-size:13.5px; color: var(--text);
+    padding: 4px 0 4px 18px;
+    position:relative; line-height:1.5;
+  }
+  ul.pts li::before {
+    content:'▸';
+    position:absolute; left:0;
+    color: var(--cc); font-size:11px; top:5px;
+  }
+  ul.pts li strong { color: var(--cc); font-weight:700; }
+  ul.pts li em { color: var(--muted); font-style:normal; font-size:12px; }
+
+  /* code blocks */
+  .code {
+    background: #0d111a;
+    border: 1px solid color-mix(in srgb, var(--cc) 20%, var(--border));
+    border-left: 3px solid var(--cc);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11.5px;
+    color: #c9d1e0;
+    margin: 8px 0;
+    white-space: pre;
+    overflow-x: auto;
+    line-height: 1.7;
+  }
+  .code .k { color: var(--accent5); }   /* keyword/selector */
+  .code .p { color: var(--accent4); }   /* property */
+  .code .v { color: var(--accent3); }   /* value */
+  .code .c { color: var(--muted); font-style:italic; }   /* comment */
+
+  /* note boxes */
+  .note {
+    background: color-mix(in srgb, var(--cc) 8%, transparent);
+    border-left: 3px solid var(--cc);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size:12.5px; color:var(--text);
+    margin: 8px 0;
+    line-height:1.6;
+  }
+  .note strong { color: var(--cc); }
+
+  /* grid of mini-cards */
+  .mini-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;
+  }
+  .mini-card {
+    background: #0d111a;
+    border:1px solid var(--border);
+    border-radius:6px; padding:8px 10px;
+    font-size:12px;
+  }
+  .mini-card .label { color:var(--cc); font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; }
+  .mini-card p { color:var(--muted); line-height:1.5; }
+
+  /* tag list */
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+  .tag {
+    background: color-mix(in srgb, var(--cc) 12%, transparent);
+    border:1px solid color-mix(in srgb, var(--cc) 30%, transparent);
+    color: var(--cc);
+    font-size:11px; font-family:'Space Mono',monospace;
+    padding:3px 10px; border-radius:20px;
+  }
+
+  /* exam tip */
+  .exam-tip {
+    background: linear-gradient(135deg, rgba(255,107,107,0.08), rgba(255,179,71,0.05));
+    border:1px solid rgba(255,107,107,0.25);
+    border-radius:8px; padding:10px 14px;
+    font-size:12.5px; margin-top:10px;
+  }
+  .exam-tip .etlabel { color:#ff6b6b; font-weight:700; font-size:11px; letter-spacing:2px; text-transform:uppercase; display:block; margin-bottom:4px; }
+
+  /* separator */
+  .sep { height:1px; background:var(--border); margin:12px 0; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width:6px; height:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+  footer {
+    text-align:center; padding:20px;
+    font-family:'Space Mono',monospace; font-size:11px; color:var(--muted);
+    position:relative; z-index:2;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Topic 8 · AS ICT · Pearson</div>
+  <h1>CSS Mind Map</h1>
+  <p>Understanding the Functionality of CSS</p>
+</header>
+
+<p class="instructions">Click any <span>card header</span> to expand / collapse. All key concepts, code examples &amp; exam tips included.</p>
+
+<div class="mindmap">
+
+  <!-- 1. WRITING CSS -->
+  <div class="card c1" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">✍️</div>
+      <div class="card-title">Writing CSS — Basics</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Purpose</div>
+        <ul class="pts">
+          <li>Controls <strong>formatting</strong> (colour, font, size, spacing) and <strong>layout</strong> (positioning)</li>
+          <li>Separates style from content — one CSS file styles all HTML pages</li>
+          <li>Change style once → updates everywhere</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-title">3 Ways to Reference CSS</div>
+        <ul class="pts">
+          <li><strong>Inline</strong> — style attribute on single element. Loses cascade benefits.</li>
+          <li><strong>Internal</strong> — inside &lt;style&gt; in &lt;head&gt;. Useful for single-page styling.</li>
+          <li><strong>External ★</strong> — separate .css file linked via &lt;link&gt; tag. Best practice.</li>
+        </ul>
+        <div class="code"><span class="c">/* External link in &lt;head&gt; */</span>
+&lt;<span class="k">link</span> <span class="p">rel</span>="<span class="v">stylesheet</span>" <span class="p">href</span>="<span class="v">styles/mystyles.css</span>"&gt;</div>
+        <div class="note"><strong>Relative path:</strong> Use folder paths e.g. styles/mystyles.css — not full URLs.</div>
+      </div>
+      <div class="section">
+        <div class="section-title">CSS Rule Syntax</div>
+        <div class="code"><span class="k">selector</span> {
+  <span class="p">property</span>: <span class="v">value</span>;
+  <span class="p">property</span>: <span class="v">value</span>;
+}</div>
+        <div class="code"><span class="c">/* Example */</span>
+<span class="k">p</span> {
+  <span class="p">color</span>: <span class="v">green</span>;
+  <span class="p">font-size</span>: <span class="v">11px</span>;
+}</div>
+      </div>
+      <div class="exam-tip"><span class="etlabel">⚠ Exam Tip</span>CSS uses American spelling: <strong>color</strong> not colour, <strong>center</strong> not centre.</div>
+    </div>
+  </div>
+
+  <!-- 2. SELECTORS -->
+  <div class="card c2" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Selectors &amp; Combinators</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Selector Types</div>
+        <ul class="pts">
+          <li><strong>Type</strong> — element name e.g. <em>p, h1, td</em></li>
+          <li><strong>Class</strong> — preceded by . e.g. <em>.div-style</em> — apply to multiple elements</li>
+          <li><strong>ID</strong> — preceded by # e.g. <em>#main</em> — unique to one element</li>
+          <li><strong>Universal</strong> — * selects ALL elements</li>
+          <li><strong>Attribute</strong> — select by attribute value (see card 3)</li>
+          <li><strong>Multiple</strong> — comma-separated e.g. <em>h1, h2, p { }</em></li>
+        </ul>
+        <div class="code"><span class="k">.my-class</span> { <span class="p">color</span>: <span class="v">blue</span>; }
+<span class="k">#my-id</span>   { <span class="p">font-size</span>: <span class="v">20px</span>; }
+<span class="k">*</span>         { <span class="p">font-family</span>: <span class="v">sans-serif</span>; }</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Combinator Selectors</div>
+        <div class="mini-grid">
+          <div class="mini-card"><div class="label">Child ›</div><p>Direct children only<br><code>div &gt; h1</code></p></div>
+          <div class="mini-card"><div class="label">Descendant (space)</div><p>Nested anywhere<br><code>div p</code></p></div>
+          <div class="mini-card"><div class="label">Adjacent Sibling +</div><p>Directly after<br><code>div + p</code></p></div>
+          <div class="mini-card"><div class="label">General Sibling ~</div><p>Any sibling after<br><code>div ~ p</code></p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Cascade Rules</div>
+        <ul class="pts">
+          <li>Two declarations for the same selector → <strong>last one wins</strong></li>
+          <li>Different selectors on the same element → <strong>most specific wins</strong></li>
+          <li>Class selector is more specific than type selector</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-title">Inheritance</div>
+        <ul class="pts">
+          <li>Font &amp; colour properties <strong>ARE inherited</strong> by children</li>
+          <li>Border, margin, padding <strong>NOT inherited</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. ATTRIBUTE SELECTORS -->
+  <div class="card c3" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">Attribute Selectors</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Types</div>
+        <div class="mini-grid">
+          <div class="mini-card"><div class="label">Existence</div><p><code>a[title]</code><br>Has attribute</p></div>
+          <div class="mini-card"><div class="label">Equality =</div><p><code>a[title="x"]</code><br>Exact match</p></div>
+          <div class="mini-card"><div class="label">Space ~=</div><p><code>a[title~="x"]</code><br>Value in list</p></div>
+          <div class="mini-card"><div class="label">Prefix ^=</div><p><code>a[title^="my"]</code><br>Starts with</p></div>
+          <div class="mini-card"><div class="label">Suffix $=</div><p><code>a[title$="ex"]</code><br>Ends with</p></div>
+          <div class="mini-card"><div class="label">Substring *=</div><p><code>a[title*="xyz"]</code><br>Contains</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">Practical Example</div>
+        <div class="code"><span class="c">/* Style text inputs only */</span>
+<span class="k">input[type="text"]</span> {
+  <span class="p">background-color</span>: <span class="v">lightblue</span>;
+  <span class="p">padding</span>: <span class="v">10px</span>;
+}
+
+<span class="c">/* HTTPS links get green bg */</span>
+<span class="k">a[href^="https"]</span> {
+  <span class="p">background-color</span>: <span class="v">green</span>;
+}</div>
+        <div class="note"><strong>Use case:</strong> Style form inputs by type, links by protocol, without adding class attributes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. COLOURS -->
+  <div class="card c4" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">Colours &amp; Gradients</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Colour Formats</div>
+        <ul class="pts">
+          <li><strong>Named</strong> — 140 names e.g. <em>red, lightblue, green</em></li>
+          <li><strong>Hex</strong> — #RRGGBB in base 16 (0–F). #FF0000=red, #000000=black, #FFFFFF=white</li>
+          <li><strong>RGB</strong> — rgb(255, 0, 0) — numbers 0–255 for R, G, B</li>
+          <li><strong>HSL</strong> — hsl(hue°, saturation%, lightness%) e.g. hsl(0, 50%, 75%)</li>
+        </ul>
+        <div class="code"><span class="p">color</span>: <span class="v">#ff6b6b</span>;        <span class="c">/* hex */</span>
+<span class="p">color</span>: <span class="v">rgb(255,107,107)</span>; <span class="c">/* rgb */</span>
+<span class="p">color</span>: <span class="v">hsl(0, 100%, 71%)</span>; <span class="c">/* hsl */</span></div>
+      </div>
+      <div class="section">
+        <div class="section-title">Opacity</div>
+        <div class="code"><span class="k">.div-style</span> {
+  <span class="p">background-color</span>: <span class="v">lightblue</span>;
+  <span class="p">opacity</span>: <span class="v">0.4</span>; <span class="c">/* 0=transparent, 1=opaque */</span>
+}</div>
+        <div class="note"><strong>⚠</strong> Opacity is inherited — child text also becomes transparent!</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Gradients (background-image)</div>
+        <ul class="pts">
+          <li><strong>Linear</strong> — straight direction</li>
+          <li><strong>Radial</strong> — circle or ellipse from centre</li>
+          <li><strong>Conical</strong> — rotates around a central point</li>
+        </ul>
+        <div class="code"><span class="c">/* Linear top→bottom-left */</span>
+<span class="p">background-image</span>: <span class="v">linear-gradient(to bottom left, red, blue, green)</span>;
+
+<span class="c">/* Radial circle */</span>
+<span class="p">background-image</span>: <span class="v">radial-gradient(circle, red, blue, green)</span>;
+
+<span class="c">/* Conical */</span>
+<span class="p">background-image</span>: <span class="v">conic-gradient(red, blue, green)</span>;</div>
+      </div>
+      <div class="section">
+        <div class="section-title">HSL Detail</div>
+        <ul class="pts">
+          <li><strong>Hue</strong> — colour wheel 0°=red, 120°=green, 240°=blue, 300°=magenta</li>
+          <li><strong>Saturation</strong> — 0%=grey, 100%=full colour</li>
+          <li><strong>Lightness</strong> — 0%=black, 100%=white, 50%=normal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. BOX MODEL -->
+  <div class="card c5" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">📦</div>
+      <div class="card-title">The CSS Box Model</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Concept</div>
+        <ul class="pts">
+          <li>Divides page into <strong>boxes/containers</strong> with different content</li>
+          <li><strong>Width = content + padding (×2 sides)</strong></li>
+          <li>Padding = space inside box between border and content</li>
+          <li>Margin = space outside box</li>
+        </ul>
+        <div class="note"><strong>Key calc:</strong> If sidebar total = 150px with 15px padding each side → content width = 150 − 30 = <strong>120px</strong></div>
+      </div>
+      <div class="section">
+        <div class="section-title">Sidebar + Content Layout</div>
+        <div class="code"><span class="k">.sidebar</span> {
+  <span class="p">width</span>: <span class="v">120px</span>;        <span class="c">/* 120 + 15+15 = 150px total */</span>
+  <span class="p">height</span>: <span class="v">100%</span>;
+  <span class="p">padding</span>: <span class="v">15px</span>;
+  <span class="p">position</span>: <span class="v">fixed</span>;
+  <span class="p">top</span>: <span class="v">0</span>; <span class="p">left</span>: <span class="v">0</span>;
+  <span class="p">background-color</span>: <span class="v">lightblue</span>;
+}
+<span class="k">.content</span> {
+  <span class="p">margin-left</span>: <span class="v">150px</span>; <span class="c">/* starts after sidebar */</span>
+}</div>
+      </div>
+      <div class="section">
+        <div class="section-title">3-Box Layout (Title + Sidebar + Content)</div>
+        <ul class="pts">
+          <li>Title box: height 80px + 10px padding = <strong>100px total</strong></li>
+          <li>Sidebar: top: 100px (below title), left: 0, width: 120px</li>
+          <li>Content: top: 100px, left: 150px</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-title">Background Images in Boxes</div>
+        <div class="code"><span class="k">.box1</span> {
+  <span class="p">background-image</span>: <span class="v">url("image.jpg")</span>;
+  <span class="p">border</span>: <span class="v">3px solid blue</span>;
+}</div>
+        <div class="note">Image is placed top-left and <strong>repeats</strong> if space allows. May obscure text!</div>
+      </div>
+      <div class="exam-tip"><span class="etlabel">⚠ Exam Tip</span>Section B exam: given a diagram, implement box layout with correct px calculations including padding.</div>
+    </div>
+  </div>
+
+  <!-- 6. POSITIONING -->
+  <div class="card c6" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">📍</div>
+      <div class="card-title">Positioning &amp; Layout</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Position Property Values</div>
+        <ul class="pts">
+          <li><strong>Static</strong> — default, normal flow top→bottom. top/left etc. have no effect.</li>
+          <li><strong>Relative</strong> — offset from where it would normally be. Still in flow.</li>
+          <li><strong>Absolute</strong> — exact position on page, removed from normal flow. Other elements unaffected.</li>
+          <li><strong>Fixed</strong> — relative to browser window. <em>Stays put on scroll.</em></li>
+        </ul>
+        <div class="code"><span class="k">.fixdiv</span>  { <span class="p">position</span>: <span class="v">fixed</span>;    <span class="p">top</span>: <span class="v">0</span>; <span class="p">left</span>: <span class="v">100px</span>; }
+<span class="k">.absdiv</span>  { <span class="p">position</span>: <span class="v">absolute</span>; <span class="p">top</span>: <span class="v">50px</span>; <span class="p">left</span>: <span class="v">200px</span>; }
+<span class="k">.reldiv</span>  { <span class="p">position</span>: <span class="v">relative</span>; <span class="p">top</span>: <span class="v">20px</span>; <span class="p">left</span>: <span class="v">100px</span>; }</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Float &amp; Overlap</div>
+        <ul class="pts">
+          <li><strong>float: left/right</strong> — text wraps around image</li>
+          <li><strong>z-index</strong> — controls overlap order; higher = on top</li>
+          <li><strong>display: block/inline/grid</strong> — changes element flow behaviour</li>
+        </ul>
+        <div class="code"><span class="k">img</span> { <span class="p">float</span>: <span class="v">left</span>; }
+
+<span class="k">.fixdiv</span> {
+  <span class="p">position</span>: <span class="v">fixed</span>;
+  <span class="p">z-index</span>: <span class="v">1</span>; <span class="c">/* brings to front */</span>
+}</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Image Sprites</div>
+        <ul class="pts">
+          <li>Multiple images combined in <strong>one file</strong></li>
+          <li>Reduces server download requests → <strong>better performance</strong></li>
+          <li>Use <strong>background-position</strong> to select correct part of sprite</li>
+        </ul>
+        <div class="code"><span class="k">.home</span> {
+  <span class="p">width</span>: <span class="v">75px</span>; <span class="p">height</span>: <span class="v">90px</span>;
+  <span class="p">background-image</span>: <span class="v">url("sprite.png")</span>;
+  <span class="p">background-position</span>: <span class="v">0 0</span>;     <span class="c">/* top image */</span>
+}
+<span class="k">.prev</span> {
+  <span class="p">background-position</span>: <span class="v">0 -85px</span>; <span class="c">/* 85px below */</span>
+}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. TEXT & STYLING -->
+  <div class="card c7" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">🔤</div>
+      <div class="card-title">Styling Text, Links &amp; Lists</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Text Properties</div>
+        <ul class="pts">
+          <li><strong>text-align</strong>: left | right | center | justify</li>
+          <li><strong>line-height</strong>: 1.5 = half a line spacing, 2 = double</li>
+          <li><strong>font-family</strong>: list fallbacks — e.g. Arial, Helvetica, sans-serif</li>
+          <li><strong>font-size</strong>: px (absolute) or em (relative to parent, default 16px)</li>
+        </ul>
+        <div class="code"><span class="k">p</span> {
+  <span class="p">font-family</span>: <span class="v">Arial, Helvetica, sans-serif</span>;
+  <span class="p">font-size</span>: <span class="v">1.5em</span>;    <span class="c">/* 1.5x current size */</span>
+  <span class="p">line-height</span>: <span class="v">1.6</span>;
+  <span class="p">text-align</span>: <span class="v">justify</span>;
+}</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Link States</div>
+        <div class="tags">
+          <span class="tag">a:link — unvisited</span>
+          <span class="tag">a:visited — visited</span>
+          <span class="tag">a:hover — mouseover</span>
+          <span class="tag">a:active — clicking</span>
+        </div>
+        <div class="code"><span class="k">a</span>          { <span class="p">text-decoration</span>: <span class="v">none</span>; }
+<span class="k">a:link</span>     { <span class="p">color</span>: <span class="v">green</span>; }
+<span class="k">a:visited</span>  { <span class="p">color</span>: <span class="v">red</span>; }
+<span class="k">a:hover</span>    { <span class="p">color</span>: <span class="v">orange</span>; }
+<span class="k">a:active</span>   { <span class="p">color</span>: <span class="v">blue</span>; }</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Styling Lists</div>
+        <div class="code"><span class="k">ul.disc</span>   { <span class="p">list-style-type</span>: <span class="v">disc</span>; }
+<span class="k">ul.circle</span> { <span class="p">list-style-type</span>: <span class="v">circle</span>; }
+<span class="k">ul.square</span> { <span class="p">list-style-type</span>: <span class="v">square</span>; }
+<span class="k">ol.roman</span>  { <span class="p">list-style-type</span>: <span class="v">lower-roman</span>; }
+<span class="k">ol.alpha</span>  { <span class="p">list-style-type</span>: <span class="v">upper-alpha</span>; }</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Styling Tables &amp; Forms</div>
+        <div class="code"><span class="k">table</span> { <span class="p">border-collapse</span>: <span class="v">collapse</span>; <span class="p">width</span>: <span class="v">50%</span>; }
+<span class="k">table, th, td</span> { <span class="p">border</span>: <span class="v">2px solid green</span>; <span class="p">padding</span>: <span class="v">10px</span>; }
+
+<span class="k">input[type="text"]</span> {
+  <span class="p">padding</span>: <span class="v">10px</span>;
+  <span class="p">width</span>: <span class="v">50%</span>;    <span class="c">/* % of window */</span>
+  <span class="p">margin</span>: <span class="v">25px</span>;
+}</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Length Units</div>
+        <div class="mini-grid">
+          <div class="mini-card"><div class="label">Absolute</div><p>px · cm · pt<br>Fixed — don't scale</p></div>
+          <div class="mini-card"><div class="label">Relative</div><p>% · vw · vh · em<br>Scale with parent/viewport</p></div>
+        </div>
+        <div class="note"><strong>em</strong> = current font size. Default browser font = 16px so 1em = 16px. Preferred for accessibility.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. GRIDS & RESPONSIVE -->
+  <div class="card c8" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">🗂️</div>
+      <div class="card-title">Grids &amp; Responsive Design</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Layout Types</div>
+        <ul class="pts">
+          <li><strong>Fixed width</strong> — set px, doesn't change with screen</li>
+          <li><strong>Liquid (responsive)</strong> — use % so it scales with browser window</li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-title">CSS Grid</div>
+        <ul class="pts">
+          <li>Set <strong>display: grid</strong> on a wrapper container</li>
+          <li><strong>grid-template-columns</strong> defines column widths</li>
+          <li><strong>grid-column</strong> / <strong>grid-row</strong> position individual cells</li>
+        </ul>
+        <div class="code"><span class="k">.grid-wrapper</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>: <span class="v">auto auto</span>; <span class="c">/* 2 cols */</span>
+  <span class="p">background-color</span>: <span class="v">green</span>;
+  <span class="p">padding</span>: <span class="v">15px</span>;
+}
+<span class="k">.grid-cell</span> { <span class="p">background-color</span>: <span class="v">lightgreen</span>; }</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Responsive Grid with repeat()</div>
+        <div class="code"><span class="k">.grid-wrapper</span> {
+  <span class="p">display</span>: <span class="v">grid</span>;
+  <span class="p">grid-template-columns</span>:
+    <span class="v">repeat(auto-fit, minmax(100px, 1fr))</span>;
+}</div>
+        <div class="note"><strong>auto-fit + minmax:</strong> Automatically fits as many columns as possible, min 100px each. <strong>fr</strong> = fraction of available space.</div>
+      </div>
+      <div class="section">
+        <div class="section-title">Responsive Images</div>
+        <div class="code"><span class="k">img</span> { <span class="p">max-width</span>: <span class="v">100%</span>; } <span class="c">/* scales to fit cell */</span></div>
+      </div>
+      <div class="section">
+        <div class="section-title">Viewport Meta Tag</div>
+        <div class="code">&lt;<span class="k">meta</span> <span class="p">name</span>="<span class="v">viewport</span>"
+  <span class="p">content</span>="<span class="v">width=device-width, initial-scale=1.0</span>"&gt;</div>
+        <div class="note">Required in &lt;head&gt; for responsive pages to render correctly on mobile.</div>
+      </div>
+      <div class="section">
+        <div class="section-title">CSS Frameworks</div>
+        <ul class="pts">
+          <li>Libraries of pre-made styles (e.g. Bootstrap)</li>
+          <li>Allows professional pages without writing all CSS from scratch</li>
+          <li>Search online for "CSS frameworks"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. ANIMATIONS -->
+  <div class="card c1" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">✨</div>
+      <div class="card-title">CSS Animations — Transitions &amp; Transforms</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Transitions</div>
+        <ul class="pts">
+          <li>Gradually changes a property over a set time (seconds)</li>
+          <li>Triggered by events like <strong>:hover</strong></li>
+        </ul>
+        <div class="code"><span class="k">div</span> {
+  <span class="p">background-color</span>: <span class="v">lightblue</span>;
+  <span class="p">transition</span>: <span class="v">background-color 3s</span>;
+}
+<span class="k">div:hover</span> { <span class="p">background-color</span>: <span class="v">blue</span>; }</div>
+      </div>
+      <div class="section">
+        <div class="section-title">transition-timing-function</div>
+        <div class="tags">
+          <span class="tag">ease (default)</span>
+          <span class="tag">linear</span>
+          <span class="tag">ease-in</span>
+          <span class="tag">ease-out</span>
+          <span class="tag">ease-in-out</span>
+          <span class="tag">cubic-bezier(x1,y1,x2,y2)</span>
+        </div>
+        <div class="code"><span class="c">/* Custom Bezier (same as ease-out) */</span>
+<span class="p">transition-timing-function</span>: <span class="v">cubic-bezier(0, 0, 0.5, 0.8)</span>;</div>
+        <div class="note">P0=(0,0) and P3=(1,1) are fixed. You set P1 and P2 coordinates.</div>
+      </div>
+      <div class="section">
+        <div class="section-title">2D Transforms</div>
+        <div class="code"><span class="p">transform</span>: <span class="v">translate(20px, 15px)</span>;  <span class="c">/* move */</span>
+<span class="p">transform</span>: <span class="v">rotate(15deg)</span>;         <span class="c">/* clockwise */</span>
+<span class="p">transform</span>: <span class="v">scale(1.5, 2)</span>;          <span class="c">/* width×1.5, height×2 */</span>
+<span class="p">transform</span>: <span class="v">skew(20deg, 30deg)</span>;     <span class="c">/* skew x & y */</span></div>
+      </div>
+      <div class="section">
+        <div class="section-title">3D Transforms</div>
+        <div class="code"><span class="p">transform</span>: <span class="v">rotateX(45deg)</span>;   <span class="c">/* around x-axis */</span>
+<span class="p">transform</span>: <span class="v">rotateY(25deg)</span>;   <span class="c">/* around y-axis */</span>
+<span class="p">transform</span>: <span class="v">rotateZ(60deg)</span>;   <span class="c">/* around z-axis */</span></div>
+      </div>
+      <div class="section">
+        <div class="section-title">Combining with :hover</div>
+        <div class="code"><span class="k">.div-rotate:hover</span> {
+  <span class="p">transform</span>: <span class="v">rotateY(25deg)</span>;
+}
+<span class="k">.div-skew:hover</span> {
+  <span class="p">transform</span>: <span class="v">skew(45deg)</span>;
+}</div>
+      </div>
+      <div class="exam-tip"><span class="etlabel">⚠ Exam Tip</span>Too many animations = <strong>performance issues</strong> and distracting UX. Mention this in exam answers.</div>
+    </div>
+  </div>
+
+  <!-- 10. EXAM PRACTICE SUMMARY -->
+  <div class="card c2" onclick="toggle(this)">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div class="card-title">Exam Practice &amp; Checkpoint</div>
+      <div class="card-arrow">▼</div>
+    </div>
+    <div class="card-body">
+      <div class="section">
+        <div class="section-title">Checkpoint Questions</div>
+        <ul class="pts">
+          <li>What is an <strong>inline style</strong>? <em>Style attribute on a single element</em></li>
+          <li>How do you link an <strong>external style sheet</strong>? <em>&lt;link rel="stylesheet" href="..."&gt; in &lt;head&gt;</em></li>
+          <li>Name two selector types. <em>e.g. Type, Class, ID, Universal, Attribute</em></li>
+          <li>Symbol for <strong>child combinator</strong>? <em>&gt;</em></li>
+          <li>Width 200px, padding 10px → correct element width? <em>200 − 20 = 180px</em></li>
+          <li>Attribute selector for &lt;a&gt; with title starting 'abc'? <em>a[title^="abc"]</em></li>
+          <li>Hex code for <strong>black</strong>? <em>#000000</em></li>
+          <li>S in HSL? <em>Saturation — intensity of colour, 0%=grey, 100%=full</em></li>
+          <li>What does <strong>em</strong> relate to? <em>Current font size of the element</em></li>
+          <li>Property to style table without double border? <em>border-collapse: collapse</em></li>
+        </ul>
+      </div>
+      <div class="sep"></div>
+      <div class="section">
+        <div class="section-title">Section A Exam Practice</div>
+        <ul class="pts">
+          <li><strong>Q1:</strong> h1 = 30px blue, justified, 10px margin, sans-serif</li>
+        </ul>
+        <div class="code"><span class="k">h1</span> {
+  <span class="p">font-size</span>: <span class="v">30px</span>;
+  <span class="p">color</span>: <span class="v">blue</span>;
+  <span class="p">text-align</span>: <span class="v">justify</span>;
+  <span class="p">margin</span>: <span class="v">10px</span>;
+  <span class="p">font-family</span>: <span class="v">sans-serif</span>;
+}</div>
+        <ul class="pts">
+          <li><strong>Q2:</strong> Sibling = element at same level of HTML tree with same parent</li>
+          <li><strong>Q3:</strong> Fixed position CSS — describe line by line what each property does</li>
+          <li><strong>Q4:</strong> Difference internal vs inline: internal goes in &lt;style&gt; in &lt;head&gt;, applies to whole page; inline uses style= on one element only</li>
+          <li><strong>Q5:</strong> a { text-decoration:none } removes underline; a:visited { color:blue } makes visited links blue</li>
+        </ul>
+      </div>
+      <div class="exam-tip"><span class="etlabel">⚠ Exam Structure</span>Section A: 4–5 CSS questions, amend/correct CSS code. Section B: implement a given page layout design using HTML &amp; CSS with correct box model calculations.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Topic 8 · CSS Mind Map · Pearson AS ICT · All content from student textbook</footer>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+  // Open first card by default
+  document.querySelector('.card').classList.add('open');
+</script>
+</body>
+</html>

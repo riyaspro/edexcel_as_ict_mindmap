@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AS ICT — Study Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@200;300;400;600;800;900&display=swap');
+
+:root {
+  --bg:     #07090f;
+  --bg2:    #0b0f18;
+  --card:   #0d1220;
+  --border: #161f30;
+  --text:   #c8d4e8;
+  --muted:  #3d5068;
+  --muted2: #5a7090;
+  --white:  #eef2f8;
+
+  --c1:  #00cfff;
+  --c2:  #00e887;
+  --c3:  #ffaa00;
+  --c4:  #b06fff;
+  --c5:  #ff4d6a;
+  --c6:  #ff7c3a;
+  --c7:  #00cfff;
+  --c8:  #5b8fff;
+  --c9:  #00e887;
+  --c10: #ffaa00;
+  --c11: #b06fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  display: flex;
+  flex-direction: column;
+}
+
+/* grid bg */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,207,255,0.016) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,207,255,0.016) 1px, transparent 1px);
+  background-size: 52px 52px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ambient orbs */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 500px 400px at 3% 50%, rgba(0,207,255,0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 300px at 97% 15%, rgba(176,111,255,0.055) 0%, transparent 70%),
+    radial-gradient(ellipse 300px 300px at 75% 95%, rgba(0,232,135,0.035) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: relative; z-index: 10;
+  background: rgba(7,9,15,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 44px;
+}
+.tb-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; font-weight: 700;
+  color: var(--c1);
+  letter-spacing: 3px;
+  display: flex; align-items: center; gap: 9px;
+}
+.tb-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--c1);
+  box-shadow: 0 0 8px var(--c1);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
+.tb-right {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--muted);
+  letter-spacing: 2px; text-transform: uppercase;
+  display: flex; gap: 24px;
+}
+.tb-right span { display: flex; align-items: center; gap: 5px; }
+.tb-right span::before { content: '/'; color: var(--border); }
+
+/* ── MAIN LAYOUT ── */
+.main {
+  position: relative; z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar {
+  border-right: 1px solid var(--border);
+  padding: 24px 20px;
+  display: flex; flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+.sb-heading {
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--white);
+}
+.sb-heading .hl { color: var(--c1); }
+
+.sb-desc {
+  font-size: 10.5px; font-weight: 300;
+  color: var(--muted2);
+  line-height: 1.75;
+  border-left: 2px solid var(--border);
+  padding-left: 10px;
+}
+
+.sb-stats {
+  display: flex; flex-direction: column; gap: 1px;
+}
+.sb-stat {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+}
+.sb-stat-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--muted);
+}
+.sb-stat-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  color: var(--c1);
+}
+
+.sb-divider { height: 1px; background: var(--border); }
+
+.sb-legend { display: flex; flex-direction: column; gap: 5px; }
+.sb-legend-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; text-transform: uppercase; letter-spacing: 3px;
+  color: var(--muted); margin-bottom: 3px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 9.5px; color: var(--muted2); line-height: 1.3;
+}
+.legend-dot {
+  width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+}
+
+.sb-footer {
+  margin-top: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px; color: var(--muted);
+  letter-spacing: 1px; line-height: 2.2;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+/* ── RIGHT: CARDS AREA ── */
+.cards-area {
+  padding: 16px 18px;
+  overflow: hidden;
+  display: flex; flex-direction: column; gap: 10px;
+  min-height: 0;
+}
+
+.cards-header {
+  display: flex; align-items: center; gap: 14px; flex-shrink: 0;
+}
+.ch-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+.ch-line { flex: 1; height: 1px; background: var(--border); }
+.ch-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── UNIT CARD ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: row;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, background 0.2s, transform 0.2s;
+  cursor: pointer;
+  min-height: 0;
+}
+
+/* left colour bar */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 2px;
+  background: var(--cc);
+  opacity: 0.5;
+  transition: opacity 0.25s, width 0.25s;
+}
+.card:hover { background: #0f1726; border-color: color-mix(in srgb, var(--cc) 35%, var(--border)); }
+.card:hover::before { opacity: 1; width: 3px; }
+
+/* glow sweep */
+.card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 90% 90% at 10% 50%, color-mix(in srgb, var(--cc) 7%, transparent), transparent);
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover::after { opacity: 1; }
+
+/* per-card colours */
+.card:nth-child(1)  { --cc: var(--c1);  }
+.card:nth-child(2)  { --cc: var(--c2);  }
+.card:nth-child(3)  { --cc: var(--c3);  }
+.card:nth-child(4)  { --cc: var(--c4);  }
+.card:nth-child(5)  { --cc: var(--c5);  }
+.card:nth-child(6)  { --cc: var(--c6);  }
+.card:nth-child(7)  { --cc: var(--c7);  }
+.card:nth-child(8)  { --cc: var(--c8);  }
+.card:nth-child(9)  { --cc: var(--c9);  }
+.card:nth-child(10) { --cc: var(--c10); }
+.card:nth-child(11) { --cc: var(--c11); }
+
+/* ── CARD ICON PANEL ── */
+.card-icon-panel {
+  flex-shrink: 0;
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px;
+  position: relative; z-index: 2;
+  border-right: 1px solid var(--border);
+  transition: background 0.25s;
+}
+.card:hover .card-icon-panel {
+  background: color-mix(in srgb, var(--cc) 6%, transparent);
+}
+
+.card-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--cc) 28%, transparent), color-mix(in srgb, var(--cc) 8%, transparent));
+  border: 1px solid color-mix(in srgb, var(--cc) 30%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--cc) 15%, transparent);
+  transition: box-shadow 0.3s, transform 0.3s;
+  flex-shrink: 0;
+}
+.card:hover .card-icon {
+  box-shadow: 0 0 32px color-mix(in srgb, var(--cc) 35%, transparent);
+  transform: scale(1.1);
+}
+
+.card-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 700;
+  color: var(--cc);
+  opacity: 0.5;
+  letter-spacing: 2px;
+  transition: opacity 0.2s;
+}
+.card:hover .card-num { opacity: 1; }
+
+/* ── CARD BODY ── */
+.card-body {
+  flex: 1;
+  padding: 12px 20px;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  position: relative; z-index: 2;
+  min-width: 0;
+  gap: 6px;
+}
+
+.card-title {
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  transition: color 0.2s;
+}
+.card:hover .card-title { color: #fff; }
+
+.card-unit-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--cc);
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.card:hover .card-unit-sub { opacity: 1; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sidebar      { animation: fadeUp 0.6s ease both; }
+.cards-header { animation: fadeUp 0.5s 0.1s ease both; }
+.card { animation: fadeUp 0.45s ease both; }
+.card:nth-child(1)  { animation-delay: 0.12s; }
+.card:nth-child(2)  { animation-delay: 0.16s; }
+.card:nth-child(3)  { animation-delay: 0.20s; }
+.card:nth-child(4)  { animation-delay: 0.24s; }
+.card:nth-child(5)  { animation-delay: 0.28s; }
+.card:nth-child(6)  { animation-delay: 0.32s; }
+.card:nth-child(7)  { animation-delay: 0.36s; }
+.card:nth-child(8)  { animation-delay: 0.40s; }
+.card:nth-child(9)  { animation-delay: 0.44s; }
+.card:nth-child(10) { animation-delay: 0.48s; }
+.card:nth-child(11) { animation-delay: 0.52s; }
+
+/* ── RESPONSIVE FALLBACK ── */
+@media (max-width: 1024px) {
+  html, body { height: auto; overflow: auto; }
+  .main { grid-template-columns: 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+  .cards-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: unset; }
+}
+@media (max-width: 600px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="tb-logo">
+    <div class="tb-dot"></div>
+    AS_ICT
+  </div>
+  <div class="tb-right">
+    <span>Pearson</span>
+    <span>AS Level</span>
+    <span>Study Hub</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-heading">AS<br><span class="hl">ICT</span></div>
+
+    <p class="sb-desc">
+      Information &amp; Communication Technology — interactive study notes, mind maps &amp; exam tips for every unit.
+    </p>
+
+    <div class="sb-stats">
+      <div class="sb-stat">
+        <span class="sb-stat-label">Units</span>
+        <span class="sb-stat-val">11</span>
+      </div>
+      <div class="sb-stat">
+        <span class="sb-stat-label">Board</span>
+        <span class="sb-stat-val">Pearson</span>
+      </div>
+      <div class="sb-stat">
+        <span class="sb-stat-label">Level</span>
+        <span class="sb-stat-val">AS</span>
+      </div>
+      <div class="sb-stat">
+        <span class="sb-stat-label">Format</span>
+        <span class="sb-stat-val">HTML</span>
+      </div>
+    </div>
+
+    <div class="sb-divider"></div>
+
+    <div class="sb-legend">
+      <div class="sb-legend-title">Units</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c1)"></div>Hardware &amp; Software</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c2)"></div>Networks</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c3)"></div>Online Environment</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c4)"></div>IT Systems</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c5)"></div>Data and Database</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c6)"></div>Wider Issues</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c7)"></div>HTML</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c8)"></div>CSS</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c9)"></div>JavaScript</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c10)"></div>Designing Web Pages</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--c11)"></div>Semantic Web</div>
+    </div>
+
+    <div class="sb-footer">
+      Pearson · AS ICT<br>
+      Exam Preparation<br>
+      Click any card to open
+    </div>
+  </div>
+
+  <!-- RIGHT: CARDS -->
+  <div class="cards-area">
+
+    <div class="cards-header">
+      <span class="ch-label">// All Units</span>
+      <div class="ch-line"></div>
+      <span class="ch-count">11 modules</span>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- 01 · Hardware and Software -->
+      <a class="card" href="topic1-hardware-software.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">🖥️</div>
+          <div class="card-num">01</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Hardware and Software</div>
+          <div class="card-unit-sub">Unit 01</div>
+        </div>
+      </a>
+
+      <!-- 02 · Networks -->
+      <a class="card" href="topic2-networks.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">🌐</div>
+          <div class="card-num">02</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Networks</div>
+          <div class="card-unit-sub">Unit 02</div>
+        </div>
+      </a>
+
+      <!-- 03 · Online Environment -->
+      <a class="card" href="topic3-online-environment.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">☁️</div>
+          <div class="card-num">03</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Online Environment</div>
+          <div class="card-unit-sub">Unit 03</div>
+        </div>
+      </a>
+
+      <!-- 04 · IT Systems -->
+      <a class="card" href="topic4-it-systems.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">⚙️</div>
+          <div class="card-num">04</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">IT Systems</div>
+          <div class="card-unit-sub">Unit 04</div>
+        </div>
+      </a>
+
+      <!-- 05 · Data and Database -->
+      <a class="card" href="topic5-data-db.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">🗄️</div>
+          <div class="card-num">05</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Data and Database</div>
+          <div class="card-unit-sub">Unit 05</div>
+        </div>
+      </a>
+
+      <!-- 06 · Wider Issues -->
+      <a class="card" href="topic6-wider-issues.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">⚖️</div>
+          <div class="card-num">06</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Wider Issues</div>
+          <div class="card-unit-sub">Unit 06</div>
+        </div>
+      </a>
+
+      <!-- 07 · HTML -->
+      <a class="card" href="topic7-html.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">🏗️</div>
+          <div class="card-num">07</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">HTML</div>
+          <div class="card-unit-sub">Unit 07</div>
+        </div>
+      </a>
+
+      <!-- 08 · CSS -->
+      <a class="card" href="topic8-css.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">🎨</div>
+          <div class="card-num">08</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">CSS</div>
+          <div class="card-unit-sub">Unit 08</div>
+        </div>
+      </a>
+
+      <!-- 09 · JavaScript -->
+      <a class="card" href="topic9-javascript.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">⚡</div>
+          <div class="card-num">09</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">JavaScript</div>
+          <div class="card-unit-sub">Unit 09</div>
+        </div>
+      </a>
+
+      <!-- 10 · Designing Web Pages -->
+      <a class="card" href="topic10-designing-webpages.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">✏️</div>
+          <div class="card-num">10</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Designing Web Pages</div>
+          <div class="card-unit-sub">Unit 10</div>
+        </div>
+      </a>
+
+      <!-- 11 · Semantic Web -->
+      <a class="card" href="topic11-semantic-web.html">
+        <div class="card-icon-panel">
+          <div class="card-icon">🔗</div>
+          <div class="card-num">11</div>
+        </div>
+        <div class="card-body">
+          <div class="card-title">Semantic Web</div>
+          <div class="card-unit-sub">Unit 11</div>
+        </div>
+      </a>
+
+    </div><!-- /cards-grid -->
+  </div><!-- /cards-area -->
+</div><!-- /main -->
+
+</body>
+</html>

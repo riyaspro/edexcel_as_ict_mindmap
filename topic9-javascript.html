@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 9 – JavaScript Mind Maps</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --panel: #111827;
+    --card: #1a2235;
+    --border: #1e2d45;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --c1: #38bdf8;
+    --c2: #a78bfa;
+    --c3: #34d399;
+    --c4: #fb923c;
+    --c5: #f472b6;
+    --c6: #facc15;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Syne',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+
+  header { text-align:center; padding:40px 20px 16px; position:relative; }
+  header::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:700px; height:2px; background:linear-gradient(90deg,transparent,#38bdf8,#a78bfa,#34d399,#fb923c,#f472b6,transparent); }
+  .header-tag { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+  h1 { font-size:clamp(26px,4.5vw,48px); font-weight:800; background:linear-gradient(135deg,#38bdf8 0%,#a78bfa 40%,#f472b6 80%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.1; margin-bottom:6px; }
+  .subtitle { color:var(--muted); font-size:13px; font-family:'Space Mono',monospace; }
+
+  nav { display:flex; justify-content:center; flex-wrap:wrap; gap:6px; padding:16px 20px; position:sticky; top:0; z-index:100; background:rgba(10,14,26,0.95); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); }
+  .tab { font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.5px; padding:8px 14px; border-radius:6px; border:1.5px solid var(--border); background:var(--panel); color:var(--muted); cursor:pointer; transition:all .2s; white-space:nowrap; }
+  .tab:hover { color:var(--text); }
+  .tab.active { color:#000; border-color:transparent; font-weight:800; }
+  .tab[data-t="1"].active{background:var(--c1);}
+  .tab[data-t="2"].active{background:var(--c2);}
+  .tab[data-t="3"].active{background:var(--c3);}
+  .tab[data-t="4"].active{background:var(--c4);}
+  .tab[data-t="5"].active{background:var(--c5);}
+  .tab[data-t="6"].active{background:var(--c6);}
+
+  .page { display:none; padding:28px 16px 70px; max-width:1280px; margin:0 auto; }
+  .page.active { display:block; animation:fadeUp .35s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  .center-node { text-align:center; padding:22px 28px; border-radius:16px; position:relative; overflow:hidden; margin-bottom:24px; }
+  .center-node::before { content:''; position:absolute; inset:0; opacity:.1; background:radial-gradient(circle at 50% 50%,white,transparent 70%); }
+  .center-node .icon { font-size:34px; margin-bottom:6px; }
+  .center-node h2 { font-size:clamp(20px,3vw,28px); font-weight:800; color:#fff; }
+  .center-node p { font-family:'Space Mono',monospace; font-size:12px; opacity:.75; margin-top:5px; }
+
+  .branches { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; }
+
+  .branch { background:var(--card); border:1.5px solid var(--border); border-radius:12px; overflow:hidden; transition:transform .2s,box-shadow .2s; }
+  .branch:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,.45); }
+  .branch-header { padding:13px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none; }
+  .branch-icon { font-size:19px; flex-shrink:0; }
+  .branch-title { font-size:14.5px; font-weight:700; flex:1; }
+  .branch-arrow { font-size:11px; transition:transform .3s; opacity:.55; }
+  .branch.open .branch-arrow { transform:rotate(180deg); }
+  .branch-body { display:none; padding:0 16px 14px; }
+  .branch.open .branch-body { display:block; }
+
+  .leaf { display:flex; align-items:flex-start; gap:9px; padding:7px 0; border-top:1px solid var(--border); font-size:13px; line-height:1.55; }
+  .leaf:first-child { border-top:none; padding-top:2px; }
+  .leaf-dot { width:7px; height:7px; border-radius:50%; margin-top:5px; flex-shrink:0; }
+  .leaf-content { flex:1; }
+  .leaf-label { font-weight:700; font-size:12.5px; }
+  .leaf-desc { color:#94a3b8; font-size:12px; margin-top:2px; line-height:1.5; }
+
+  .sub-leaves { margin-top:4px; margin-left:4px; }
+  .sub-leaf { display:flex; gap:8px; padding:3px 0; font-size:12px; color:#94a3b8; }
+  .sub-dot { width:5px; height:5px; border-radius:50%; background:#334155; margin-top:5px; flex-shrink:0; }
+
+  .code-block { background:#0d1117; border:1px solid var(--border); border-radius:8px; padding:13px 14px; margin-top:9px; font-family:'Space Mono',monospace; font-size:11.5px; line-height:1.75; color:#c9d1d9; overflow-x:auto; position:relative; }
+  .code-block::before { content:attr(data-lang); position:absolute; top:6px; right:10px; font-size:10px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; }
+  .kw{color:#ff7b72} .fn{color:#d2a8ff} .str{color:#a5d6ff} .num{color:#79c0ff} .cm{color:#8b949e;font-style:italic} .op{color:#ffa657} .prop{color:#79c0ff}
+
+  .tip-box { border-radius:8px; padding:10px 13px; margin-top:9px; font-size:12px; line-height:1.6; display:flex; gap:9px; }
+  .tip-icon { flex-shrink:0; font-size:15px; }
+
+  .section-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:10px 0 4px; }
+
+  .ref-table { width:100%; border-collapse:collapse; margin-top:9px; font-size:12px; }
+  .ref-table th { text-align:left; padding:6px 9px; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); }
+  .ref-table td { padding:6px 9px; border-bottom:1px solid rgba(30,45,69,.5); vertical-align:top; line-height:1.4; }
+  .ref-table tr:last-child td { border-bottom:none; }
+  .ref-table code { font-family:'Space Mono',monospace; font-size:11px; color:#a5d6ff; }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .badge { display:inline-block; font-family:'Space Mono',monospace; font-size:10px; padding:2px 8px; border-radius:4px; font-weight:700; margin-bottom:6px; }
+
+  /* topic colour themes */
+  .t1 .branch-header{border-left:3px solid var(--c1)} .t1 .leaf-dot{background:var(--c1)} .t1 .center-node{background:linear-gradient(135deg,#0c4a6e,#1e3a5f);border:2px solid var(--c1)} .t1 .tip-box{background:rgba(56,189,248,.08);border-left:3px solid var(--c1)} .t1 .badge{background:rgba(56,189,248,.15);color:var(--c1)}
+  .t2 .branch-header{border-left:3px solid var(--c2)} .t2 .leaf-dot{background:var(--c2)} .t2 .center-node{background:linear-gradient(135deg,#2e1065,#1e1b4b);border:2px solid var(--c2)} .t2 .tip-box{background:rgba(167,139,250,.08);border-left:3px solid var(--c2)} .t2 .badge{background:rgba(167,139,250,.15);color:var(--c2)}
+  .t3 .branch-header{border-left:3px solid var(--c3)} .t3 .leaf-dot{background:var(--c3)} .t3 .center-node{background:linear-gradient(135deg,#064e3b,#065f46);border:2px solid var(--c3)} .t3 .tip-box{background:rgba(52,211,153,.08);border-left:3px solid var(--c3)} .t3 .badge{background:rgba(52,211,153,.15);color:var(--c3)}
+  .t4 .branch-header{border-left:3px solid var(--c4)} .t4 .leaf-dot{background:var(--c4)} .t4 .center-node{background:linear-gradient(135deg,#431407,#7c2d12);border:2px solid var(--c4)} .t4 .tip-box{background:rgba(251,146,60,.08);border-left:3px solid var(--c4)} .t4 .badge{background:rgba(251,146,60,.15);color:var(--c4)}
+  .t5 .branch-header{border-left:3px solid var(--c5)} .t5 .leaf-dot{background:var(--c5)} .t5 .center-node{background:linear-gradient(135deg,#500724,#831843);border:2px solid var(--c5)} .t5 .tip-box{background:rgba(244,114,182,.08);border-left:3px solid var(--c5)} .t5 .badge{background:rgba(244,114,182,.15);color:var(--c5)}
+  .t6 .branch-header{border-left:3px solid var(--c6)} .t6 .leaf-dot{background:var(--c6)} .t6 .center-node{background:linear-gradient(135deg,#422006,#713f12);border:2px solid var(--c6)} .t6 .tip-box{background:rgba(250,204,21,.08);border-left:3px solid var(--c6)} .t6 .badge{background:rgba(250,204,21,.15);color:var(--c6)}
+
+  footer { text-align:center; padding:20px; color:var(--muted); font-family:'Space Mono',monospace; font-size:10px; border-top:1px solid var(--border); }
+  @media(max-width:600px){.branches{grid-template-columns:1fr} .tab{font-size:10px;padding:6px 9px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Pearson AS ICT · Unit 2 · Topic 9</div>
+  <h1>JavaScript — Complete Mind Maps</h1>
+  <p class="subtitle">Click any branch to expand · All key concepts with code examples</p>
+</header>
+
+<nav>
+  <div class="tab active" data-t="1" onclick="show(1)">🌐 1 · DOM</div>
+  <div class="tab" data-t="2" onclick="show(2)">🔍 2 · Regex</div>
+  <div class="tab" data-t="3" onclick="show(3)">⚙️ 3 · Functionality</div>
+  <div class="tab" data-t="4" onclick="show(4)">⚡ 4 · Event Triggers</div>
+  <div class="tab" data-t="5" onclick="show(5)">🧩 5 · Components</div>
+  <div class="tab" data-t="6" onclick="show(6)">🐛 6 · Debugging</div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 1 · DOCUMENT OBJECT MODEL
+══════════════════════════════════════════════════════════════ -->
+<div class="page active t1" id="p1">
+  <div class="center-node">
+    <div class="icon">🌐</div>
+    <h2>1 · Document Object Model (DOM)</h2>
+    <p>The API that links JavaScript to HTML — read, modify, create, and event-handle elements</p>
+  </div>
+  <div class="branches">
+
+    <div class="branch open">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📌</span><span class="branch-title">What is the DOM?</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Definition</span><div class="leaf-desc">An Application Programming Interface (API) representing the HTML document as a tree of objects. JavaScript uses it to interact with HTML.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Provided by</span><div class="leaf-desc">The user's browser — no downloads needed. JavaScript is included in all browsers.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Language neutral</span><div class="leaf-desc">The DOM itself works with any language, but you use JavaScript to access it in web pages.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">What it can do</span><div class="leaf-desc">Access and modify elements, attributes, styles; create new elements; attach event handlers to objects.</div></div></div>
+        <div class="tip-box"><span class="tip-icon">💡</span><span>The DOM represents the HTML as a <strong>tree</strong>. Each HTML element is a <strong>node</strong> (object). JavaScript can read or rewrite any node.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📄</span><span class="branch-title">Placing JavaScript in HTML</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Location</span><div class="leaf-desc">JS goes inside <code>&lt;script&gt;...&lt;/script&gt;</code> tags, which can be placed in either the <code>&lt;head&gt;</code> or <code>&lt;body&gt;</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Head section pattern</span><div class="leaf-desc">Define the function in <code>&lt;head&gt;</code> inside <code>&lt;script&gt;</code> tags, then call it from the body using an event like <code>onclick</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Body section pattern</span><div class="leaf-desc">You can also place <code>&lt;script&gt;</code> tags directly inside <code>&lt;body&gt;</code> to enclose inline JS code.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Case sensitive</span><div class="leaf-desc">All JS code inside <code>&lt;script&gt;</code> tags is case-sensitive. <code>getElementById</code> ✔ but <code>getElementByID</code> ✘</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Semicolons</span><div class="leaf-desc">Every JS statement must end with <code>;</code>. Missing semicolons are the most common error — JS gives no error message, it just silently fails.</div></div></div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">head</span>&gt;
+  &lt;<span class="kw">script</span>&gt;
+    <span class="kw">function</span> <span class="fn">newFunc</span>() {
+      document.<span class="fn">getElementById</span>(<span class="str">"theID"</span>)
+        .innerHTML = <span class="str">"Modified by JavaScript"</span>;
+    }
+  &lt;/<span class="kw">script</span>&gt;
+&lt;/<span class="kw">head</span>&gt;
+&lt;<span class="kw">body</span>&gt;
+  &lt;<span class="kw">p</span> id=<span class="str">"theID"</span>&gt;Paragraph of text&lt;/<span class="kw">p</span>&gt;
+  &lt;<span class="kw">button</span> onclick=<span class="str">"newFunc()"</span>&gt;Click here&lt;/<span class="kw">button</span>&gt;
+&lt;/<span class="kw">body</span>&gt;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔎</span><span class="branch-title">Key DOM Methods & Properties</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <table class="ref-table">
+          <tr><th>Method / Property</th><th>What it does</th></tr>
+          <tr><td><code>getElementById("id")</code></td><td>Returns the element whose id matches. Returns an element object.</td></tr>
+          <tr><td><code>getElementsByClassName("cls")</code></td><td>Returns all elements with that class (used for slideshow arrays).</td></tr>
+          <tr><td><code>element.innerHTML</code></td><td>Reads or writes the HTML content inside an element.</td></tr>
+          <tr><td><code>element.style.property</code></td><td>Changes a CSS style property via JS (e.g. <code>.style.display</code>).</td></tr>
+          <tr><td><code>element.value</code></td><td>Gets the current value from a form input field.</td></tr>
+          <tr><td><code>element.src</code></td><td>Gets or sets the source URL of an image.</td></tr>
+        </table>
+        <div class="tip-box"><span class="tip-icon">⚠️</span><span><code>getElementById</code> is correct. <code>getElementByID</code> is <strong>incorrect</strong> — JS is case-sensitive so this will not work.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">💬</span><span class="branch-title">Output Methods: alert, prompt, confirm</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">alert("message")</span><div class="leaf-desc">Displays a pop-up with a message and an OK button. Used for errors or information. Often written as <code>window.alert()</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">prompt("message")</span><div class="leaf-desc">Displays a dialog asking for input. Returns the typed value as a <strong>string</strong>. Useful for testing without needing a form.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">confirm("message")</span><div class="leaf-desc">OK/Cancel dialog. Returns <code>true</code> if OK clicked, <code>false</code> if Cancel. Used for confirmation checks.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">function</span> <span class="fn">addup</span>() {
+  <span class="kw">let</span> x = <span class="fn">prompt</span>(<span class="str">"Enter a number"</span>); <span class="cm">// returns string</span>
+  <span class="kw">let</span> y = x * <span class="num">10</span>;               <span class="cm">// JS auto-converts</span>
+  <span class="fn">alert</span>(x + <span class="str">" times 10 is "</span> + y);
+}</div>
+        <div class="tip-box"><span class="tip-icon">💡</span><span><code>prompt()</code> always returns a <em>string</em>. Use <code>Number(x)</code> or <code>parseInt(x)</code> before arithmetic to be safe.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">✍️</span><span class="branch-title">innerHTML & Writing to the Page</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">innerHTML property</span><div class="leaf-desc">The most common way to write data to an HTML element. Used with <code>getElementById</code> to target the element.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">+= operator</span><div class="leaf-desc">Appends to existing content. Example: <code>theOutput += "&lt;br&gt;" + newLine</code> builds up a multi-line string.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Modifying layout</span><div class="leaf-desc">You can modify page layout (e.g. different screen sizes) and carry out tasks such as changing styles all via <code>innerHTML</code> and <code>style</code> properties.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// Write a result to a paragraph</span>
+document.<span class="fn">getElementById</span>(<span class="str">"output"</span>).innerHTML = acc;
+
+<span class="cm">// Build up multiple lines</span>
+<span class="kw">let</span> theOutput = <span class="str">""</span>;
+theOutput += <span class="str">"&lt;br&gt;"</span> + stockArray[i][<span class="num">0</span>] + <span class="str">", "</span>;
+theOutput += stockArray[i][<span class="num">1</span>] + <span class="str">" in stock"</span>;
+document.<span class="fn">getElementById</span>(<span class="str">"output"</span>).innerHTML = theOutput;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔗</span><span class="branch-title">onclick & Calling Functions</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onclick attribute</span><div class="leaf-desc">Added to any HTML element. Calls a named JS function when the element is clicked.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onsubmit attribute</span><div class="leaf-desc">Added to a <code>&lt;form&gt;</code> tag. Calls a function when the form is submitted.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onload attribute</span><div class="leaf-desc">Added to <code>&lt;body&gt;</code>. Runs a function as soon as the page loads into the browser.</div></div></div>
+        <div class="code-block" data-lang="html"><span class="cm">&lt;!-- Button triggers function --&gt;</span>
+&lt;<span class="kw">button</span> onclick=<span class="str">"addup()"</span>&gt;Click to run&lt;/<span class="kw">button</span>&gt;
+
+<span class="cm">&lt;!-- Form triggers validation on submit --&gt;</span>
+&lt;<span class="kw">form</span> onsubmit=<span class="str">"validateMe()"</span>&gt;
+  &lt;<span class="kw">input</span> type=<span class="str">"text"</span> id=<span class="str">"prodID"</span>&gt;
+  &lt;<span class="kw">button</span> type=<span class="str">"submit"</span>&gt;Submit&lt;/<span class="kw">button</span>&gt;
+&lt;/<span class="kw">form</span>&gt;
+
+<span class="cm">&lt;!-- Page load trigger --&gt;</span>
+&lt;<span class="kw">body</span> onload=<span class="str">"firstFunc()"</span>&gt;</div>
+      </div>
+    </div>
+
+  </div><!-- /branches -->
+</div><!-- /page 1 -->
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 2 · REGULAR EXPRESSIONS
+══════════════════════════════════════════════════════════════ -->
+<div class="page t2" id="p2">
+  <div class="center-node">
+    <div class="icon">🔍</div>
+    <h2>2 · Regular Expressions (Regex)</h2>
+    <p>Patterns used to validate the format of user-entered data</p>
+  </div>
+  <div class="branches">
+
+    <div class="branch open">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📐</span><span class="branch-title">What is a Regex & Why Use It?</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Definition</span><div class="leaf-desc">A <strong>regular expression (regex)</strong> is a pattern that describes the format an input should take, e.g. a product code or phone number.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Purpose</span><div class="leaf-desc"><strong>Validation</strong> — checking that user input meets the required format or pattern before processing it.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Example use case</span><div class="leaf-desc">A product code must be 3 uppercase letters followed by 4 digits (e.g. <strong>ABC1234</strong>). A regex enforces this rule automatically.</div></div></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📏</span><span class="branch-title">Regex Building Rules</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Rule 1 — Delimiters</span><div class="leaf-desc">Every regex starts and ends with a forward slash: <code>/pattern/</code></div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Rule 2 — Simple pattern</span><div class="leaf-desc">Writing letters between slashes (e.g. <code>/abc/</code>) matches those exact characters anywhere in the input.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Rule 3 — Character classes</span><div class="leaf-desc"><code>[A-Z]</code> matches any uppercase letter. <code>[a-z]</code> lowercase. <code>[0-9]</code> any digit.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Rule 4 — Quantifiers (curly braces)</span><div class="leaf-desc"><code>{3}</code> = exactly 3. <code>{3,}</code> = 3 or more (comma after number means "or more").</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Rule 5 — Anchors</span><div class="leaf-desc"><code>^</code> at the start means the pattern must begin at the start of the input. <code>$</code> at the end means the pattern must end there.</div></div></div>
+        <div class="code-block" data-lang="regex"><span class="cm">// Build step by step: product code ABC1234</span>
+<span class="op">/[A-Z]{3}/</span>         <span class="cm">→ 3 uppercase letters anywhere</span>
+<span class="op">/^[A-Z]{3}/</span>        <span class="cm">→ must be at the START</span>
+<span class="op">/^[A-Z]{3}[0-9]{4}$/</span> <span class="cm">→ + 4 digits, END of string</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔣</span><span class="branch-title">Special Regex Codes</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <table class="ref-table">
+          <tr><th>Code</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td><code>\d</code></td><td>Any digit 0–9</td><td><code>\d{2}</code> = two digits</td></tr>
+          <tr><td><code>\s</code></td><td>A space character</td><td><code>[A-Z]\s\d</code> = "Z 4"</td></tr>
+          <tr><td><code>.</code></td><td>Any single character</td><td><code>.*</code> = any chars</td></tr>
+          <tr><td><code>*</code></td><td>Zero or more occurrences</td><td><code>[A-Z]*</code> = any uppercase</td></tr>
+          <tr><td><code>+</code></td><td>One or more occurrences</td><td><code>(a|b)c+</code> = ac, bc, accc</td></tr>
+          <tr><td><code>|</code></td><td>OR alternative</td><td><code>cat|dog</code></td></tr>
+          <tr><td><code>i</code> flag</td><td>Case insensitive match</td><td><code>/abc/i</code> matches ABC</td></tr>
+          <tr><td><code>(?=.*X)</code></td><td>Lookahead: string must contain X somewhere</td><td>Password checks</td></tr>
+          <tr><td><code>(?=string)</code></td><td>Ending string match</td><td><code>/[a-z]+(?.=\.com)/</code> ends in .com</td></tr>
+        </table>
+        <div class="tip-box"><span class="tip-icon">💡</span><span>To match a literal period <code>.</code> (e.g. in <code>.com</code>), escape it as <code>\.</code> because an unescaped period means "any character".</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔬</span><span class="branch-title">Using .test() to Validate Input</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">.test() method</span><div class="leaf-desc">Called on a regex object. Checks if the input matches. Returns <code>true</code> if it matches, <code>false</code> if not.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Typical pattern</span><div class="leaf-desc">1. Get input value. 2. Create regex. 3. Call <code>regex.test(input)</code>. 4. Use <code>if/else</code> to show result.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">function</span> <span class="fn">validateMe</span>() {
+  <span class="kw">let</span> theInput = document
+    .<span class="fn">getElementById</span>(<span class="str">"prodID"</span>).value;
+  <span class="kw">let</span> regex = <span class="op">/^[A-Z]{3}[0-9]{4}$/</span>;
+  <span class="kw">let</span> result = regex.<span class="fn">test</span>(theInput); <span class="cm">// true or false</span>
+  <span class="kw">if</span> (result) {
+    window.<span class="fn">alert</span>(<span class="str">"Good code"</span>);
+  } <span class="kw">else</span> {
+    window.<span class="fn">alert</span>(<span class="str">"Bad code"</span>);
+  }
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔐</span><span class="branch-title">Strong Password Regex (Complex Example)</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Requirements</span><div class="leaf-desc">At least 1 uppercase, 1 lowercase, 1 number, minimum 8 characters total.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Technique</span><div class="leaf-desc">Break complex regex into a series of lookahead rules inside brackets, each checking one condition anywhere in the string with <code>(?=.*...)</code>.</div></div></div>
+        <div class="code-block" data-lang="regex"><span class="op">/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}$/</span>
+
+<span class="cm">^           → start of regex</span>
+<span class="cm">(?=.*[A-Z]) → at least 1 uppercase (anywhere)</span>
+<span class="cm">(?=.*[a-z]) → at least 1 lowercase (anywhere)</span>
+<span class="cm">(?=.*[0-9]) → at least 1 digit (anywhere)</span>
+<span class="cm">.{8,}       → 8 or more characters total</span>
+<span class="cm">$           → end of regex</span></div>
+        <div class="tip-box"><span class="tip-icon">✅</span><span>The <code>?=.*</code> lookahead allows the match to be <strong>anywhere</strong> in the string — the order of uppercase/lowercase/digits doesn't matter.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📋</span><span class="branch-title">Full Validation Form Example</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onsubmit event</span><div class="leaf-desc">The form's <code>onsubmit</code> attribute calls the validation function when the submit button is clicked.</div></div></div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">form</span> onsubmit=<span class="str">"validateMe()"</span>&gt;
+  &lt;<span class="kw">label</span>&gt;Enter product ID&lt;/<span class="kw">label</span>&gt;
+  &lt;<span class="kw">input</span> type=<span class="str">"text"</span> id=<span class="str">"prodID"</span>&gt;
+  &lt;<span class="kw">button</span> type=<span class="str">"submit"</span>&gt;Submit&lt;/<span class="kw">button</span>&gt;
+&lt;/<span class="kw">form</span>&gt;</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 3 · PROGRAMMED FUNCTIONALITY
+══════════════════════════════════════════════════════════════ -->
+<div class="page t3" id="p3">
+  <div class="center-node">
+    <div class="icon">⚙️</div>
+    <h2>3 · Programmed Functionality</h2>
+    <p>Comments · Variables · Arrays · Selection · Repetition · Iteration · Subprograms · Objects</p>
+  </div>
+  <div class="branches">
+
+    <div class="branch open">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">💬</span><span class="branch-title">Comments & Good Practice</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Single-line comment</span><div class="leaf-desc">Start the line with <code>//</code>. Everything after is ignored by JS. Use to explain code.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Multi-line comment</span><div class="leaf-desc">Start with <code>/*</code> and end with <code>*/</code>. Spans multiple lines.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Indentation</span><div class="leaf-desc">Indent code inside <code>if</code>, <code>for</code>, <code>while</code>, and <code>function</code> blocks. Makes code readable and helps identify block structure.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// Single-line comment</span>
+
+<span class="cm">/* This is a
+   multi-line comment */</span>
+
+<span class="kw">function</span> <span class="fn">example</span>() {
+    <span class="cm">// indented code block</span>
+    <span class="kw">let</span> x = <span class="num">10</span>;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📦</span><span class="branch-title">Variables & Constants</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">let</span><div class="leaf-desc">Preferred keyword for variables. Declares a named memory location whose value can change while the program runs.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">const</span><div class="leaf-desc">Declares a constant — a value that will not change. Note: <code>const</code> for arrays stores a constant <em>reference</em>, so array contents CAN still be modified.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">var (legacy)</span><div class="leaf-desc">Older way to declare variables. Still works but is no longer recommended — use <code>let</code> instead.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Auto-assign (no keyword)</span><div class="leaf-desc"><code>myVar = 10</code> creates a variable automatically, but this is bad practice.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Naming rules (identifiers)</span><div class="leaf-desc">Must start with a letter. Can contain letters, numbers, underscores <code>_</code> and dollar signs <code>$</code>. Case-sensitive. Cannot use JS reserved keywords.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Assignment operator</span><div class="leaf-desc">The <code>=</code> sign assigns a value. It is NOT the same as equality (equality uses <code>==</code>).</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">let</span> myVar = <span class="num">10</span>;          <span class="cm">// variable</span>
+<span class="kw">const</span> taxRate = <span class="num">0.23</span>;    <span class="cm">// constant</span>
+<span class="cm">// myVar and myvar are DIFFERENT variables</span>
+<span class="cm">// Cannot use: let, const, for, if etc. as names</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📋</span><span class="branch-title">1D Arrays</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Definition</span><div class="leaf-desc">An <strong>array</strong> is a data structure that stores multiple values in a single variable. Each value has an index number starting at 0.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Create</span><div class="leaf-desc">Use <code>const</code> with square brackets: <code>const myArray = ["apple","orange","banana","mango"]</code></div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Access</span><div class="leaf-desc"><code>myArray[2]</code> returns <code>"banana"</code> (index 2). Index always starts at 0.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Array methods</span></div></div>
+        <div class="sub-leaves">
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.length</code> — returns number of elements</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.push("grape")</code> — adds to end of array</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.pop()</code> — removes last element</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.shift()</code> — removes first element</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.unshift("x")</code> — adds to start of array</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.forEach(func)</code> — calls func for each element</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>.filter(func)</code> — returns new array matching condition</div>
+        </div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> myArray = [<span class="str">"apple"</span>,<span class="str">"orange"</span>,<span class="str">"banana"</span>,<span class="str">"mango"</span>];
+<span class="kw">let</span> myFruit = myArray[<span class="num">2</span>]; <span class="cm">// "banana"</span>
+<span class="kw">let</span> len = myArray.length;  <span class="cm">// 4</span>
+myArray.<span class="fn">push</span>(<span class="str">"grape"</span>);     <span class="cm">// adds "grape"</span>
+myArray.<span class="fn">pop</span>();            <span class="cm">// removes "grape"</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📊</span><span class="branch-title">2D Arrays</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Definition</span><div class="leaf-desc">An array within an array — an outer array holds inner arrays. Stores data in rows and columns.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Access syntax</span><div class="leaf-desc"><code>stockArray[row][column]</code> — first index is row (outer), second is column (inner). Both start at 0.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Common use</span><div class="leaf-desc">Displaying table-like data. Loop through the outer array; within each iteration access inner array elements individually.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> stockArray = [
+  [<span class="str">"SSD"</span>, <span class="num">5</span>],
+  [<span class="str">"Graphics card"</span>, <span class="num">8</span>],
+  [<span class="str">"Power supply"</span>, <span class="num">3</span>]
+];
+stockArray[<span class="num">2</span>][<span class="num">0</span>]; <span class="cm">// "Power supply" (row 2, col 0)</span>
+stockArray[<span class="num">1</span>][<span class="num">1</span>]; <span class="cm">// 8 (row 1, col 1)</span>
+
+<span class="cm">// Loop and display</span>
+<span class="kw">for</span> (<span class="kw">let</span> i=<span class="num">0</span>; i&lt;<span class="num">3</span>; i++) {
+  theOutput += stockArray[i][<span class="num">0</span>] + <span class="str">", "</span>;
+  theOutput += stockArray[i][<span class="num">1</span>] + <span class="str">" in stock"</span>;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔀</span><span class="branch-title">Selection: if / else if / else</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Structure</span><div class="leaf-desc">The <code>if</code> keyword checks a condition. If true, runs the first block. <code>else if</code> adds further conditions. <code>else</code> runs if none match. The <code>else</code> part is optional.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Comparison operators</span></div></div>
+        <div class="sub-leaves">
+          <div class="sub-leaf"><span class="sub-dot"></span><code>==</code> Equal to</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>!=</code> Not equal to</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>&gt;</code> Greater than &nbsp; <code>&lt;</code> Less than</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>&gt;=</code> Greater than or equal to</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>&lt;=</code> Less than or equal to</div>
+        </div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Logical operators</span></div></div>
+        <div class="sub-leaves">
+          <div class="sub-leaf"><span class="sub-dot"></span><code>&amp;&amp;</code> AND — both conditions must be true</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>||</code> OR — at least one must be true</div>
+          <div class="sub-leaf"><span class="sub-dot"></span><code>!</code> NOT — inverts a condition</div>
+        </div>
+        <div class="code-block" data-lang="js"><span class="cm">// Shipping cost based on weight</span>
+<span class="kw">if</span> (pWeight &lt; <span class="num">200</span>) {
+  window.<span class="fn">alert</span>(<span class="str">"shipping cost is £3"</span>);
+} <span class="kw">else if</span> (pWeight &lt; <span class="num">500</span>) {
+  window.<span class="fn">alert</span>(<span class="str">"shipping cost is £6"</span>);
+} <span class="kw">else</span> {
+  window.<span class="fn">alert</span>(<span class="str">"shipping cost is £9"</span>);
+}
+
+<span class="cm">// Combining with && (AND)</span>
+<span class="kw">if</span> (pWeight &lt; <span class="num">200</span> &amp;&amp; pSize &lt; <span class="num">250</span>) {
+  window.<span class="fn">alert</span>(<span class="str">"shipping cost is £3"</span>);
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔁</span><span class="branch-title">Repetition: for / while / do-while</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">for loop</span><div class="leaf-desc">Best when you <strong>know</strong> the number of iterations. Syntax: <code>for (initialise; condition; increment)</code>. Uses a counter variable (typically <code>i</code>).</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">while loop</span><div class="leaf-desc">Best when you <strong>don't know</strong> how many times to loop. Condition checked at the <strong>start</strong> — if false initially, body never executes.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">do...while loop</span><div class="leaf-desc">Condition checked at the <strong>end</strong> — the body always executes <strong>at least once</strong> regardless of the condition.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// for loop — known iterations</span>
+<span class="kw">for</span> (<span class="kw">let</span> i=<span class="num">0</span>; i &lt;= numb; i++) {
+  acc += acc * i;
+}
+
+<span class="cm">// while loop — unknown iterations</span>
+<span class="kw">while</span> (theNumber &gt; <span class="num">1</span>) {
+  theNumber = theNumber / <span class="num">2</span>;
+  theOutput += <span class="str">"value is "</span> + theNumber;
+}
+
+<span class="cm">// do...while — runs at least once</span>
+<span class="kw">do</span> {
+  <span class="cm">// code block</span>
+} <span class="kw">while</span> (condition);</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔄</span><span class="branch-title">Iteration: forEach()</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Purpose</span><div class="leaf-desc">The <code>forEach()</code> method calls a function once for each element in an array. More concise than a <code>for</code> loop for arrays.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">How it works</span><div class="leaf-desc">Pass in a function reference. The function receives the current element as its parameter on each call.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> myArray = [<span class="str">"apple"</span>,<span class="str">"orange"</span>,<span class="str">"banana"</span>,<span class="str">"mango"</span>];
+<span class="kw">let</span> theOutput = <span class="str">""</span>;
+
+myArray.<span class="fn">forEach</span>(theFunc); <span class="cm">// called for each element</span>
+
+<span class="kw">function</span> <span class="fn">theFunc</span>(element) {
+  theOutput += <span class="str">"&lt;br&gt;value "</span> + element;
+}
+document.<span class="fn">getElementById</span>(<span class="str">"output"</span>).innerHTML = theOutput;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🧩</span><span class="branch-title">Subprograms (Functions)</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Definition</span><div class="leaf-desc">A mini-program that carries out a task, defined with the <code>function</code> keyword. Can be reused across multiple HTML elements.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Parameters</span><div class="leaf-desc">Optional. Allow values to be passed <em>into</em> the function, making it reusable with different inputs (e.g. a validation function for several different fields).</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">return statement</span><div class="leaf-desc">Sends a value back to the code that called the function. Functions without <code>return</code> perform an action but don't send back a value.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Calling a function</span><div class="leaf-desc">Use the function name followed by parentheses. Pass arguments inside: <code>milesConv(theInput)</code>.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// Function with parameter and return</span>
+<span class="kw">function</span> <span class="fn">milesConv</span>(milesIn) {
+  <span class="kw">let</span> kmOut = milesIn * <span class="num">1.60934</span>;
+  <span class="kw">return</span> kmOut; <span class="cm">// sends value back</span>
+}
+
+<span class="cm">// Calling function and using return value</span>
+<span class="kw">function</span> <span class="fn">formProcess</span>() {
+  <span class="kw">let</span> theInput = document
+    .<span class="fn">getElementById</span>(<span class="str">"miles"</span>).value;
+  <span class="kw">let</span> km = <span class="fn">milesConv</span>(theInput); <span class="cm">// call subprogram</span>
+  window.<span class="fn">alert</span>(<span class="str">"kilometres: "</span> + km);
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🏗️</span><span class="branch-title">Object Orientation</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Not class-based</span><div class="leaf-desc">JavaScript is not a class-based OOP language (unlike Python), but you can use object-orientated programming techniques.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Properties</span><div class="leaf-desc">Key-value pairs that describe the object. Defined inside curly braces. Accessed with dot notation: <code>object.property</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Methods</span><div class="leaf-desc">Functions defined as properties of an object. Access with <code>object.method()</code>. Can reference other properties using <code>order.property</code> inside.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> order = {
+  orderNum: <span class="num">100</span>,
+  custName: <span class="str">"Evans"</span>,
+  orderDate: <span class="str">"10th July"</span>,
+  orderValue: <span class="num">125.50</span>,
+  orderShipping: <span class="num">10.00</span>,
+  calcTotal: <span class="kw">function</span>() {
+    <span class="kw">return</span> order.orderValue + order.orderShipping;
+  }
+};
+
+order.custName;      <span class="cm">// "Evans"</span>
+order.<span class="fn">calcTotal</span>();  <span class="cm">// 135.50</span>
+
+<span class="cm">// let keyword also works:</span>
+<span class="kw">let</span> total = order.<span class="fn">calcTotal</span>();</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 4 · EVENT TRIGGERS
+══════════════════════════════════════════════════════════════ -->
+<div class="page t4" id="p4">
+  <div class="center-node">
+    <div class="icon">⚡</div>
+    <h2>4 · Event Triggers</h2>
+    <p>JavaScript responds to UI events — click, type, hover, focus, load, submit</p>
+  </div>
+  <div class="branches">
+
+    <div class="branch open">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📌</span><span class="branch-title">What are Event Triggers?</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Definition</span><div class="leaf-desc">User Interface (UI) events that have methods which can trigger a JavaScript function when they occur.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">How to attach</span><div class="leaf-desc">Add the event attribute directly to the HTML element: e.g. <code>onclick="myFunc()"</code> or <code>onsubmit="validateMe()"</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Passing element ID</span><div class="leaf-desc">You can pass <code>this.id</code> as a parameter to make one function handle multiple elements: <code>oninput="inputFunc(this.id)"</code>.</div></div></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📄</span><span class="branch-title">Page Load: onload()</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">When it fires</span><div class="leaf-desc">Occurs when the web page finishes loading into the browser.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Use case</span><div class="leaf-desc">Run initialisation code, e.g. making the first slide visible in a slideshow when the page loads.</div></div></div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">body</span> onload=<span class="str">"firstFunc()"</span>&gt;
+<span class="cm">// firstFunc() runs as soon as page loads</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">⌨️</span><span class="branch-title">Input Events: oninput & onchange</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">oninput()</span><div class="leaf-desc">Fires <strong>immediately</strong> as the user types anything in a text field. No button needed. <strong>Does not work</strong> with <code>&lt;select&gt;</code> elements.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onchange()</span><div class="leaf-desc">Fires when the element's value <strong>changes and loses focus</strong> (text box) or when a dropdown selection is made. Typically used with <code>&lt;select&gt;</code> elements.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Difference</span><div class="leaf-desc"><code>oninput</code> triggers as you type; <code>onchange</code> doesn't trigger until the text box loses focus.</div></div></div>
+        <div class="code-block" data-lang="html"><span class="cm">&lt;!-- oninput: fires on every keystroke --&gt;</span>
+&lt;<span class="kw">input</span> type=<span class="str">"text"</span> id=<span class="str">"myIn1"</span>
+  oninput=<span class="str">"inputFunc(this.id)"</span>&gt;
+
+<span class="cm">&lt;!-- onchange: fires when selection changes --&gt;</span>
+&lt;<span class="kw">select</span> onchange=<span class="str">"selectFunc()"</span>&gt;
+  &lt;<span class="kw">option</span> value=<span class="str">"apple"</span>&gt;Apple&lt;/<span class="kw">option</span>&gt;
+  &lt;<span class="kw">option</span> value=<span class="str">"orange"</span>&gt;Orange&lt;/<span class="kw">option</span>&gt;
+&lt;/<span class="kw">select</span>&gt;</div>
+        <div class="tip-box"><span class="tip-icon">💡</span><span>Passing <code>this.id</code> as the parameter makes one function serve multiple text boxes — the function knows which element triggered it.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">⌨️</span><span class="branch-title">Keyboard Events: onkeydown()</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">When it fires</span><div class="leaf-desc">Occurs the moment a user presses any key on the keyboard while an element has focus.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Use case</span><div class="leaf-desc">Change the appearance of an input box the instant the user starts typing — e.g. change background colour to red.</div></div></div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">input</span> type=<span class="str">"text"</span> id=<span class="str">"change"</span>
+  onkeydown=<span class="str">"keyPress()"</span>&gt;
+
+<span class="cm">// JS function</span>
+<span class="kw">function</span> <span class="fn">keyPress</span>() {
+  document.<span class="fn">getElementById</span>(<span class="str">"change"</span>)
+    .style.backgroundColor = <span class="str">"red"</span>;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🎯</span><span class="branch-title">Focus Events: onfocus & onblur</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">focus</span><div class="leaf-desc">When an element <strong>receives focus</strong> it is ready to receive input from the keyboard or mouse. <code>onfocus</code> fires at this moment.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">blur</span><div class="leaf-desc">When focus <strong>moves away</strong> from an element. The <code>onblur</code> event fires at this point.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Common use</span><div class="leaf-desc">Show a contextual hint/instruction when user clicks into a form field; hide it when they click away.</div></div></div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">input</span> type=<span class="str">"text"</span> id=<span class="str">"prodCode"</span>
+  onfocus=<span class="str">"onF()"</span> onblur=<span class="str">"onB()"</span>&gt;
+&lt;<span class="kw">p</span> id=<span class="str">"messF"</span>&gt;&lt;/<span class="kw">p</span>&gt;
+
+<span class="kw">function</span> <span class="fn">onF</span>() {
+  document.<span class="fn">getElementById</span>(<span class="str">"messF"</span>)
+    .innerHTML = <span class="str">"Product codes start with a letter followed by 3 digits"</span>;
+}
+<span class="kw">function</span> <span class="fn">onB</span>() {
+  document.<span class="fn">getElementById</span>(<span class="str">"messF"</span>)
+    .innerHTML = <span class="str">""</span>;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🖱️</span><span class="branch-title">Mouse Events</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onclick</span><div class="leaf-desc">Fires when user clicks an element. The most commonly used mouse event.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">oncontextmenu</span><div class="leaf-desc">Fires when user <strong>right-clicks</strong> an element.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onmouseover</span><div class="leaf-desc">Fires when the mouse pointer <strong>moves over</strong> an element.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">onmouseout</span><div class="leaf-desc">Fires when the mouse pointer <strong>moves away</strong> from an element.</div></div></div>
+        <div class="code-block" data-lang="html"><span class="cm">&lt;!-- Light blue div that reacts to mouse --&gt;</span>
+&lt;<span class="kw">div</span> class=<span class="str">"testDiv"</span>
+  onmouseover=<span class="str">"mOver()"</span>
+  onmouseout=<span class="str">"mOut()"</span>&gt;&lt;/<span class="kw">div</span>&gt;
+
+<span class="kw">function</span> <span class="fn">mOver</span>() {
+  document.<span class="fn">getElementById</span>(<span class="str">"mEvent"</span>)
+    .innerHTML = <span class="str">"Mouse Over"</span>;
+}
+<span class="kw">function</span> <span class="fn">mOut</span>() {
+  document.<span class="fn">getElementById</span>(<span class="str">"mEvent"</span>)
+    .innerHTML = <span class="str">"Mouse Out"</span>;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📋</span><span class="branch-title">Form Events: onsubmit</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">When it fires</span><div class="leaf-desc">When the user clicks a submit button or presses Enter inside a form field.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Where to add</span><div class="leaf-desc">Added to the <code>&lt;form&gt;</code> tag itself, NOT to the submit button.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Most important form event</span><div class="leaf-desc">The most important form-related event. Used to run validation before the form data is processed.</div></div></div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">form</span> action=<span class="str">""</span> onsubmit=<span class="str">"validateMe()"</span>&gt;
+  <span class="cm">&lt;!-- form elements here --&gt;</span>
+  &lt;<span class="kw">input</span> type=<span class="str">"submit"</span>&gt;
+&lt;/<span class="kw">form</span>&gt;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📊</span><span class="branch-title">Complete Event Reference Table</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <table class="ref-table">
+          <tr><th>Event</th><th>Occurs When</th></tr>
+          <tr><td><code>onload()</code></td><td>The web page loads</td></tr>
+          <tr><td><code>oninput()</code></td><td>User makes an entry in an input field (fires each keystroke)</td></tr>
+          <tr><td><code>onchange()</code></td><td>An element changes; mainly used with select elements</td></tr>
+          <tr><td><code>onkeydown()</code></td><td>A user presses a key on the keyboard</td></tr>
+          <tr><td><code>oncontextmenu()</code></td><td>A user right-clicks an element</td></tr>
+          <tr><td><code>onmouseover()</code></td><td>The mouse moves over an element</td></tr>
+          <tr><td><code>onmouseout()</code></td><td>The mouse moves away from an element</td></tr>
+          <tr><td><code>onfocus()</code></td><td>Focus moves to an element</td></tr>
+          <tr><td><code>onblur()</code></td><td>Focus moves away from an element</td></tr>
+          <tr><td><code>submit()</code></td><td>A user clicks the submit button on a form</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 5 · CREATING WEB COMPONENTS
+══════════════════════════════════════════════════════════════ -->
+<div class="page t5" id="p5">
+  <div class="center-node">
+    <div class="icon">🧩</div>
+    <h2>5 · Creating Web Components (HTML + CSS + JS)</h2>
+    <p>Slideshows · Modals · Filter · Sort · Tabs · Pop-ups</p>
+  </div>
+  <div class="branches">
+
+    <div class="branch open">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🖼️</span><span class="branch-title">Image Slideshow — Method 1 (src swap)</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">How it works</span><div class="leaf-desc">Store image filenames in an array. Keep a counter variable. Each click increments the counter and swaps <code>img.src</code> to the next filename. Reset counter to 0 when it reaches the end.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Reset condition</span><div class="leaf-desc"><code>if (currentSlide == 3) { currentSlide = 0 }</code> — resets when all 3 images have been shown.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> myImages = [<span class="str">"image0.jpg"</span>,<span class="str">"image1.jpg"</span>,<span class="str">"image2.jpg"</span>];
+<span class="kw">let</span> currentSlide = <span class="num">0</span>;
+
+<span class="kw">function</span> <span class="fn">slideFunc</span>() {
+  currentSlide++;
+  <span class="kw">if</span> (currentSlide == <span class="num">3</span>) { currentSlide = <span class="num">0</span>; }
+  document.<span class="fn">getElementById</span>(<span class="str">"slideS"</span>).src
+    = myImages[currentSlide];
+}</div>
+        <div class="code-block" data-lang="html">&lt;<span class="kw">img</span> src=<span class="str">"image1.jpg"</span> id=<span class="str">"slideS"</span>
+  width=<span class="str">"400px"</span> onclick=<span class="str">"slideFunc()"</span>&gt;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🖼️</span><span class="branch-title">Image Slideshow — Method 2 (display toggle)</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">How it works</span><div class="leaf-desc">All <code>&lt;img&gt;</code> tags are in the HTML but initially hidden (<code>display:none</code> via CSS). Each image shares the same class. JS makes slides visible by changing <code>display</code> to <code>"block"</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">getElementsByClassName</span><div class="leaf-desc">Selects all images with the shared class into an array-like collection. Access by index: <code>slidesS[slideNo]</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Next button logic</span><div class="leaf-desc">Hide current, increment counter (reset to 0 if at end), show new current.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Prev button logic</span><div class="leaf-desc">Hide current, decrement counter (reset to 3 if at start), show new current.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">let</span> slideNo = <span class="num">0</span>;
+<span class="kw">let</span> slideS = document
+  .<span class="fn">getElementsByClassName</span>(<span class="str">"theSlides"</span>);
+
+<span class="kw">function</span> <span class="fn">firstFunc</span>() { <span class="cm">// runs on page load</span>
+  slideS[slideNo].style.display = <span class="str">"block"</span>;
+}
+<span class="kw">function</span> <span class="fn">slideNext</span>() {
+  slideS[slideNo].style.display = <span class="str">"none"</span>;
+  <span class="kw">if</span> (slideNo == <span class="num">3</span>) { slideNo = <span class="num">0</span>; }
+  <span class="kw">else</span> { slideNo++; }
+  slideS[slideNo].style.display = <span class="str">"block"</span>;
+}
+<span class="kw">function</span> <span class="fn">slidePrev</span>() {
+  slideS[slideNo].style.display = <span class="str">"none"</span>;
+  <span class="kw">if</span> (slideNo == <span class="num">0</span>) { slideNo = <span class="num">3</span>; }
+  <span class="kw">else</span> { slideNo--; }
+  slideS[slideNo].style.display = <span class="str">"block"</span>;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🪟</span><span class="branch-title">Modal Boxes & Modal Images</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Modal dialog box</span><div class="leaf-desc">A <code>&lt;div&gt;</code> that appears in front of the current window. Hidden with CSS (<code>display:none</code>) and shown/hidden using JS by changing <code>display</code>.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Modal image</span><div class="leaf-desc">Same technique as the modal box, except the modal contains an enlarged version of a clicked image.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Key principle</span><div class="leaf-desc">Creating and hiding alternative page elements using <code>display:none/block</code> is the core technique used for modals, slideshows, and tabs.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// Show modal</span>
+document.<span class="fn">getElementById</span>(<span class="str">"myModal"</span>)
+  .style.display = <span class="str">"block"</span>;
+
+<span class="cm">// Hide modal</span>
+document.<span class="fn">getElementById</span>(<span class="str">"myModal"</span>)
+  .style.display = <span class="str">"none"</span>;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📑</span><span class="branch-title">Tabbed Content</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Technique</span><div class="leaf-desc">Small clickable <code>&lt;div&gt;</code>s act as tab buttons. Corresponding content <code>&lt;div&gt;</code>s are hidden with CSS. Clicking a tab runs a function that hides all content divs, then shows only the selected one.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">CSS setup</span><div class="leaf-desc">Initially hide tab 2 and 3 content using <code>display:none</code>. Tab 1 is visible by default.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Passing tab number</span><div class="leaf-desc">Pass the tab number to the function: <code>onclick="showTab(1)"</code>. The function builds the ID dynamically: <code>"contentT" + tabNo</code>.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">function</span> <span class="fn">showTab</span>(tabNo) {
+  <span class="cm">// Hide ALL content divs first</span>
+  document.<span class="fn">getElementById</span>(<span class="str">"contentT1"</span>).style.display = <span class="str">"none"</span>;
+  document.<span class="fn">getElementById</span>(<span class="str">"contentT2"</span>).style.display = <span class="str">"none"</span>;
+  document.<span class="fn">getElementById</span>(<span class="str">"contentT3"</span>).style.display = <span class="str">"none"</span>;
+  <span class="cm">// Show the clicked tab's content</span>
+  document.<span class="fn">getElementById</span>(<span class="str">"contentT"</span> + tabNo)
+    .style.display = <span class="str">"block"</span>;
+}</div>
+        <div class="code-block" data-lang="html"><span class="cm">&lt;!-- Tab buttons --&gt;</span>
+&lt;<span class="kw">div</span> id=<span class="str">"tab1"</span> onclick=<span class="str">"showTab(1)"</span>&gt;Tab 1&lt;/<span class="kw">div</span>&gt;
+&lt;<span class="kw">div</span> id=<span class="str">"tab2"</span> onclick=<span class="str">"showTab(2)"</span>&gt;Tab 2&lt;/<span class="kw">div</span>&gt;
+<span class="cm">&lt;!-- Content divs --&gt;</span>
+&lt;<span class="kw">div</span> id=<span class="str">"contentT1"</span>&gt;Content for tab 1&lt;/<span class="kw">div</span>&gt;
+&lt;<span class="kw">div</span> id=<span class="str">"contentT2"</span>&gt;Content for tab 2&lt;/<span class="kw">div</span>&gt;</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔽</span><span class="branch-title">Filter Lists with filter()</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">What filter() does</span><div class="leaf-desc">Creates a <strong>new array</strong> containing only the elements that satisfy a given condition. The original array is not changed.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Syntax</span><div class="leaf-desc"><code>Array.filter(function(arrayItem){ return condition; })</code></div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Example use</span><div class="leaf-desc">Filter people's ages to only show those above a minimum age entered by the user.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> ages = [<span class="num">17</span>,<span class="num">23</span>,<span class="num">45</span>,<span class="num">21</span>,<span class="num">56</span>,<span class="num">19</span>,<span class="num">27</span>,<span class="num">19</span>];
+
+<span class="kw">function</span> <span class="fn">filterAge</span>() {
+  <span class="kw">let</span> ageF = document
+    .<span class="fn">getElementById</span>(<span class="str">"ageIn"</span>).value;
+  <span class="kw">let</span> newAge = ages.<span class="fn">filter</span>(<span class="kw">function</span>(arrayE) {
+    <span class="kw">return</span> arrayE &gt; ageF; <span class="cm">// keep if greater</span>
+  });
+  <span class="fn">alert</span>(newAge);
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔃</span><span class="branch-title">Bubble Sort</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">What it does</span><div class="leaf-desc">Repeatedly compares adjacent values in an array and swaps them if the left is larger than the right (ascending sort). Larger values "bubble" to the far end.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">How many passes</span><div class="leaf-desc">Must repeat n times (n = number of items) to guarantee the array is fully sorted. Uses <strong>nested for loops</strong>: outer controls passes, inner does the comparisons.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Swap technique</span><div class="leaf-desc">Use a <strong>temp variable</strong> to hold one value while swapping: <code>temp = arr[i]; arr[i] = arr[i+1]; arr[i+1] = temp;</code></div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Works for</span><div class="leaf-desc">Both numeric data and string data (strings are sorted by ASCII value, giving alphabetical order).</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">const</span> fruitArray = [<span class="str">"pear"</span>,<span class="str">"banana"</span>,<span class="str">"orange"</span>,<span class="str">"apple"</span>];
+
+<span class="kw">function</span> <span class="fn">arraySort</span>() {
+  <span class="kw">let</span> temp = <span class="str">""</span>;
+  <span class="kw">for</span> (<span class="kw">let</span> y=<span class="num">0</span>; y&lt;<span class="num">5</span>; y++) {       <span class="cm">// outer: n passes</span>
+    <span class="kw">for</span> (<span class="kw">let</span> i=<span class="num">0</span>; i&lt;<span class="num">5</span>; i++) {     <span class="cm">// inner: comparisons</span>
+      <span class="kw">if</span> (fruitArray[i] &gt; fruitArray[i+<span class="num">1</span>]) {
+        temp = fruitArray[i];
+        fruitArray[i] = fruitArray[i+<span class="num">1</span>];
+        fruitArray[i+<span class="num">1</span>] = temp;
+      }
+    }
+  }
+  <span class="fn">alert</span>(fruitArray); <span class="cm">// sorted array</span>
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔔</span><span class="branch-title">Pop-ups: alert, confirm</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">alert()</span><div class="leaf-desc">Shows a message box with an OK button. User must dismiss it before continuing. Used for information or errors.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">confirm()</span><div class="leaf-desc">Shows an OK/Cancel dialog. Returns <code>true</code> if OK clicked, <code>false</code> if Cancel. Use in an <code>if</code> statement to act on the user's choice. Note: you must provide code to handle both choices.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">function</span> <span class="fn">userConfirm</span>() {
+  <span class="kw">let</span> message = <span class="str">""</span>;
+  <span class="kw">let</span> response = <span class="fn">confirm</span>(<span class="str">"Are you sure?"</span>);
+  <span class="kw">if</span> (response == <span class="kw">true</span>) {
+    message = <span class="str">"Details are being processed"</span>;
+  } <span class="kw">else</span> {
+    message = <span class="str">"Processing cancelled"</span>;
+  }
+  document.<span class="fn">getElementById</span>(<span class="str">"output"</span>)
+    .innerHTML = message;
+}</div>
+        <div class="tip-box"><span class="tip-icon">⚠️</span><span>Although <code>confirm()</code> gives OK or Cancel, <strong>you must write the code</strong> to implement both choices yourself — the dialog box only captures the response.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════════════
+     PAGE 6 · ERROR HANDLING & DEBUGGING
+══════════════════════════════════════════════════════════════ -->
+<div class="page t6" id="p6">
+  <div class="center-node">
+    <div class="icon">🐛</div>
+    <h2>6 · Error Handling & Debugging</h2>
+    <p>Common mistakes · Debugging strategies · try-catch · throw · Error types</p>
+  </div>
+  <div class="branches">
+
+    <div class="branch open">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">⚠️</span><span class="branch-title">Why Debugging is Hard in JavaScript</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">No error messages</span><div class="leaf-desc">JavaScript does <strong>not produce error messages</strong>. If there is a syntax or logic error, the code simply does nothing — it just fails silently.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Incremental approach</span><div class="leaf-desc">Write a few lines, test they work, then add more. If you write lots of code all at once, tracing errors becomes very difficult.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Online tools</span><div class="leaf-desc">Use free tools like <strong>JSFiddle.net</strong> to test and debug HTML, CSS and JavaScript in the browser.</div></div></div>
+        <div class="tip-box"><span class="tip-icon">🛠️</span><span><strong>Rule of thumb:</strong> Build code incrementally. Test each small block before adding the next feature. Never write everything at once.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🚨</span><span class="branch-title">The 3 Most Common Coding Mistakes</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">1 · Missing semicolons</span><div class="leaf-desc">Every JavaScript statement must end with <code>;</code>. This is the single most common error. Missing it at the end of a line causes silent failure.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">2 · Non-matching brackets</span><div class="leaf-desc">Every opening bracket needs a closing bracket. Use a code editor like <strong>Notepad++</strong> which highlights the matching closing bracket when you click an opening one — it shows red if missing.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">3 · Capitalisation errors</span><div class="leaf-desc">JavaScript is <strong>case-sensitive</strong> — methods and properties must use the correct combination of upper and lower case. <code>getElementById</code> ✔ vs <code>getElementByID</code> ✘</div></div></div>
+        <div class="tip-box"><span class="tip-icon">💡</span><span>If code doesn't work, check these three things first: semicolons, matching brackets, then capitalisation.</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🔦</span><span class="branch-title">Debugging Strategies</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">alert() tracing</span><div class="leaf-desc">Add <code>alert(variableName)</code> at key points to display variable values as the program runs. Helps trace where values go wrong.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Comment out suspect code</span><div class="leaf-desc">Add <code>//</code> to the start of a line to disable it without deleting it. Faster than deleting and re-typing. Helps isolate the problem line.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Narrow down the problem</span><div class="leaf-desc">If code doesn't work, comment out sections you think might be causing the problem and see if the remaining code runs correctly.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Check variable values</span><div class="leaf-desc">Use alert to verify variables contain what you expect at critical points — especially after input, after calculations, and before output.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// Trace variable values with alert</span>
+<span class="fn">alert</span>(<span class="str">"Before calc: x = "</span> + x);
+<span class="kw">let</span> result = x * y;
+<span class="fn">alert</span>(<span class="str">"After calc: result = "</span> + result);
+
+<span class="cm">// Comment out to isolate problem</span>
+<span class="cm">// document.getElementById("out").innerHTML = result;</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🛡️</span><span class="branch-title">try...catch Blocks</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Purpose</span><div class="leaf-desc">Wraps code that might produce a runtime error. If an error occurs inside the <code>try</code> block, execution jumps to the <code>catch</code> block instead of silently failing.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">When to use</span><div class="leaf-desc">Always validate user input where possible. Use try-catch to pick up unexpected errors — e.g. a user entering text where a number is expected.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">catch parameter</span><div class="leaf-desc">The <code>catch(err)</code> parameter receives the error message — either a built-in JS error or a custom message set by <code>throw</code>.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">try</span> {
+  <span class="cm">// Code block that might error</span>
+  <span class="kw">let</span> result = <span class="num">7</span> / numb;
+  document.<span class="fn">getElementById</span>(<span class="str">"pOut"</span>).innerHTML = result;
+} <span class="kw">catch</span>(err) {
+  <span class="cm">// Runs only if an error occurs</span>
+  document.<span class="fn">getElementById</span>(<span class="str">"pOut"</span>).innerHTML = err;
+}</div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">🎯</span><span class="branch-title">throw Statement & Custom Errors</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Purpose</span><div class="leaf-desc">Sets up <strong>custom error messages</strong> for specific invalid conditions before they cause a runtime error.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">isNaN() function</span><div class="leaf-desc"><code>isNaN(value)</code> means "Is Not a Number". Returns <code>true</code> if the value is not a valid number. Used to check input before arithmetic.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Divide by zero edge case</span><div class="leaf-desc">If the user enters <strong>zero</strong>, JS calculates <code>7/0 = Infinity</code> — this won't be caught by the throw statements shown. It is an edge case to be aware of.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="kw">function</span> <span class="fn">myFunction</span>() {
+  <span class="kw">let</span> numb = <span class="fn">prompt</span>(<span class="str">"Enter number"</span>);
+  <span class="kw">try</span> {
+    <span class="kw">if</span> (<span class="fn">isNaN</span>(numb))
+      <span class="kw">throw</span> <span class="str">"Not a number"</span>;      <span class="cm">// custom error</span>
+    <span class="kw">if</span> (numb &lt; <span class="num">0</span>)
+      <span class="kw">throw</span> <span class="str">"Number should be greater than 0"</span>;
+    <span class="kw">let</span> acc = <span class="num">7</span> / numb;
+    document.<span class="fn">getElementById</span>(<span class="str">"pOut"</span>).innerHTML = acc;
+  } <span class="kw">catch</span>(err) {
+    document.<span class="fn">getElementById</span>(<span class="str">"pOut"</span>).innerHTML = err;
+  }
+}</div>
+        <div class="tip-box"><span class="tip-icon">⚠️</span><span>Input of <strong>zero</strong> causes <code>Infinity</code> — the <code>throw</code> statements above don't catch this. You would need to add: <code>if (numb == 0) throw "Cannot divide by zero";</code></span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">✅</span><span class="branch-title">Input Validation Best Practices</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Always validate user input</span><div class="leaf-desc">Users can enter inappropriate values (e.g. text where a number is expected). Never trust raw input — validate before using it.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Use regex for format</span><div class="leaf-desc">Use regular expressions to check that input matches a required pattern (codes, emails, passwords) before processing.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Use try-catch for runtime</span><div class="leaf-desc">Use try-catch to handle unexpected errors that occur during execution (e.g. type conversion, arithmetic errors).</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Use isNaN() for numbers</span><div class="leaf-desc">Before performing arithmetic, check <code>isNaN(input)</code> to confirm the value is a valid number.</div></div></div>
+        <div class="code-block" data-lang="js"><span class="cm">// Full validation pattern</span>
+<span class="kw">let</span> numb = <span class="fn">prompt</span>(<span class="str">"Enter a positive number"</span>);
+<span class="kw">if</span> (<span class="fn">isNaN</span>(numb)) { <span class="kw">throw</span> <span class="str">"Not a number"</span>; }
+<span class="kw">if</span> (numb &lt; <span class="num">0</span>)  { <span class="kw">throw</span> <span class="str">"Must be positive"</span>; }
+<span class="kw">if</span> (numb == <span class="num">0</span>) { <span class="kw">throw</span> <span class="str">"Cannot be zero"</span>; }
+<span class="cm">// safe to use numb here</span></div>
+      </div>
+    </div>
+
+    <div class="branch">
+      <div class="branch-header" onclick="tog(this)"><span class="branch-icon">📚</span><span class="branch-title">Using External Code & Online Resources</span><span class="branch-arrow">▼</span></div>
+      <div class="branch-body">
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">JavaScript is widely used</span><div class="leaf-desc">There is a large amount of material available online — if you need to implement something, similar code likely already exists.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Advantages of reusing code</span><div class="leaf-desc">Saves time; code has often been tested and refined; good for learning from examples.</div></div></div>
+        <div class="leaf"><span class="leaf-dot"></span><div class="leaf-content"><span class="leaf-label">Disadvantages of reusing code</span><div class="leaf-desc">You may not fully understand what it does; it may not fit your exact needs; security concerns; possible licensing issues; harder to debug code you didn't write.</div></div></div>
+        <div class="tip-box"><span class="tip-icon">🤔</span><span>The textbook asks you to <strong>think about the advantages and disadvantages</strong> of using code found online — this is a common exam discussion question.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Topic 9 · Understanding the Functions of JavaScript · Pearson AS ICT · Unit 2 · Click tabs to switch topics · Click branches to expand / collapse</footer>
+
+<script>
+  function show(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('p' + n).classList.add('active');
+    document.querySelector('[data-t="' + n + '"]').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function tog(header) {
+    header.parentElement.classList.toggle('open');
+  }
+  // Open first branch of each page on load
+  document.querySelectorAll('.page').forEach(page => {
+    const first = page.querySelector('.branch');
+    if (first) first.classList.add('open');
+  });
+</script>
+</body>
+</html>

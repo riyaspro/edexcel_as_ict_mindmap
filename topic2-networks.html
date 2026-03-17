@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 2: Networks — Exam Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080c14;
+    --surface: #0d1525;
+    --surface2: #111d35;
+    --border: #1e3060;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --bonus: #ff6b35;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --glow: rgba(0,212,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 40px 40px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .header-left h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-left .subtitle {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  /* Filter tabs */
+  .filters {
+    position: relative;
+    z-index: 10;
+    padding: 20px 40px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filter-btn {
+    padding: 7px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,212,255,0.07);
+  }
+
+  /* Main layout */
+  .mind-map {
+    position: relative;
+    z-index: 10;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Section */
+  .section {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    background: var(--surface);
+  }
+
+  .section:hover {
+    border-color: rgba(0,212,255,0.3);
+    box-shadow: 0 0 40px rgba(0,212,255,0.06);
+  }
+
+  .section.hidden { display: none; }
+
+  .section-header {
+    padding: 18px 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .section-header:hover { background: rgba(255,255,255,0.03); }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+
+  .section-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    margin-left: 8px;
+  }
+
+  .chevron {
+    color: var(--text-muted);
+    transition: transform 0.3s;
+    font-size: 14px;
+  }
+
+  .section.collapsed .chevron { transform: rotate(-90deg); }
+
+  .section-body {
+    padding: 0 24px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    transition: all 0.3s;
+  }
+
+  .section.collapsed .section-body { display: none; }
+
+  /* Card */
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .card:hover {
+    border-color: rgba(0,212,255,0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.2px;
+  }
+
+  .card-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--card-accent, var(--accent));
+  }
+
+  .points {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .point {
+    font-size: 12.5px;
+    color: #94a3b8;
+    padding: 4px 8px 4px 16px;
+    position: relative;
+    line-height: 1.5;
+    transition: color 0.2s;
+  }
+
+  .point::before {
+    content: '›';
+    position: absolute;
+    left: 4px;
+    color: var(--card-accent, var(--accent));
+    font-size: 14px;
+    top: 3px;
+  }
+
+  .card:hover .point { color: #cbd5e1; }
+
+  /* Bonus card */
+  .bonus-card {
+    background: rgba(255,107,53,0.05);
+    border-color: rgba(255,107,53,0.25);
+    --card-accent: var(--bonus);
+  }
+
+  .bonus-badge {
+    font-size: 9px;
+    background: rgba(255,107,53,0.15);
+    color: var(--bonus);
+    border: 1px solid rgba(255,107,53,0.3);
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-family: 'Space Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: auto;
+  }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .compare-table th {
+    background: rgba(0,212,255,0.08);
+    color: var(--accent);
+    padding: 7px 10px;
+    text-align: left;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--border);
+  }
+
+  .compare-table td {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    color: #94a3b8;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Tag chips */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-family: 'Space Mono', monospace;
+    border: 1px solid;
+  }
+
+  /* Speed bar */
+  .speed-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .speed-label { font-size: 11px; color: #94a3b8; min-width: 120px; }
+
+  .bar-track {
+    flex: 1;
+    height: 5px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+
+  .speed-val {
+    font-size: 10px;
+    font-family: 'Space Mono', monospace;
+    color: var(--accent);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* OSI layers visual */
+  .osi-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .osi-layer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .osi-layer:hover {
+    transform: translateX(4px);
+    filter: brightness(1.2);
+  }
+
+  .osi-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    min-width: 18px;
+    opacity: 0.7;
+  }
+
+  .osi-name { font-weight: 700; min-width: 110px; }
+  .osi-desc { color: #94a3b8; font-size: 11px; }
+
+  /* Tooltip */
+  .tooltip-container { position: relative; }
+
+  .tooltip-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: rgba(0,212,255,0.15);
+    color: var(--accent);
+    font-size: 10px;
+    cursor: help;
+    margin-left: 6px;
+    font-family: 'Space Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .tooltip-box {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0a1628;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11.5px;
+    color: var(--text);
+    width: 220px;
+    z-index: 100;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .tooltip-container:hover .tooltip-box { display: block; }
+
+  /* Search bar */
+  .search-wrap {
+    position: relative;
+    z-index: 10;
+    padding: 16px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-input {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 16px 10px 40px;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--accent); }
+  .search-input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* Highlight search */
+  .highlight { background: rgba(0,212,255,0.25); color: #fff; border-radius: 2px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  /* Full-width card override */
+  .card.full { grid-column: 1 / -1; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    header, .filters, .mind-map, .search-wrap { padding-left: 20px; padding-right: 20px; }
+    .section-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <h1>Topic 2: Networks</h1>
+    <p class="subtitle">AS ICT · Pearson · Exam Revision Mind Map</p>
+  </div>
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#00d4ff"></div> Syllabus Content
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#ff6b35"></div> Bonus Tips (Real-World)
+    </div>
+  </div>
+</header>
+
+<div class="search-wrap">
+  <span class="search-icon">⌕</span>
+  <input class="search-input" id="searchInput" type="text" placeholder="Search concepts, terms, protocols...">
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">All Topics</button>
+  <button class="filter-btn" data-filter="components">Components</button>
+  <button class="filter-btn" data-filter="media">Transmission Media</button>
+  <button class="filter-btn" data-filter="models">Network Models</button>
+  <button class="filter-btn" data-filter="metrics">Metrics</button>
+  <button class="filter-btn" data-filter="protocols">Protocols</button>
+  <button class="filter-btn" data-filter="addressing">Addressing</button>
+  <button class="filter-btn" data-filter="security">Security</button>
+  <button class="filter-btn" data-filter="bonus">Bonus Tips Only</button>
+</div>
+
+<div class="mind-map" id="mindMap">
+
+  <!-- ═══════════════════ 1. NETWORK COMPONENTS ═══════════════════ -->
+  <div class="section" data-tags="components">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(0,212,255,0.12);color:#00d4ff">⬡</div>
+        <span class="section-name" style="color:#00d4ff">Network Components</span>
+        <span class="section-count">9 components</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>NIC / WNIC</div>
+        <div class="points">
+          <div class="point">Circuit board built into device</div>
+          <div class="point">NIC → wired (ethernet) connection</div>
+          <div class="point">WNIC → wireless connection via WAP</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Hub</div>
+        <div class="points">
+          <div class="point">Receives data packets and forwards to ALL connected devices</div>
+          <div class="point">Only intended device accepts; others ignore</div>
+          <div class="point">Causes high data collisions → reduces performance</div>
+          <div class="point">Uses wired (ethernet or USB) connections</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Switch
+          <div class="tooltip-container">
+            <span class="tooltip-trigger">i</span>
+            <div class="tooltip-box">Switch is an improvement over hub — it reads the MAC address and only sends to the intended device, reducing collisions and improving performance.</div>
+          </div>
+        </div>
+        <div class="points">
+          <div class="point">Sends data ONLY to intended destination device</div>
+          <div class="point">Uses MAC addresses (stored in a table)</div>
+          <div class="point">Reduces data collisions & network traffic</div>
+          <div class="point">Improves network performance vs hub</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Router</div>
+        <div class="points">
+          <div class="point">Forwards data packets between devices using a routing table</div>
+          <div class="point">Reads IP addresses to determine best route</div>
+          <div class="point">Selects most suitable route for each packet</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Modem</div>
+        <div class="points">
+          <div class="point">Short for modulator-demodulator</div>
+          <div class="point">Converts analogue ↔ digital signals</div>
+          <div class="point">Built into all modern internet-capable devices</div>
+          <div class="point">Required for telephone line internet access</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Gateway</div>
+        <div class="points">
+          <div class="point">Connects LAN to another LAN or WAN</div>
+          <div class="point">Acts as translator between different protocols</div>
+          <div class="point">All routers must be set up to act as a gateway</div>
+          <div class="point">Not all gateways are routers</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Bridge</div>
+        <div class="points">
+          <div class="point">Connects two LANs to form one larger LAN</div>
+          <div class="point">Reads MAC addresses (similar to switch)</div>
+          <div class="point">If MAC address is in another LAN, forwards packet across bridge</div>
+          <div class="point">Used in universities with multiple buildings</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Repeater</div>
+        <div class="points">
+          <div class="point">Boosts strength of weakening electrical signals</div>
+          <div class="point">Allows signal to travel further across network</div>
+          <div class="point">Can reconstruct distorted signals</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Server</div>
+        <div class="points">
+          <div class="point">Accepts & responds to requests for data/services</div>
+          <div class="point">Types: file server, web server, print server</div>
+          <div class="point">Single-board device (motherboard)</div>
+          <div class="point">Often stacked in racks for multiple services</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>WAP (Wireless Access Point)</div>
+        <div class="points">
+          <div class="point">Transmits and receives radio wave signals</div>
+          <div class="point">Allows WNIC-equipped devices to connect wirelessly</div>
+          <div class="point">Acts as wireless hub for the network</div>
+        </div>
+      </div>
+
+      <!-- BONUS -->
+      <div class="card bonus-card full">
+        <div class="card-title"><div class="card-dot"></div>Real-World: Combined Devices <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point">Home routers are typically a modem + router + gateway + WAP + switch combined in one device</div>
+          <div class="point">Exam questions may describe a home device — recognise it combines multiple components</div>
+          <div class="point">Hub vs Switch is a classic exam comparison — switch always wins on performance</div>
+          <div class="point">In cloud environments, "virtual switches" and "virtual routers" perform the same logical roles as physical ones</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 2. TRANSMISSION MEDIA ═══════════════════ -->
+  <div class="section" data-tags="media">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(124,58,237,0.12);color:#7c3aed">⟿</div>
+        <span class="section-name" style="color:#7c3aed">Transmission Media</span>
+        <span class="section-count">4 wired + 4 wireless</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <!-- Speed comparison bars — logarithmic scale -->
+      <div class="card full" style="--card-accent:#7c3aed">
+        <div class="card-title"><div class="card-dot"></div>Speed Comparison <span style="font-size:10px;color:var(--text-muted);font-family:'Space Mono',monospace;margin-left:8px;font-weight:400">(logarithmic scale)</span></div>
+
+        <!-- Log scale axis -->
+        <div style="margin:12px 0 4px 148px;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9px;color:var(--text-muted)">
+          <span>250 Kbps</span>
+          <span>1 Mbps</span>
+          <span>10 Mbps</span>
+          <span>100 Mbps</span>
+          <span>1 Gbps</span>
+          <span>10 Gbps</span>
+        </div>
+        <!-- gridlines -->
+        <div style="position:relative;margin-left:148px;height:0;border-top:1px dashed rgba(255,255,255,0.04)"></div>
+
+        <div id="speedBars" style="display:flex;flex-direction:column;gap:9px;margin-top:6px"></div>
+
+        <div style="margin-top:10px;font-size:10px;color:var(--text-muted);font-family:'Space Mono',monospace;">
+          ℹ Scale: each step = 10× faster. Bar length is proportional to log₁₀(speed).
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#00d4ff">
+        <div class="card-title"><div class="card-dot"></div>Twisted Pair Cable</div>
+        <div class="points">
+          <div class="point">Two twisted copper wires with insulation + plastic outer</div>
+          <div class="point">Transmits via <strong>electrical currents</strong></div>
+          <div class="point">Up to 10 Gbps; cheap; easy to install</div>
+          <div class="point">Prone to electromagnetic interference</div>
+          <div class="point">Short distances only; used for telephone & ethernet LAN</div>
+          <div class="point">Can be shielded (STP) or unshielded (UTP)</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-title"><div class="card-dot" style="background:#10b981"></div>Fibre Optic Cable</div>
+        <div class="points">
+          <div class="point">Thin strands of glass/plastic core with cladding</div>
+          <div class="point">Transmits via <strong>light</strong></div>
+          <div class="point">Up to 1 Gbps; long distances; NOT electromagnetic interference</div>
+          <div class="point">Expensive to make; fragile and difficult to install</div>
+          <div class="point">Used for internet connections and long-distance data</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot" style="background:#f59e0b"></div>Coaxial Cable</div>
+        <div class="points">
+          <div class="point">Central copper wire + metal conductor + plastic outer</div>
+          <div class="point">Transmits via <strong>radio frequency signals</strong></div>
+          <div class="point">Up to 10 Mbps; less EMI than twisted pair</div>
+          <div class="point">Difficult to install (stiff); mainly for cable TV</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot" style="background:#ef4444"></div>Powerline</div>
+        <div class="points">
+          <div class="point">Uses existing electrical wiring in building</div>
+          <div class="point">Plug adapters into sockets to create connection</div>
+          <div class="point">Up to 2 Gbps; relatively expensive</div>
+          <div class="point">Prone to EMI; limited by condition of wiring</div>
+          <div class="point">Very easy to install (just plug in)</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#7c3aed">
+        <div class="card-title"><div class="card-dot" style="background:#7c3aed"></div>Microwaves</div>
+        <div class="points">
+          <div class="point">Point-to-point (straight line only — directional)</div>
+          <div class="point">High frequency: 1 GHz – 300 GHz</div>
+          <div class="point">Short wavelength; short distances</div>
+          <div class="point">Requires direct line of sight; used for cell towers</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#7c3aed">
+        <div class="card-title"><div class="card-dot" style="background:#7c3aed"></div>Radio Waves</div>
+        <div class="points">
+          <div class="point">Omnidirectional — travel in all directions</div>
+          <div class="point">Lower frequency: 3 kHz – 1 GHz</div>
+          <div class="point">Longer wavelength; pass through walls</div>
+          <div class="point">No line of sight needed; used for Wi-Fi & WAP</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#7c3aed">
+        <div class="card-title"><div class="card-dot" style="background:#7c3aed"></div>Infrared Light</div>
+        <div class="points">
+          <div class="point">Very short distance only</div>
+          <div class="point">Requires direct line of sight — cannot pass obstacles</div>
+          <div class="point">Wavelength longer than visible, shorter than radio</div>
+          <div class="point">Used for: keyboards/mouse → computer; remote controls</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#7c3aed">
+        <div class="card-title"><div class="card-dot" style="background:#7c3aed"></div>Satellite</div>
+        <div class="points">
+          <div class="point">Uses radio waves via artificial satellite in orbit</div>
+          <div class="point">Ground station transmits to satellite and back</div>
+          <div class="point">GPS uses triangulation (≥3 satellites)</div>
+          <div class="point">Common for GPS, TV broadcast, remote areas</div>
+        </div>
+      </div>
+
+      <div class="card bonus-card full">
+        <div class="card-title"><div class="card-dot"></div>Exam Tips & Real-World Notes <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point"><strong>Key trick:</strong> Fibre optic = light, twisted pair = electrical, coaxial = radio frequency. These signal types are frequently tested.</div>
+          <div class="point">Modern fibre can exceed 1 Gbps listed in the syllabus — real-world speeds reach 100+ Gbps, but use syllabus values in answers.</div>
+          <div class="point">Wi-Fi 6 (802.11ax) and Wi-Fi 7 are current standards, but the syllabus describes Wi-Fi generically — no need to reference version numbers unless asked.</div>
+          <div class="point">5G uses millimetre-wave microwaves (24–100 GHz) — useful context for cellular questions.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 3. NETWORK MODELS ═══════════════════ -->
+  <div class="section" data-tags="models">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(16,185,129,0.12);color:#10b981">⊞</div>
+        <span class="section-name" style="color:#10b981">Network Models & Types</span>
+        <span class="section-count">LAN · WAN · Client-Server · P2P · Ad Hoc · Tethering</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-title"><div class="card-dot"></div>LAN vs WAN</div>
+        <div class="points">
+          <div class="point"><strong>LAN</strong> — Local Area Network: single building/site</div>
+          <div class="point"><strong>WAN</strong> — Wide Area Network: multiple buildings/sites; internet is largest WAN</div>
+          <div class="point">LANs connected via bridge; LANs to WAN via gateway/router</div>
+        </div>
+      </div>
+
+      <div class="card full" style="--card-accent:#10b981">
+        <div class="card-title"><div class="card-dot"></div>Client–Server vs Peer-to-Peer Comparison</div>
+        <table class="compare-table">
+          <tr>
+            <th>Feature</th>
+            <th>Client–Server ✅</th>
+            <th>Client–Server ❌</th>
+            <th>Peer-to-Peer ✅</th>
+            <th>Peer-to-Peer ❌</th>
+          </tr>
+          <tr>
+            <td>Security</td>
+            <td>Centralised; managed by server</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Each user responsible; less secure</td>
+          </tr>
+          <tr>
+            <td>Cost</td>
+            <td>—</td>
+            <td>Expensive servers; specialist techs</td>
+            <td>Cheap — no dedicated servers</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>Backups</td>
+            <td>Server backs up centrally</td>
+            <td>Server failure = no access</td>
+            <td>If one peer fails, only its public files lost</td>
+            <td>Each user backs up own data</td>
+          </tr>
+          <tr>
+            <td>Software</td>
+            <td>Same version across all clients</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Compatibility issues possible</td>
+          </tr>
+          <tr>
+            <td>Scale</td>
+            <td>Handles large networks well</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Too many peers → collisions & slowdown</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-title"><div class="card-dot"></div>Ad Hoc Network</div>
+        <div class="points">
+          <div class="point">Temporary peer-to-peer network, no router/cables needed</div>
+          <div class="point">Set up by transmitting network ID and listening for connections</div>
+          <div class="point">Dismantled after use; common in disaster zones</div>
+          <div class="point">Security weakness — anyone nearby can try to connect</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#10b981">
+        <div class="card-title"><div class="card-dot"></div>Tethering</div>
+        <div class="points">
+          <div class="point">Connecting device to mobile phone to use its internet</div>
+          <div class="point">Phone becomes a hotspot (portable router)</div>
+          <div class="point">Created via Wi-Fi, Bluetooth, or USB</div>
+          <div class="point">Pro: works without Wi-Fi; private network</div>
+          <div class="point">Con: drains battery; uses mobile data allowance</div>
+        </div>
+      </div>
+
+      <div class="card bonus-card">
+        <div class="card-title"><div class="card-dot"></div>Real-World Notes <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point">Ad hoc networks are used by emergency services, military, and during natural disasters when infrastructure is down</div>
+          <div class="point">P2P networks power technologies like BitTorrent and blockchain — both rely on the same principle of no central server</div>
+          <div class="point">Many modern organisations use hybrid networks (client-server for business apps, P2P for collaboration tools)</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 4. NETWORK METRICS ═══════════════════ -->
+  <div class="section" data-tags="metrics">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(245,158,11,0.12);color:#f59e0b">◈</div>
+        <span class="section-name" style="color:#f59e0b">Network Metrics & Performance</span>
+        <span class="section-count">7 metrics</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot"></div>Speed</div>
+        <div class="points">
+          <div class="point">Rate at which data is transferred device-to-device</div>
+          <div class="point">Measured in bps (bits per second) or Bps (bytes)</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot"></div>Bandwidth
+          <div class="tooltip-container">
+            <span class="tooltip-trigger">i</span>
+            <div class="tooltip-box">Bandwidth is the maximum possible; throughput is what actually happens. More devices = shared bandwidth = slower speeds.</div>
+          </div>
+        </div>
+        <div class="points">
+          <div class="point">Maximum data transferable in set time (bps or Bps)</div>
+          <div class="point">Main metric affecting network speed</div>
+          <div class="point">Shared across all devices on the network</div>
+          <div class="point">More devices = slower individual speeds</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot"></div>Throughput</div>
+        <div class="points">
+          <div class="point">Volume of data ACTUALLY passing through the network</div>
+          <div class="point">Throughput ≤ Bandwidth always</div>
+          <div class="point">Measured in bps; actual vs potential speed</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot"></div>Latency</div>
+        <div class="points">
+          <div class="point">Delay in data transmission</div>
+          <div class="point">Measured as round trip time (sender → receiver → back)</div>
+          <div class="point">Low latency = better performance</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot"></div>Error Rate, Packet Loss & Jitter</div>
+        <div class="points">
+          <div class="point"><strong>Error rate:</strong> % of errors (packet loss, corruption, collisions)</div>
+          <div class="point"><strong>Packet loss:</strong> % packets not received at destination; even 1% affects performance</div>
+          <div class="point"><strong>Jitter:</strong> disruption when data transmitted; caused by congestion or errors</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#f59e0b">
+        <div class="card-title"><div class="card-dot"></div>Availability & Scalability</div>
+        <div class="points">
+          <div class="point"><strong>Availability:</strong> % time network is available (uptime); power outages reduce this</div>
+          <div class="point"><strong>Scalability:</strong> how well network capacity can be increased/decreased</div>
+          <div class="point">Scalability: increase bandwidth when needed (e.g. sale events)</div>
+        </div>
+      </div>
+
+      <div class="card bonus-card">
+        <div class="card-title"><div class="card-dot"></div>Real-World Context <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point">Online gaming is extremely latency-sensitive — pro gamers target &lt;20ms latency</div>
+          <div class="point">Video streaming uses throughput as the key metric — Netflix recommends 25 Mbps for 4K</div>
+          <div class="point">SLAs (Service Level Agreements) in business specify availability as a %, typically 99.9% (called "three nines")</div>
+          <div class="point">Cloud providers like AWS and Azure use auto-scaling to handle scalability automatically</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 5. PROTOCOLS ═══════════════════ -->
+  <div class="section" data-tags="protocols">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(239,68,68,0.12);color:#ef4444">⧖</div>
+        <span class="section-name" style="color:#ef4444">Protocols & Network Standards</span>
+        <span class="section-count">Communication + Network protocols</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>Ethernet</div>
+        <div class="points">
+          <div class="point">Protocol to connect LAN devices via wired connection</div>
+          <div class="point">Invented 1973 by Robert Metcalfe; started at 3 Mbps, now up to 100 Gbps</div>
+          <div class="point">Cheap, secure, reliable, uses error detection</div>
+          <div class="point">Cables: coaxial, twisted pair, or fibre optic</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>Wi-Fi</div>
+        <div class="points">
+          <div class="point">Wireless protocol using radio waves</div>
+          <div class="point">Frequencies: 2.4 GHz (range ~45m) and 5 GHz (range ~15m)</div>
+          <div class="point">First developed 1997 at 2 Mbps; now up to 10 Gbps</div>
+          <div class="point">2.4 GHz more congested; 5 GHz faster but shorter range</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>Bluetooth</div>
+        <div class="points">
+          <div class="point">Short-range wireless (within 10 m of host)</div>
+          <div class="point">Uses 2.4 GHz radio waves only; up to 3 Mbps</div>
+          <div class="point">Requires pairing between devices</div>
+          <div class="point">Up to 7 devices connected to one host; invented 1994 (Ericsson)</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>ZigBee®</div>
+        <div class="points">
+          <div class="point">Wireless protocol for IoT devices</div>
+          <div class="point">Uses 2.4 GHz radio waves; up to 250 Kbps; range 100 m</div>
+          <div class="point">Similar to Bluetooth but for smart home devices (bulbs, sensors, thermostats)</div>
+          <div class="point">Requires ZigBee® hub to create network</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>Cellular (GSM / 2G–5G)</div>
+        <div class="points">
+          <div class="point">Network of cells in honeycomb structure, each with a base station</div>
+          <div class="point">Radio waves (phone ↔ base station); microwaves (base station ↔ base station)</div>
+          <div class="point">2G: 0.1 Mbps | 3G: 42 Mbps | 4G: 150 Mbps | 5G: 10 Gbps</div>
+          <div class="point">GSM = Global System for Mobile Communications (set of protocols)</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>Infrared (NEC Protocol)</div>
+        <div class="points">
+          <div class="point">National Electrical Code (NEC) infrared protocol</div>
+          <div class="point">Very short distance; line of sight required</div>
+          <div class="point">Low popularity as a connection method</div>
+        </div>
+      </div>
+
+      <!-- OSI Model -->
+      <div class="card full" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>OSI Model — 7 Layers
+          <div class="tooltip-container">
+            <span class="tooltip-trigger">i</span>
+            <div class="tooltip-box"><strong>Mnemonic:</strong> All People Seem To Need Data Processing<br>All=Application, People=Presentation, Seem=Session, To=Transport, Need=Network, Data=Data link, Processing=Physical</div>
+          </div>
+        </div>
+        <div class="osi-stack">
+          <div class="osi-layer" style="background:rgba(239,68,68,0.12)">
+            <span class="osi-num">7</span>
+            <span class="osi-name">Application</span>
+            <span class="osi-desc">User interface; HTTP, FTP; web browsers, email clients</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(239,68,68,0.09)">
+            <span class="osi-num">6</span>
+            <span class="osi-name">Presentation</span>
+            <span class="osi-desc">Encoding, encrypting, compressing data for correct format</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(239,68,68,0.07)">
+            <span class="osi-num">5</span>
+            <span class="osi-name">Session</span>
+            <span class="osi-desc">Opens/maintains/closes communication channels (sessions)</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(239,68,68,0.05)">
+            <span class="osi-num">4</span>
+            <span class="osi-name">Transport</span>
+            <span class="osi-desc">Breaks data into segments; reassembles; error checking; controls speed</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(239,68,68,0.04)">
+            <span class="osi-num">3</span>
+            <span class="osi-name">Network</span>
+            <span class="osi-desc">Segments → packets; routing (best path); uses router</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(239,68,68,0.03)">
+            <span class="osi-num">2</span>
+            <span class="osi-name">Data Link</span>
+            <span class="osi-desc">Packets → frames; MAC addresses; LLC + MAC sublayers</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(239,68,68,0.02)">
+            <span class="osi-num">1</span>
+            <span class="osi-name">Physical</span>
+            <span class="osi-desc">Wired/wireless physical connections; data as bits</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>TCP/IP Model — 4 Layers</div>
+        <div class="osi-stack">
+          <div class="osi-layer" style="background:rgba(0,212,255,0.08)">
+            <span class="osi-num">4</span>
+            <span class="osi-name">Application</span>
+            <span class="osi-desc">= OSI layers 7+6+5</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(0,212,255,0.06)">
+            <span class="osi-num">3</span>
+            <span class="osi-name">Transport</span>
+            <span class="osi-desc">= OSI layer 4 (uses TCP)</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(0,212,255,0.04)">
+            <span class="osi-num">2</span>
+            <span class="osi-name">Network/Internet</span>
+            <span class="osi-desc">= OSI layer 3 (uses IP)</span>
+          </div>
+          <div class="osi-layer" style="background:rgba(0,212,255,0.02)">
+            <span class="osi-num">1</span>
+            <span class="osi-name">Link/Physical</span>
+            <span class="osi-desc">= OSI layers 2+1</span>
+          </div>
+        </div>
+        <div class="point" style="margin-top:10px">Developed by US Dept of Defense in 1960s; older than OSI</div>
+        <div class="point">TCP/IP is the main protocol for internet communication</div>
+      </div>
+
+      <div class="card" style="--card-accent:#ef4444">
+        <div class="card-title"><div class="card-dot"></div>VOIP & SIP</div>
+        <div class="points">
+          <div class="point"><strong>VOIP:</strong> Voice over internet protocol — sends voice as digital data over internet (invented 1995)</div>
+          <div class="point">Converts voice → digital → compressed → transmitted</div>
+          <div class="point"><strong>SIP:</strong> Session Initiation Protocol — works in application layer of VOIP to manage calls</div>
+          <div class="point">Examples: Skype, FaceTime, Teams calls</div>
+        </div>
+      </div>
+
+      <div class="card bonus-card">
+        <div class="card-title"><div class="card-dot"></div>Protocol Exam Tips <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point">OSI vs TCP/IP comparison is a high-frequency exam topic — know the layer merges</div>
+          <div class="point">In practice, the distinction between OSI and TCP/IP is mostly academic — real internet uses TCP/IP</div>
+          <div class="point">HTTP/HTTPS, DNS, SMTP are application-layer protocols worth knowing for bonus marks</div>
+          <div class="point">Wi-Fi 6E added the 6 GHz band for even less congestion — not in syllabus but good to know</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 6. ADDRESSING ═══════════════════ -->
+  <div class="section" data-tags="addressing">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(236,72,153,0.12);color:#ec4899">⊕</div>
+        <span class="section-name" style="color:#ec4899">Network Addressing</span>
+        <span class="section-count">MAC · IP · IPv4 vs IPv6 · DHCP</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="card" style="--card-accent:#ec4899">
+        <div class="card-title"><div class="card-dot"></div>MAC Address</div>
+        <div class="points">
+          <div class="point">Unique address assigned by manufacturer; burned into NIC</div>
+          <div class="point">Written in hexadecimal; 12 digits in pairs separated by colons</div>
+          <div class="point">First 3 pairs = manufacturer ID; last 3 pairs = serial number</div>
+          <div class="point">Example: <span style="font-family:'Space Mono',monospace;color:#ec4899">3C:5A:B4:01:63:D2</span></div>
+          <div class="point">Used within LAN for device identification</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ec4899">
+        <div class="card-title"><div class="card-dot"></div>IP Address & DHCP</div>
+        <div class="points">
+          <div class="point">Assigned by router using DHCP (Dynamic Host Configuration Protocol)</div>
+          <div class="point">Unique to the network the device connects to</div>
+          <div class="point"><strong>Static:</strong> address never changes</div>
+          <div class="point"><strong>Dynamic:</strong> changes each time device connects</div>
+          <div class="point">Large organisations have dedicated DHCP server (not router)</div>
+          <div class="point">Can also be assigned by ISP</div>
+        </div>
+      </div>
+
+      <div class="card full" style="--card-accent:#ec4899">
+        <div class="card-title"><div class="card-dot"></div>IPv4 vs IPv6</div>
+        <table class="compare-table">
+          <tr>
+            <th>Feature</th>
+            <th>IPv4</th>
+            <th>IPv6</th>
+          </tr>
+          <tr><td>Bit length</td><td>32-bit</td><td>128-bit</td></tr>
+          <tr><td>Representation</td><td>Denary (decimal)</td><td>Hexadecimal</td></tr>
+          <tr><td>Structure</td><td>4 sets of digits</td><td>8 sets of digits</td></tr>
+          <tr><td>Separator</td><td>Dots (.)</td><td>Colons (:)</td></tr>
+          <tr><td>Shortening</td><td>—</td><td>Four 0s → double colon (::)</td></tr>
+          <tr><td>Example</td><td style="font-family:'Space Mono',monospace;font-size:11px">128.11.32.40</td><td style="font-family:'Space Mono',monospace;font-size:11px">AB01:2368:BB30:4324:10DB:0455:BA10</td></tr>
+        </table>
+      </div>
+
+      <div class="card bonus-card">
+        <div class="card-title"><div class="card-dot"></div>Addressing in Practice <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point">IPv4 is nearly exhausted — NAT (Network Address Translation) has extended its life by sharing one public IP among many devices</div>
+          <div class="point">IPv6 was designed specifically to solve IPv4 address exhaustion — 340 undecillion addresses</div>
+          <div class="point">MAC addresses can be "spoofed" in software — a key network security vulnerability</div>
+          <div class="point">Knowing your IP: use <span style="font-family:'Space Mono',monospace;color:#ec4899">ipconfig</span> (Windows) or <span style="font-family:'Space Mono',monospace;color:#ec4899">ifconfig</span> (Linux/Mac) in terminal</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ 7. SECURITY ═══════════════════ -->
+  <div class="section" data-tags="security">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(255,107,53,0.12);color:#ff6b35">⚿</div>
+        <span class="section-name" style="color:#ff6b35">Network Security</span>
+        <span class="section-count">Threats + 5 solutions</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body">
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Threats & Vulnerabilities</div>
+        <div class="points">
+          <div class="point">Threats: fraud, identity theft, IP theft, revenge, ethical protests, entertainment</div>
+          <div class="point">Two main threats: <strong>hacking</strong> (unauthorised access) and <strong>malware</strong> (corrupt data)</div>
+          <div class="point">Open networks (unsecured, public Wi-Fi) are most vulnerable</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Authentication</div>
+        <div class="points">
+          <div class="point"><strong>Password:</strong> long, complex with letters + numbers + symbols; set by user</div>
+          <div class="point"><strong>Two-factor (2FA):</strong> password + code sent to device; used in banking</div>
+          <div class="point"><strong>Biometrics:</strong> fingerprint, iris, facial recognition, voice; hard to fake</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Firewall</div>
+        <div class="points">
+          <div class="point"><strong>Hardware firewall:</strong> separate device between computer and network; examines ALL data before it reaches computer</div>
+          <div class="point"><strong>Software firewall:</strong> installed on device; allows malicious traffic in but dismisses it</div>
+          <div class="point">Uses blacklists (blocked IPs) and whitelists (allowed IPs)</div>
+          <div class="point">Criteria set by user or network manager</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Anti-Malware</div>
+        <div class="points">
+          <div class="point">Scans device; deletes or quarantines suspected malware</div>
+          <div class="point">Can scan files before download</div>
+          <div class="point">Must be regularly updated — new malware created constantly</div>
+          <div class="point">Malware types: viruses, spyware, trojans, ransomware</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Access Rights</div>
+        <div class="points">
+          <div class="point">Limits what data a hacker can access, not just prevents access</div>
+          <div class="point">Linked to user's username/account</div>
+          <div class="point">Read-only vs read+write permissions</div>
+          <div class="point">Example: teachers see all student data; students only see their own</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Encryption</div>
+        <div class="points">
+          <div class="point">Scrambles data to make it meaningless if intercepted</div>
+          <div class="point"><strong>Symmetric:</strong> same key to encrypt and decrypt</div>
+          <div class="point"><strong>Asymmetric:</strong> different keys to encrypt and decrypt (more secure)</div>
+          <div class="point">Example: shifting each letter 3 positions forward in alphabet</div>
+        </div>
+      </div>
+
+      <div class="card" style="--card-accent:#ff6b35">
+        <div class="card-title"><div class="card-dot"></div>Physical Controls & Security Settings</div>
+        <div class="points">
+          <div class="point">Locks on doors, alarm systems, keycard entry, CCTV cameras</div>
+          <div class="point">Deter theft of physical devices</div>
+          <div class="point">Security settings: make data private, set 2FA, control who sees profile</div>
+        </div>
+      </div>
+
+      <div class="card bonus-card full">
+        <div class="card-title"><div class="card-dot"></div>Security in the Real World <span class="bonus-badge">★ Bonus</span></div>
+        <div class="points">
+          <div class="point"><strong>Zero-trust security model:</strong> modern approach — never trust any user by default, always verify; extends access rights concept</div>
+          <div class="point"><strong>Ransomware</strong> is one of the biggest threats today — encrypts victim's files and demands payment for the key</div>
+          <div class="point"><strong>HTTPS:</strong> HTTP over TLS (asymmetric encryption) — look for the padlock in your browser; all data is encrypted in transit</div>
+          <div class="point"><strong>Phishing</strong> is the most common initial attack vector — not in syllabus but explain it if asked about internet threats</div>
+          <div class="point">GDPR (UK/EU) legally requires organisations to protect personal data — failure results in large fines</div>
+          <div class="point">Multi-factor authentication (MFA) is now considered the minimum standard for business accounts</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ QUICK REVISION GLOSSARY ═══════════════════ -->
+  <div class="section" data-tags="all">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-title">
+        <div class="section-icon" style="background:rgba(100,116,139,0.12);color:#94a3b8">≡</div>
+        <span class="section-name" style="color:#94a3b8">Quick Glossary — Key Terms</span>
+        <span class="section-count">Click to expand</span>
+      </div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="section-body" style="grid-template-columns:repeat(auto-fill, minmax(220px,1fr))">
+
+      <div style="display:contents" id="glossaryItems">
+        <!-- generated by JS -->
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- end mind-map -->
+
+<script>
+const glossary = [
+  ["Data collision","When two devices send data simultaneously and packets collide"],
+  ["Data packet","Unit of data containing info to be transmitted across a network"],
+  ["Ethernet","Protocol to connect LAN devices via wired connection"],
+  ["Hub","Forwards data to ALL devices; causes collisions"],
+  ["Switch","Forwards data to intended device only via MAC address"],
+  ["Router","Forwards packets between networks using routing table + IP addresses"],
+  ["Modem","Converts analogue ↔ digital signals"],
+  ["Gateway","Translates protocols between two different networks"],
+  ["Bridge","Connects two LANs to form one larger LAN"],
+  ["Repeater","Boosts weakening electrical signal strength"],
+  ["WAP","Wireless access point; transmits/receives radio wave signals"],
+  ["NIC","Network interface card; allows wired ethernet connection"],
+  ["WNIC","Wireless NIC; requires WAP to connect wirelessly"],
+  ["MAC address","Unique 12-digit hex address burned into NIC by manufacturer"],
+  ["IP address","Unique address assigned to device when connecting to network"],
+  ["DHCP","Protocol that auto-assigns IP addresses to devices on a network"],
+  ["LAN","Local Area Network — single building/site"],
+  ["WAN","Wide Area Network — spans multiple sites; internet is largest WAN"],
+  ["Protocol","Set of rules governing data transmission in a network"],
+  ["OSI model","7-layer theoretical framework for data transmission (1984)"],
+  ["TCP/IP","4-layer protocol for internet data transmission; used by internet"],
+  ["Bandwidth","Maximum data transferable in a set time (bps/Bps)"],
+  ["Throughput","Actual volume of data passing through network per second"],
+  ["Latency","Delay in data transmission — measured as round-trip time"],
+  ["Jitter","Disruption when data is transmitted across network"],
+  ["Packet loss","% of transmitted packets not received at destination"],
+  ["Availability","% of time a network is actually available for use"],
+  ["Scalability","How well network capacity can increase/decrease on demand"],
+  ["Authentication","Security method to verify user identity"],
+  ["Firewall","Examines all incoming/outgoing traffic against set criteria"],
+  ["Encryption","Scrambles data to make it unreadable without correct key"],
+  ["Anti-malware","Software that scans and removes/quarantines malware"],
+  ["Access rights","Restrictions on who can see/edit specific data"],
+  ["Malware","Malicious software designed to damage data or devices"],
+  ["Hack","Gain unauthorised access to data"],
+  ["VOIP","Voice over internet protocol — sends voice as digital data"],
+  ["SIP","Session Initiation Protocol — manages VOIP calls"],
+  ["Bluetooth","Short-range (10m) wireless protocol using 2.4 GHz"],
+  ["Wi-Fi","Wireless protocol using radio waves; 2.4 GHz or 5 GHz"],
+  ["ZigBee®","IoT wireless protocol; 2.4 GHz; up to 250 Kbps; 100m range"],
+  ["Cellular","Network of cell towers covering geographic areas for mobile data"],
+  ["Tethering","Connecting device to phone to use its internet connection"],
+  ["Hotspot","What a phone becomes when tethered — acts as portable router"],
+  ["Ad hoc network","Temporary P2P network set up without router/cables"],
+  ["Pairing","Process of creating a Bluetooth connection between two devices"],
+  ["Ground station","Earth-based station that communicates with satellites"],
+  ["IPv4","32-bit IP address format in denary (e.g. 128.11.32.40)"],
+  ["IPv6","128-bit IP address format in hexadecimal (8 groups)"],
+  ["Routing table","Database of known routes across network stored in router"],
+];
+
+const container = document.getElementById('glossaryItems');
+glossary.forEach(([term, def]) => {
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.style = '--card-accent:#64748b';
+  div.innerHTML = `<div class="card-title" style="font-size:12px"><div class="card-dot" style="background:#64748b"></div>${term}</div><div class="point" style="padding-left:8px">${def}</div>`;
+  container.appendChild(div);
+});
+
+// Toggle section
+function toggleSection(header) {
+  const section = header.parentElement;
+  section.classList.toggle('collapsed');
+}
+
+// Filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.section').forEach(s => {
+      if (filter === 'all') {
+        s.classList.remove('hidden');
+      } else if (filter === 'bonus') {
+        // Show all sections but collapse non-bonus cards — instead just show all sections
+        s.classList.remove('hidden');
+        // Highlight bonus
+        document.querySelectorAll('.card:not(.bonus-card)').forEach(c => c.style.opacity = '0.3');
+        document.querySelectorAll('.bonus-card').forEach(c => c.style.opacity = '1');
+        return;
+      } else {
+        const tags = s.dataset.tags || '';
+        s.classList.toggle('hidden', !tags.includes(filter));
+      }
+      document.querySelectorAll('.card').forEach(c => c.style.opacity = '1');
+    });
+    if (filter !== 'bonus') {
+      document.querySelectorAll('.card').forEach(c => c.style.opacity = '1');
+    }
+  });
+});
+
+// Log-scale speed bars
+const speeds = [
+  { label: 'Twisted Pair (wired)',  kbps: 10000000,  color: '#00d4ff', tag: 'WIRED' },
+  { label: 'Fibre Optic (wired)',   kbps: 1000000,   color: '#10b981', tag: 'WIRED' },
+  { label: 'Powerline (wired)',     kbps: 2000000,   color: '#ef4444', tag: 'WIRED' },
+  { label: 'Coaxial (wired)',       kbps: 10000,     color: '#f59e0b', tag: 'WIRED' },
+  { label: 'Wi-Fi (wireless)',      kbps: 10000000,  color: '#7c3aed', tag: 'WIRELESS' },
+  { label: 'Bluetooth',             kbps: 3000,      color: '#ec4899', tag: 'WIRELESS' },
+  { label: 'ZigBee\u00AE',          kbps: 250,       color: '#ff6b35', tag: 'WIRELESS' },
+];
+
+function fmtSpeed(kbps) {
+  if (kbps >= 1000000) return (kbps / 1000000) + ' Gbps';
+  if (kbps >= 1000)    return (kbps / 1000) + ' Mbps';
+  return kbps + ' Kbps';
+}
+
+const LOG_MIN = Math.log10(200);
+const LOG_MAX = Math.log10(10000000);
+const LOG_RANGE = LOG_MAX - LOG_MIN;
+
+const speedContainer = document.getElementById('speedBars');
+speeds.forEach(function(item) {
+  var logVal = Math.log10(item.kbps);
+  var pct = Math.max(1, ((logVal - LOG_MIN) / LOG_RANGE) * 100).toFixed(1);
+  var row = document.createElement('div');
+  row.style.cssText = 'display:flex;align-items:center;gap:10px';
+  row.innerHTML =
+    '<span style="min-width:148px;font-size:12px;color:#94a3b8;flex-shrink:0">' + item.label + '</span>' +
+    '<div style="flex:1;height:7px;background:var(--border);border-radius:4px;overflow:hidden">' +
+      '<div style="width:' + pct + '%;height:100%;background:' + item.color + ';border-radius:4px;transition:width 1.2s ease;box-shadow:0 0 8px ' + item.color + '60"></div>' +
+    '</div>' +
+    '<span style="font-size:11px;font-family:Space Mono,monospace;color:' + item.color + ';min-width:72px;text-align:right">' + fmtSpeed(item.kbps) + '</span>' +
+    '<span style="font-size:9px;padding:2px 6px;border-radius:3px;border:1px solid ' + item.color + '40;color:' + item.color + ';font-family:Space Mono,monospace;min-width:52px;text-align:center">' + item.tag + '</span>';
+  speedContainer.appendChild(row);
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if (!q) {
+    document.querySelectorAll('.card').forEach(c => {
+      c.style.display = '';
+      c.innerHTML = c.innerHTML.replace(/<mark class="highlight">(.*?)<\/mark>/g, '$1');
+    });
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('hidden'));
+    return;
+  }
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('hidden', 'collapsed'));
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

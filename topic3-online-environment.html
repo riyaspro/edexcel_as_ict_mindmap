@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 3 – The Online Environment | Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c12;
+    --surface: #111420;
+    --surface2: #161b2e;
+    --border: #1e2640;
+    --accent1: #00e5ff;
+    --accent2: #ff4d6d;
+    --accent3: #7c3aed;
+    --accent4: #10b981;
+    --accent5: #f59e0b;
+    --accent6: #ec4899;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --bonus: #f59e0b;
+    --glow1: rgba(0,229,255,0.15);
+    --glow2: rgba(255,77,109,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 15px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    background: linear-gradient(180deg, rgba(0,229,255,0.06) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    color: var(--accent1);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    opacity: 0.8;
+  }
+  .header h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent1), #7c3aed, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend-dot.syllabus { background: var(--accent1); }
+  .legend-dot.bonus { background: var(--bonus); }
+  .legend-dot.comparison { background: var(--accent3); }
+
+  /* Layout */
+  .mindmap {
+    position: relative;
+    z-index: 5;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 900px) {
+    .mindmap { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 580px) {
+    .mindmap { grid-template-columns: 1fr; }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent1));
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px var(--card-accent, var(--accent1));
+  }
+  .card.wide {
+    grid-column: span 2;
+  }
+  @media (max-width: 900px) { .card.wide { grid-column: span 1; } }
+
+  .card-header {
+    padding: 1.1rem 1.3rem 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: none;
+  }
+  .card-header.is-open {
+    border-bottom: 1px solid var(--border);
+  }
+  .card-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    background: rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--card-accent, var(--accent1));
+    flex: 1;
+    letter-spacing: 0.02em;
+  }
+  .toggle-btn {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle-btn:hover { background: var(--border); color: var(--text); }
+
+  .card-body {
+    padding: 1rem 1.3rem 1.2rem;
+    display: none;
+  }
+  .card-body.open { display: block; }
+
+  /* Items */
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.83rem;
+    line-height: 1.5;
+    color: #c8d3e8;
+  }
+  .item:last-child { border-bottom: none; }
+  .item-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--card-accent, var(--accent1));
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .item strong { color: var(--text); }
+
+  /* Bonus items */
+  .bonus-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    margin: 0.3rem 0;
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #d4b483;
+  }
+  .bonus-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    background: var(--bonus);
+    color: #000;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* Comparison tables */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
+  }
+  .compare-table th {
+    padding: 0.5rem 0.7rem;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--border);
+  }
+  .compare-table th:first-child { color: var(--accent1); text-align: left; }
+  .compare-table th:last-child { color: var(--accent2); text-align: left; }
+  .compare-table th:only-child { color: var(--accent3); }
+  .compare-table td {
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #c8d3e8;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { color: rgba(0,229,255,0.85); }
+  .compare-table td:last-child { color: rgba(255,77,109,0.85); }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0.8rem 0 0.3rem;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  /* Tag chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .chip {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.03em;
+  }
+
+  /* Highlight box */
+  .highlight-box {
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.8rem;
+    color: #c4b5fd;
+    margin: 0.5rem 0;
+    line-height: 1.5;
+  }
+  .highlight-box.cyan {
+    background: rgba(0,229,255,0.07);
+    border-color: rgba(0,229,255,0.2);
+    color: #a5f3fc;
+  }
+  .highlight-box.red {
+    background: rgba(255,77,109,0.07);
+    border-color: rgba(255,77,109,0.2);
+    color: #fca5b8;
+  }
+  .highlight-box.green {
+    background: rgba(16,185,129,0.07);
+    border-color: rgba(16,185,129,0.2);
+    color: #6ee7b7;
+  }
+
+  .exam-tip {
+    background: linear-gradient(135deg, rgba(245,158,11,0.12), rgba(245,158,11,0.05));
+    border: 1px solid rgba(245,158,11,0.3);
+    border-left: 3px solid var(--bonus);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    margin: 0.5rem 0;
+    font-size: 0.8rem;
+    color: #d4b483;
+    line-height: 1.5;
+  }
+  .exam-tip-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--bonus);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+    font-weight: 700;
+  }
+
+  .open-all-btn {
+    display: block;
+    margin: 0 auto 1rem;
+    padding: 0.5rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    position: relative; z-index: 5;
+  }
+  .open-all-btn:hover { border-color: var(--accent1); color: var(--accent1); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent3); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">AS ICT · Unit 1 · Exam Reference</div>
+  <h1>Topic 3: The Online Environment</h1>
+  <p>Interactive Mind Map — click any card header to expand</p>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot syllabus"></div> Syllabus Content</div>
+    <div class="legend-item"><div class="legend-dot bonus"></div> Bonus / Current Practice</div>
+    <div class="legend-item"><div class="legend-dot comparison"></div> Comparison</div>
+  </div>
+</div>
+
+<div style="text-align:center; padding: 1.5rem 0 0; position:relative; z-index:5;">
+  <button class="open-all-btn" onclick="toggleAll()">⊞ EXPAND / COLLAPSE ALL</button>
+</div>
+
+<div class="mindmap">
+
+  <!-- 1. Internet vs WWW -->
+  <div class="card" style="--card-accent: #00e5ff;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">Internet & World Wide Web</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Key Definitions</div>
+      <div class="item"><div class="item-dot"></div><div><strong>Internet:</strong> Network of computer systems & cables connecting them</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>World Wide Web:</strong> Collection of web pages & websites viewed using the internet</div></div>
+      <div class="highlight-box cyan">The internet = infrastructure. The WWW = the web pages we see. They are NOT the same thing.</div>
+
+      <div class="section-label">Features of the WWW</div>
+      <div class="item"><div class="item-dot"></div><div><strong>Hypertext Information System</strong> – links between pages via HTML</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Cross Platform</strong> – works on computers, phones, tablets, smart TVs</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Distributed</strong> – spread across many hardware locations, reduces network traffic</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Open Standards</strong> – guidelines all technologies follow to communicate; managed by Internet Society</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Dynamic</strong> – content is regularly changed and updated</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Web 1.0</strong> – read-only; small number of creators for large audience</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Web 2.0</strong> – participative social web; users create & contribute content</div></div>
+
+      <div class="section-label">How a Web Page is Requested</div>
+      <div class="item"><div class="item-dot"></div><div>User types <strong>URL</strong> → browser contacts <strong>DNS server</strong> → DNS returns IP address → browser requests page from <strong>web server</strong> → server sends data back</div></div>
+      <div class="item"><div class="item-dot"></div><div>DNS hierarchy: local DNS → next level → top-level (root) DNS server</div></div>
+
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Web 3.0</strong> is emerging — decentralised, AI-driven, semantic web. Built on blockchain technology. Sites like decentralised apps (dApps) don't rely on a central server.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>HTTP vs HTTPS:</strong> HTTPS uses TLS/SSL encryption. The 's' confirms data in transit is encrypted. Look for HTTPS + padlock in browser.</div></div>
+    </div>
+  </div>
+
+  <!-- 2. Static vs Dynamic -->
+  <div class="card" style="--card-accent: #7c3aed;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">📄</div>
+      <div class="card-title">Static vs Dynamic Web Pages</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Static</th><th>Dynamic</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Same content for every user</td><td>Content changes per user/request</td></tr>
+          <tr><td>Written in HTML, CSS, JS</td><td>Uses PHP, ASP, AJAX</td></tr>
+          <tr><td>Easy & cheap to build</td><td>More complex to build</td></tr>
+          <tr><td>Faster to load</td><td>Requires server processing</td></tr>
+          <tr><td>Easier to cache</td><td>Personalised to user</td></tr>
+          <tr><td>Best for small sites</td><td>Best for large, regularly updated sites</td></tr>
+          <tr><td>Little server processing</td><td>May search databases for user data</td></tr>
+        </tbody>
+      </table>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Exam Tip</div>When asked about static/dynamic, always link to the number of pages and how often content changes. Small unchanged site = static. Large personalised site = dynamic.</div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div>Modern frameworks like <strong>React, Vue, Next.js</strong> blur this line — they can pre-render pages (static) but behave dynamically on the client. This is called <strong>JAMstack / SSG</strong>.</div></div>
+    </div>
+  </div>
+
+  <!-- 3. Client vs Server Side Scripting -->
+  <div class="card" style="--card-accent: #ff4d6d;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">Client-Side vs Server-Side Scripting</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead>
+          <tr><th>Client-Side</th><th>Server-Side</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Runs on user's browser</td><td>Runs on the web server</td></tr>
+          <tr><td>Used by static pages</td><td>Used by dynamic pages</td></tr>
+          <tr><td>No server interaction needed</td><td>Requires server interaction</td></tr>
+          <tr><td>Less server processing</td><td>More server processing</td></tr>
+          <tr><td>Main language: <strong>JavaScript</strong></td><td>Main language: <strong>PHP</strong></td></tr>
+          <tr><td>Source code visible to user</td><td>Source code hidden from user</td></tr>
+        </tbody>
+      </table>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div>Server-side languages have expanded: <strong>Node.js</strong> (JavaScript on server), <strong>Python (Django/Flask)</strong>, <strong>Ruby on Rails</strong> are all widely used today.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>APIs (REST/GraphQL)</strong> are now central — client-side JS fetches data from server-side APIs. This is the modern architecture for dynamic web apps.</div></div>
+    </div>
+  </div>
+
+  <!-- 4. Online Working Environments -->
+  <div class="card" style="--card-accent: #10b981;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">💼</div>
+      <div class="card-title">Online Working Environments</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="highlight-box green">An online working environment exists <strong>virtually</strong> instead of face-to-face — workers share resources and communicate using the internet.</div>
+
+      <div class="section-label">Examples</div>
+      <div class="chips">
+        <span class="chip" style="border-color:#10b981; color:#6ee7b7;">Adobe Connect</span>
+        <span class="chip" style="border-color:#10b981; color:#6ee7b7;">Google Workspace</span>
+        <span class="chip" style="border-color:#10b981; color:#6ee7b7;">Microsoft SharePoint</span>
+        <span class="chip" style="border-color:#10b981; color:#6ee7b7;">Workplace from Meta</span>
+      </div>
+
+      <div class="section-label">Advantages</div>
+      <div class="item"><div class="item-dot"></div><div><strong>Remote working</strong> – hybrid arrangements, no commuting needed</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Cost reduction</strong> – smaller offices, lower electricity costs</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Collaboration</strong> – shared documents in real-time, fewer email versions</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Meetings/training</strong> – video conferencing tools built-in, screen sharing</div></div>
+
+      <div class="section-label">Disadvantages</div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div><strong>Lack of security</strong> – home networks may lack robust security measures</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div><strong>Weaker data protection</strong> – data can be intercepted over internet; needs strong encryption</div></div>
+
+      <div class="exam-tip"><div class="exam-tip-label">📌 Exam Tip</div>Context matters — relate advantages/disadvantages to the specific scenario given. Don't give generic answers.</div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div>Post-pandemic, <strong>hybrid working</strong> is now the norm. Tools like <strong>Microsoft Teams, Slack, Zoom</strong> dominate. Many companies have moved entirely to cloud-based workflows.</div></div>
+    </div>
+  </div>
+
+  <!-- 5. Digital Footprint -->
+  <div class="card" style="--card-accent: #ec4899;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">👣</div>
+      <div class="card-title">Digital Footprint</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="highlight-box" style="background:rgba(236,72,153,0.08); border-color:rgba(236,72,153,0.25); color:#f9a8d4;">A <strong>digital footprint</strong> is a record of all of a person's activity online — websites visited, emails, social media interactions, files downloaded, data entered.</div>
+
+      <div class="section-label">Types</div>
+      <table class="compare-table">
+        <thead><tr><th>Active</th><th>Passive</th></tr></thead>
+        <tbody>
+          <tr><td>Deliberately shared data</td><td>Collected without awareness</td></tr>
+          <tr><td>Social media posts</td><td>Website visit tracking</td></tr>
+          <tr><td>Buying a product online</td><td>Location data recording</td></tr>
+          <tr><td>Sending an email</td><td>Cookies &amp; browsing history</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">Why It Matters</div>
+      <div class="item"><div class="item-dot"></div><div>Permanent record — little control once shared</div></div>
+      <div class="item"><div class="item-dot"></div><div>Future employers can search it</div></div>
+      <div class="item"><div class="item-dot"></div><div>Criminals can use it for identity theft & fraud</div></div>
+
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>GDPR (UK/EU)</strong> gives individuals the "right to be forgotten" — you can request organisations delete your personal data. Companies must document what data they hold.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div>Use <strong>private/incognito mode</strong>, <strong>VPNs</strong>, and <strong>ad blockers</strong> to reduce passive footprint. Regularly audit app permissions on your phone.</div></div>
+    </div>
+  </div>
+
+  <!-- 6. Online Communities -->
+  <div class="card" style="--card-accent: #f59e0b;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">👥</div>
+      <div class="card-title">Online Communities</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Definition</div>
+      <div class="highlight-box" style="background:rgba(245,158,11,0.07); border-color:rgba(245,158,11,0.2); color:#fcd34d;">A place that exists online where people interact, share resources, and discuss shared interests (personal or professional).</div>
+
+      <div class="section-label">Common Platforms</div>
+      <div class="chips">
+        <span class="chip" style="border-color:#f59e0b; color:#fcd34d;">Facebook</span>
+        <span class="chip" style="border-color:#f59e0b; color:#fcd34d;">Instagram</span>
+        <span class="chip" style="border-color:#f59e0b; color:#fcd34d;">Reddit</span>
+        <span class="chip" style="border-color:#f59e0b; color:#fcd34d;">TikTok</span>
+        <span class="chip" style="border-color:#f59e0b; color:#fcd34d;">Pinterest</span>
+        <span class="chip" style="border-color:#f59e0b; color:#fcd34d;">WeChat</span>
+      </div>
+
+      <div class="section-label">Why People Join</div>
+      <div class="item"><div class="item-dot"></div><div><strong>Belonging</strong> – feel connected, reduce loneliness</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Shared purpose</strong> – engaging conversations with those who share interests</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Increasing knowledge</strong> – learn from others in same profession or interest</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Global connection</strong> – connect with people worldwide</div></div>
+
+      <div class="section-label">Monetisation Methods</div>
+      <div class="item"><div class="item-dot"></div><div><strong>Targeted advertising</strong> – adverts based on shared community interest; owner charges advertisers a fee</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Pay-per-click advertising</strong> – company pays a fee each time a member clicks their ad</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Selling customer data</strong> – users agree via T&Cs; data sold to third parties (e.g. IT suppliers)</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Paid subscriptions (paywalls)</strong> – limited free access; pay for full content</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Sponsored content</strong> – companies pay to have their brand mentioned (e.g. podcast sponsors)</div></div>
+
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Influencer marketing</strong> is now a major monetisation route — individuals with large followings are paid directly by brands for product placements and reviews.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div>Platforms like <strong>Discord</strong> and <strong>Twitch</strong> have become major online community hubs, especially for gaming. Patreon enables direct creator-to-fan subscription models.</div></div>
+    </div>
+  </div>
+
+  <!-- 7. Personal Data Security Risks -->
+  <div class="card" style="--card-accent: #ff4d6d;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">🔓</div>
+      <div class="card-title">Security Risks – Personal Data Online</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Risks</div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div><strong>Viewed by third parties</strong> – low privacy settings → profile built to steal identity / commit fraud</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div><strong>Hacked & stolen</strong> – online accounts accessed for malicious purposes / crime</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div><strong>Data breach / data loss</strong> – stored without correct security methods; accessed by unauthorised person</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div><strong>Phishing</strong> – fake legitimate-looking email tricks user into giving personal details</div></div>
+
+      <div class="highlight-box red">Personal data includes: name, address, email, financial info, location. Even your full name alone allows significant information gathering.</div>
+
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Spear phishing</strong> is targeted phishing using personal details from social media to seem more convincing. <strong>Smishing</strong> = SMS phishing. <strong>Vishing</strong> = voice call phishing.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Data brokers</strong> legally collect and sell personal data profiles. Under GDPR you can request to see what they hold and demand deletion.</div></div>
+    </div>
+  </div>
+
+  <!-- 8. Security Measures -->
+  <div class="card wide" style="--card-accent: #10b981;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">🛡️</div>
+      <div class="card-title">Security Measures to Protect Data</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <table class="compare-table" style="font-size:0.79rem;">
+        <thead><tr><th style="color:var(--accent4)">Measure</th><th style="color:var(--text)">How It Works</th></tr></thead>
+        <tbody>
+          <tr><td>Strong Password</td><td>8+ chars, mix of letters/numbers/symbols, no personal info. Hard to guess or brute-force.</td></tr>
+          <tr><td>Biometric Device</td><td>Fingerprint, facial, iris, voice recognition. Unique to you — can't be stolen like a text password.</td></tr>
+          <tr><td>Encryption</td><td>Encryption key scrambles data. Only correct decryption key unlocks it. HTTPS = encrypted in transit.</td></tr>
+          <tr><td>VPN (Virtual Private Network)</td><td>Creates encrypted connection between devices. Hides traffic from ISPs and attackers.</td></tr>
+          <tr><td>Firewall</td><td>Hardware or software. Examines incoming/outgoing traffic. Blocks malware and hacking attempts.</td></tr>
+          <tr><td>Check emails & URLs</td><td>Verify sender address, check URL spelling, ensure correct site before entering data.</td></tr>
+          <tr><td>Privacy settings</td><td>Maximise privacy on social media. Prevents third parties from building data profiles on you.</td></tr>
+        </tbody>
+      </table>
+      <div class="bonus-item" style="margin-top:0.8rem;"><div class="bonus-tag">BONUS</div><div><strong>Two-Factor Authentication (2FA / MFA)</strong> adds a second verification step (e.g. SMS code, authenticator app). Now considered essential best practice alongside strong passwords.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Password managers</strong> (e.g. Bitwarden, 1Password) generate and store unique strong passwords — removes need to remember them while improving security significantly.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Zero-trust security model:</strong> Modern organisations assume no one inside or outside the network is automatically trusted — every access request is verified. Adopted widely post-pandemic.</div></div>
+    </div>
+  </div>
+
+  <!-- 9. Cloud Storage vs Cloud Computing -->
+  <div class="card" style="--card-accent: #7c3aed;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">☁️</div>
+      <div class="card-title">Cloud Storage & Cloud Computing</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <thead><tr><th>Cloud Storage</th><th>Cloud Computing</th></tr></thead>
+        <tbody>
+          <tr><td>Data stored on remote servers</td><td>Storage + software + services</td></tr>
+          <tr><td>Accessed via internet</td><td>Accessed via internet</td></tr>
+          <tr><td>e.g. Google Drive, Dropbox</td><td>e.g. Microsoft 365, iCloud</td></tr>
+          <tr><td>Stores files/data only</td><td>Runs software applications in cloud</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">Advantages of Cloud Computing</div>
+      <div class="item"><div class="item-dot"></div><div>No need to buy additional storage hardware</div></div>
+      <div class="item"><div class="item-dot"></div><div>No technical staff needed to maintain hardware</div></div>
+      <div class="item"><div class="item-dot"></div><div>Access from any device, any location</div></div>
+      <div class="item"><div class="item-dot"></div><div>Automatic backups created by provider</div></div>
+      <div class="item"><div class="item-dot"></div><div>Software updates handled by provider</div></div>
+
+      <div class="section-label">Disadvantages</div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div>Subscription fees for large storage</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div>Trust placed in provider for data safety</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div>No internet = no access to files/software</div></div>
+      <div class="item"><div class="item-dot" style="background:var(--accent2)"></div><div>Data stored in country with different privacy laws — provider may share with AI or law enforcement</div></div>
+
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>IaaS, PaaS, SaaS</strong> are three cloud service models. SaaS (e.g. Gmail, Office 365) is what most end users interact with. IaaS = rent hardware. PaaS = development platforms.</div></div>
+      <div class="bonus-item"><div class="bonus-tag">BONUS</div><div><strong>Data sovereignty</strong> is a growing issue — countries requiring data about their citizens be stored within their borders (e.g. Russia, China). Affects international businesses significantly.</div></div>
+    </div>
+  </div>
+
+  <!-- 10. Key Terms Quick Reference -->
+  <div class="card" style="--card-accent: #00e5ff;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">📚</div>
+      <div class="card-title">Key Terms Quick Reference</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="item"><div class="item-dot"></div><div><strong>URL</strong> – text-based address for a website</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>DNS</strong> – stores domain names & matching IP addresses</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Domain name</strong> – part of URL naming the web page (e.g. pearson.com)</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Web server</strong> – hardware storing and responding to web page requests</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Web browser</strong> – software used to access web pages</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Hypertext</strong> – text with links to other text/media</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>HTML</strong> – language used to build web pages</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Cache</strong> – storage for most frequently requested web pages/data</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Phishing</strong> – scam using fake legitimate-looking email to obtain personal data</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Hacking</strong> – unauthorised access to data</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Encryption</strong> – data scrambled; only correct key unlocks it</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>VPN</strong> – secure encrypted connection between devices</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Paywall</strong> – restriction requiring a fee to view content</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Monetise</strong> – earn money from an online community</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>AI</strong> – IT system that can learn, adapt, and mimic intelligent behaviour</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Cloud storage</strong> – servers providing remote data storage via internet</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Cloud computing</strong> – cloud storage + software services & applications</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Digital footprint</strong> – record of all online activity</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Active footprint</strong> – data deliberately shared online</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Passive footprint</strong> – data collected without user awareness</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Online community</strong> – place online where people with shared interests interact</div></div>
+      <div class="item"><div class="item-dot"></div><div><strong>Online working environment</strong> – virtual workplace for sharing resources & communicating</div></div>
+    </div>
+  </div>
+
+  <!-- 11. Comparisons Summary -->
+  <div class="card wide" style="--card-accent: #7c3aed;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">⚖️</div>
+      <div class="card-title">All Key Comparisons — Side by Side</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Internet vs World Wide Web</div>
+      <table class="compare-table">
+        <thead><tr><th>Internet</th><th>World Wide Web</th></tr></thead>
+        <tbody>
+          <tr><td>The infrastructure (hardware + cables)</td><td>The web pages and websites</td></tr>
+          <tr><td>Used to access & send data across the globe</td><td>All the web pages viewed using the internet</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label" style="margin-top:1rem;">Active vs Passive Digital Footprint</div>
+      <table class="compare-table">
+        <thead><tr><th>Active</th><th>Passive</th></tr></thead>
+        <tbody>
+          <tr><td>User knowingly shares it</td><td>Collected without user knowledge</td></tr>
+          <tr><td>Social media posts, purchases</td><td>Location tracking, cookies, browsing history</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label" style="margin-top:1rem;">Targeted Advertising vs Pay-Per-Click</div>
+      <table class="compare-table">
+        <thead><tr><th>Targeted Advertising</th><th>Pay-Per-Click Advertising</th></tr></thead>
+        <tbody>
+          <tr><td>Ads shown to community with shared interest</td><td>Ads displayed in community space</td></tr>
+          <tr><td>Community owner charges a fee to advertiser</td><td>Company pays fee only when member clicks ad</td></tr>
+          <tr><td>Aimed at the group's common interest</td><td>Payment triggered by user interaction</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label" style="margin-top:1rem;">Web 1.0 vs Web 2.0</div>
+      <table class="compare-table">
+        <thead><tr><th>Web 1.0</th><th>Web 2.0</th></tr></thead>
+        <tbody>
+          <tr><td>Read-only web</td><td>Participative social web</td></tr>
+          <tr><td>Small no. of creators, large audience</td><td>Large no. of users creating content</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label" style="margin-top:1rem;">Cloud Storage vs Cloud Computing</div>
+      <table class="compare-table">
+        <thead><tr><th>Cloud Storage</th><th>Cloud Computing</th></tr></thead>
+        <tbody>
+          <tr><td>Store data remotely</td><td>Store data + use software remotely</td></tr>
+          <tr><td>e.g. Google Drive</td><td>e.g. Microsoft 365, iCloud</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 12. Exam Tips Summary -->
+  <div class="card" style="--card-accent: #f59e0b;">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Exam Tips & Common Pitfalls</div>
+      <button class="toggle-btn">+</button>
+    </div>
+    <div class="card-body">
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 1</div>Internet ≠ World Wide Web. The internet is the infrastructure; WWW is the content. Know this difference — it's commonly asked.</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 2</div>For online working environments and communities, always relate your points to the context given. Generic points score fewer marks.</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 3</div>Static = same for everyone, cheap, fast. Dynamic = personalised, scalable, needs server-side processing.</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 4</div>Client-side scripting = runs in browser (JavaScript). Server-side = runs on server (PHP). User can see client-side code; cannot see server-side.</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 5</div>Phishing = fraudulent email. Hacking = unauthorised access. Know and use the exact definitions.</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 6</div>Digital footprint questions: always mention both active AND passive types, and include consequences (identity theft, employer searches).</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 7</div>Cloud computing disadvantage: data may be stored in a country with different privacy laws. This is a high-value point often overlooked.</div>
+      <div class="exam-tip"><div class="exam-tip-label">📌 Tip 8</div>Biometric passwords: emphasise that they are unique to you, part of you, cannot be stolen like text passwords, cannot be guessed — this makes them significantly more secure.</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const btn = header.querySelector('.toggle-btn');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open');
+    header.classList.toggle('is-open', !isOpen);
+    btn.textContent = isOpen ? '+' : '−';
+  }
+
+  let allOpen = false;
+  function toggleAll() {
+    allOpen = !allOpen;
+    document.querySelectorAll('.card-body').forEach(b => {
+      b.classList.toggle('open', allOpen);
+    });
+    document.querySelectorAll('.card-header').forEach(h => {
+      h.classList.toggle('is-open', allOpen);
+    });
+    document.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.textContent = allOpen ? '−' : '+';
+    });
+  }
+
+
+</script>
+</body>
+</html>

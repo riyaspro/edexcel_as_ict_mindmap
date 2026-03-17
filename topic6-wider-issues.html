@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 6 – Wider Issues | AS ICT Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: #1e2330;
+    --border2: #2a3045;
+    --text: #e8ecf5;
+    --text-dim: #7a85a0;
+    --text-muted: #4a5268;
+
+    --env: #00c896;
+    --env-dim: #00c89620;
+    --env-border: #00c89640;
+
+    --legal: #4d8fff;
+    --legal-dim: #4d8fff20;
+    --legal-border: #4d8fff40;
+
+    --moral: #b36bff;
+    --moral-dim: #b36bff20;
+    --moral-border: #b36bff40;
+
+    --wireless: #ff7b4d;
+    --wireless-dim: #ff7b4d20;
+    --wireless-border: #ff7b4d40;
+
+    --bonus: #ffd84d;
+    --bonus-dim: #ffd84d15;
+    --bonus-border: #ffd84d40;
+
+    --compare: #ff4d8f;
+    --compare-dim: #ff4d8f15;
+    --compare-border: #ff4d8f40;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .header .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border2);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    background: linear-gradient(135deg, #e8ecf5 0%, #7a85a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .subtitle {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+  .header .legend {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Central node */
+  .central-node {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .central-inner {
+    display: inline-block;
+    padding: 22px 48px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    position: relative;
+  }
+  .central-inner::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #00c896, #4d8fff, #b36bff, #ff7b4d);
+    z-index: -1;
+    opacity: 0.5;
+  }
+  .central-inner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .central-inner p {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  /* Branch layout - 2-column grid */
+  .branches {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .branch-full {
+    grid-column: 1 / -1;
+  }
+  @media (max-width: 900px) {
+    .branches { grid-template-columns: 1fr; }
+    .branch-full { grid-column: 1; }
+  }
+
+  /* Branch card */
+  .branch {
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    overflow: visible;
+    transition: border-color 0.2s;
+  }
+  .branch:hover { border-color: var(--border2); }
+
+  .branch-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+    border-radius: 3px;
+    transition: background 0.15s;
+    position: relative;
+  }
+  .branch-header:hover { background: var(--surface2); }
+
+  .branch-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .branch-title {
+    flex: 1;
+  }
+  .branch-title h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .branch-title span {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .branch-count {
+    font-size: 10px;
+    color: var(--text-muted);
+    border: 1px solid var(--border2);
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-right: 8px;
+  }
+  .chevron {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .chevron svg { display: block; }
+  .branch.open .chevron { transform: rotate(180deg); }
+
+  .branch-body {
+    display: none;
+    padding: 0 20px 20px;
+    background: var(--surface);
+  }
+  .branch.open .branch-body { display: block; }
+
+  /* Accent left borders */
+  .branch-env { border-left: 3px solid var(--env); }
+  .branch-legal { border-left: 3px solid var(--legal); }
+  .branch-moral { border-left: 3px solid var(--moral); }
+  .branch-wireless { border-left: 3px solid var(--wireless); }
+
+  .branch-env .branch-icon { background: var(--env-dim); color: var(--env); }
+  .branch-legal .branch-icon { background: var(--legal-dim); color: var(--legal); }
+  .branch-moral .branch-icon { background: var(--moral-dim); color: var(--moral); }
+  .branch-wireless .branch-icon { background: var(--wireless-dim); color: var(--wireless); }
+
+  .branch-env .branch-title h3 { color: var(--env); }
+  .branch-legal .branch-title h3 { color: var(--legal); }
+  .branch-moral .branch-title h3 { color: var(--moral); }
+  .branch-wireless .branch-title h3 { color: var(--wireless); }
+
+  /* Sub-sections */
+  .sub-section {
+    margin-top: 16px;
+  }
+  .sub-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Grid of cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: var(--border2); transform: translateY(-1px); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card p, .card li {
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .card ul { padding-left: 14px; }
+  .card li { margin-bottom: 3px; }
+
+  /* Tag pills */
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin: 2px 2px 0 0;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .pill-env { background: var(--env-dim); color: var(--env); border: 1px solid var(--env-border); }
+  .pill-legal { background: var(--legal-dim); color: var(--legal); border: 1px solid var(--legal-border); }
+  .pill-moral { background: var(--moral-dim); color: var(--moral); border: 1px solid var(--moral-border); }
+  .pill-wireless { background: var(--wireless-dim); color: var(--wireless); border: 1px solid var(--wireless-border); }
+  .pill-bonus { background: var(--bonus-dim); color: var(--bonus); border: 1px solid var(--bonus-border); }
+
+  /* Bonus tips */
+  .bonus-block {
+    background: var(--bonus-dim);
+    border: 1px solid var(--bonus-border);
+    border-radius: 4px;
+    padding: 12px 14px;
+    margin-top: 10px;
+  }
+  .bonus-block .bonus-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .bonus-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--bonus);
+    color: #0a0c10;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .bonus-note {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  .bonus-block p, .bonus-block li {
+    font-size: 11px;
+    color: #d4b84a;
+    line-height: 1.65;
+  }
+  .bonus-block ul { padding-left: 14px; }
+  .bonus-block li { margin-bottom: 4px; }
+
+  /* Comparison table */
+  .compare-block {
+    background: var(--compare-dim);
+    border: 1px solid var(--compare-border);
+    border-radius: 4px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .compare-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .compare-badge {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--compare);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 2px;
+  }
+  .compare-label {
+    font-size: 11px;
+    color: var(--compare);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+  }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+  .compare-table th {
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .compare-table tr:nth-child(even) td { background: #ffffff05; }
+  .compare-table .aspect { color: var(--compare); font-weight: 600; font-size: 10px; letter-spacing: 0.5px; }
+
+  /* Impact table inside env section */
+  .impact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  .impact-table th {
+    background: var(--surface2);
+    color: var(--text-dim);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  .impact-table td {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .impact-table .neg { color: #ff6b6b; font-weight: 600; }
+  .impact-table .pos { color: var(--env); font-weight: 600; }
+  .impact-table tr:nth-child(even) td { background: #ffffff04; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 16px 0;
+  }
+
+  /* Inline list items */
+  .point-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 8px;
+  }
+  .point-list li {
+    font-size: 11px;
+    color: var(--text-dim);
+    padding: 5px 0 5px 18px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    line-height: 1.55;
+  }
+  .point-list li:last-child { border-bottom: none; }
+  .point-list li::before {
+    content: '›';
+    position: absolute;
+    left: 4px;
+    color: var(--text-muted);
+  }
+
+  /* Section nested header */
+  .nest-header {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 16px 0 8px;
+    padding-left: 8px;
+    border-left: 2px solid var(--border2);
+  }
+
+  /* Collapse all toggle */
+  .controls {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+  .ctrl-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--surface2);
+    color: var(--text-dim);
+    border: 1px solid var(--border2);
+    padding: 6px 14px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover { background: var(--border2); color: var(--text); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .compare-table, .impact-table { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="tag">Pearson AS ICT · Unit 1</div>
+    <h1>Topic 6: Wider Issues</h1>
+    <p class="subtitle">Interactive Exam Reference Mind Map · Click any branch to expand</p>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--env)"></div>Environmental Impact</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--legal)"></div>Legal Issues</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--moral)"></div>Moral &amp; Ethical Issues</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wireless)"></div>Wireless Access</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--bonus)"></div>Bonus Tips (Not in Syllabus)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--compare)"></div>Comparisons</div>
+    </div>
+  </div>
+
+  <!-- Central Node -->
+  <div class="central-node">
+    <div class="central-inner">
+      <h2>WIDER ISSUES IN ICT</h2>
+      <p>4 Major Branches · Expand to explore</p>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="ctrl-btn" onclick="expandAll()">Expand All</button>
+    <button class="ctrl-btn" onclick="collapseAll()">Collapse All</button>
+  </div>
+
+  <!-- BRANCHES -->
+  <div class="branches">
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BRANCH 1: Environmental Impact -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="branch branch-env" id="b1">
+      <div class="branch-header" onclick="toggle('b1')">
+        <div class="branch-icon">🌿</div>
+        <div class="branch-title">
+          <h3>Environmental Impact of Technology</h3>
+          <span>Creating · Using · Disposing</span>
+        </div>
+        <span class="branch-count">3 sub-sections</span>
+        <div class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="branch-body">
+
+        <!-- 1A: Creating Technology -->
+        <div class="sub-section">
+          <div class="sub-label">1A · Negative Impacts of Creating Technology</div>
+          <table class="impact-table">
+            <tr><th style="width:22%">Impact</th><th>Description</th></tr>
+            <tr><td class="neg">Disrupting Nature</td><td>Factories built on natural habitats destroy ecosystems. Wildflowers cleared → fewer bees → major food chain impact. Animals lose their homes.</td></tr>
+            <tr><td class="neg">Consuming Resources</td><td>Computers, smartphones, tablets contain precious metals: gold, silver, platinum, palladium, copper. These are limited and can leak into water/soil during manufacture and disposal, causing health hazards.</td></tr>
+            <tr><td class="neg">Pollution</td><td>Manufacturing releases air, water and noise pollution. Carbon emissions from fossil fuels contribute to global warming. Noise stress affects nearby people and animals.</td></tr>
+            <tr><td class="neg">Waste</td><td>Plastic waste from cutting casings. Sometimes recycled; otherwise sent to landfill where it takes years to decompose and leaks toxic chemicals into the ground.</td></tr>
+          </table>
+          <div class="nest-header">Positive Impact of Creating Technology</div>
+          <ul class="point-list">
+            <li>Technologies created can then be used to monitor the environment and use resources more efficiently.</li>
+          </ul>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 1B: Using Technology -->
+        <div class="sub-section">
+          <div class="sub-label">1B · Positive Effects of Using Technology on Environment</div>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--env)">Monitor Dangerous Environments</div>
+              <p>Technology used to monitor hazardous factories, nuclear reactors, volcanoes. Can automate safety systems (alarms, shut-off valves) where it's unsafe for humans.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--env)">Smart Homes</div>
+              <p>Remotely controlled devices. Smart meters monitor electricity usage and heating/AC systems daily. Reduces waste of precious energy-generating resources.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--env)">Smart Cities</div>
+              <p>Uses technology, AI and machine learning to: auto-switch streetlights, filter public transport, open extra lanes at busy times → reduce carbon emissions and traffic jams.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--env)">Renewable Energy</div>
+              <p>Tech enables solar, wind and hydro power → fewer harmful effects as less need to burn fossil fuels (coal/oil) for electricity generation.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--env)">Reduced Physical Consumption</div>
+              <p>Streaming music/movies removes need for CDs/DVDs (plastic). Online meetings remove need to drive/fly → less fuel, less plastic, less transport carbon.</p>
+            </div>
+          </div>
+
+          <div class="nest-header">Negative Effects of Using Technology on Environment</div>
+          <ul class="point-list">
+            <li>Technology requires electricity to operate. If from fossil fuels (coal/oil), this has a negative environmental effect.</li>
+            <li>Technology is built into cars, planes and factories — all increasing carbon emissions and contributing to global warming.</li>
+            <li>Constant push for faster/better tech wastes precious metals if products are ineffective.</li>
+            <li>Advertising drives people to upgrade devices every 1–2 years. Companies use <em>built-in obsolescence</em> making devices harder to repair → old tech goes to landfill.</li>
+            <li><strong>E-waste / toxic techno trash</strong>: Replaced tech in landfill leaks toxic materials into ground and nearby water, causing health issues.</li>
+          </ul>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Comparison: Smart Home vs Smart City -->
+        <div class="compare-block">
+          <div class="compare-title">
+            <span class="compare-badge">⇄ Compare</span>
+            <span class="compare-label">Smart Home vs Smart City</span>
+          </div>
+          <table class="compare-table">
+            <tr><th>Aspect</th><th>Smart Home</th><th>Smart City</th></tr>
+            <tr><td class="aspect">Scale</td><td>Single household</td><td>Entire city infrastructure</td></tr>
+            <tr><td class="aspect">Control</td><td>Remotely via smartphone</td><td>AI/ML + city management systems</td></tr>
+            <tr><td class="aspect">Monitors</td><td>Electricity, heating/AC</td><td>Traffic, streetlights, water, transport</td></tr>
+            <tr><td class="aspect">Benefit</td><td>Reduces personal energy waste</td><td>Reduces city-wide carbon emissions, crime</td></tr>
+            <tr><td class="aspect">Connectivity</td><td>Home network / internet</td><td>Requires city-wide wireless access</td></tr>
+          </table>
+        </div>
+
+        <!-- Bonus for Env -->
+        <div class="bonus-block">
+          <div class="bonus-header">
+            <span class="bonus-badge">★ Bonus Tips</span>
+            <span class="bonus-note">Current practice — not in syllabus, do not cite in exam answers as syllabus content</span>
+          </div>
+          <ul>
+            <li>Modern data centres are a major source of energy consumption — hyperscalers (Google, Microsoft) now publish annual sustainability reports and target 100% renewable energy.</li>
+            <li>"Right to Repair" movements are growing globally — EU has passed laws requiring spare parts availability to combat built-in obsolescence.</li>
+            <li>E-waste is now the world's fastest-growing waste stream. The UN tracks it annually via the Global E-waste Monitor.</li>
+            <li>Carbon offsetting by tech companies is increasingly scrutinised — planting trees does not equal eliminating emissions.</li>
+            <li>Smart city deployments (e.g. Singapore, Barcelona) show measurable reductions in water and energy waste — good real-world examples if asked for application scenarios.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BRANCH 2: Legal Issues -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="branch branch-legal" id="b2">
+      <div class="branch-header" onclick="toggle('b2')">
+        <div class="branch-icon">⚖️</div>
+        <div class="branch-title">
+          <h3>Legal Issues Associated with IT Systems</h3>
+          <span>Data Protection · Copyright · Computer Misuse</span>
+        </div>
+        <span class="branch-count">4 sub-sections</span>
+        <div class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="branch-body">
+
+        <!-- 2A: Data Protection -->
+        <div class="sub-section">
+          <div class="sub-label">2A · Data Protection</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;">Data protection laws govern how data is collected, stored and transmitted. Different countries have different laws — some very strict, others more relaxed.</p>
+          <div class="card-grid">
+            <div class="card" style="grid-column: span 2;">
+              <div class="card-title" style="color:var(--legal)">What Data Protection Laws Govern</div>
+              <ul>
+                <li>Protect data and rights of an individual</li>
+                <li>Regulate how data is used</li>
+                <li>Ensure data is stored securely</li>
+                <li>Only collect data that is necessary</li>
+                <li>Define who can access data stored</li>
+                <li>Ensure data is kept up to date</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--legal)">Cloud Technology Risk</div>
+              <p>A company in your country (strict laws) may store your data in another country via <strong>cloud technology</strong> where laws are less strict. This could lead to your data being stolen or used unlawfully.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 2B: Copyright & IP -->
+        <div class="sub-section">
+          <div class="sub-label">2B · Copyright &amp; Intellectual Property</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;"><strong style="color:var(--legal)">Copyright</strong> protects creators of intellectual property — giving the owner the right to copy, distribute and adapt their work.</p>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--legal)">What is Intellectual Property?</div>
+              <ul>
+                <li>Photographs, artwork, videos, films</li>
+                <li>Songs, animations, poems</li>
+                <li>Documents, websites</li>
+                <li>Video games, knitting patterns</li>
+                <li>Prototypes of an invention</li>
+                <li>Performances or plays</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--legal)">Berne Convention (1886)</div>
+              <p>International agreement between many countries. Sets legal principles to protect artistic work. Controls how owners' work can be used and who can use it — across borders.</p>
+            </div>
+          </div>
+
+          <div class="nest-header">Other Types of Intellectual Property Protection</div>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--legal)">Patent</div>
+              <p>For new inventions. Stops others from making/selling the same invention for a period of time.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--legal)">Trademark</div>
+              <p>A symbol that identifies the brand owner (e.g. Coca-Cola logo). Identifies the source of the product, not the product itself.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--legal)">Trade Secret</div>
+              <p>Non-public information that can be sold/licensed. A company's unique process can be kept secret and cannot be made common knowledge.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 2C: Computer Misuse -->
+        <div class="sub-section">
+          <div class="sub-label">2C · Computer Misuse</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;">Computer-related crime has risen greatly. Many countries have <strong>computer misuse laws</strong> to govern use of computers in crime. Challenge: laws often require proof of <em>intent</em>.</p>
+          <div class="card-grid">
+            <div class="card" style="grid-column: span 2;">
+              <div class="card-title" style="color:var(--legal)">What Computer Misuse Laws Govern</div>
+              <ul>
+                <li>Unauthorised access to information on a computer/server (hacking)</li>
+                <li>Unauthorised access with intent to commit a crime (identity theft, fraud)</li>
+                <li>Unauthorised interception of data transmitted between devices</li>
+                <li>Altering or sabotaging data on a computer/server</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:#ff6b6b">Challenge with Prosecution</div>
+              <p>Many laws require <em>intent</em> to be proven — substantial evidence needed. Accused may claim accidental discovery of the information.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Comparison: Copyright vs Patent vs Trademark -->
+        <div class="compare-block">
+          <div class="compare-title">
+            <span class="compare-badge">⇄ Compare</span>
+            <span class="compare-label">Copyright vs Patent vs Trademark vs Trade Secret</span>
+          </div>
+          <table class="compare-table">
+            <tr><th>Aspect</th><th>Copyright</th><th>Patent</th><th>Trademark</th><th>Trade Secret</th></tr>
+            <tr><td class="aspect">Protects</td><td>Creative works</td><td>New inventions</td><td>Brand identity/symbol</td><td>Confidential business info</td></tr>
+            <tr><td class="aspect">Duration</td><td>Life + years (varies)</td><td>Fixed period</td><td>Renewable</td><td>As long as kept secret</td></tr>
+            <tr><td class="aspect">Registration</td><td>Automatic</td><td>Must register</td><td>Must register</td><td>Not registered</td></tr>
+            <tr><td class="aspect">Example</td><td>A photograph</td><td>New smartphone design</td><td>Coca-Cola logo</td><td>KFC's recipe</td></tr>
+          </table>
+        </div>
+
+        <!-- Bonus for Legal -->
+        <div class="bonus-block">
+          <div class="bonus-header">
+            <span class="bonus-badge">★ Bonus Tips</span>
+            <span class="bonus-note">Current practice — not in syllabus</span>
+          </div>
+          <ul>
+            <li>GDPR (EU General Data Protection Regulation, 2018) is the most well-known data protection law globally — sets a high standard that influenced laws worldwide. Similar laws exist in the UK (UK GDPR), Sri Lanka, etc.</li>
+            <li>Under GDPR, organisations can face fines up to 4% of global annual revenue for breaches — a strong incentive to comply.</li>
+            <li>The "Right to be Forgotten" (right to erasure) is a key GDPR principle — individuals can request deletion of their data.</li>
+            <li>Creative Commons licences allow creators to share work with defined permissions — not all IP is fully restricted.</li>
+            <li>AI-generated content is currently a grey area in copyright law — who owns content created by an AI?</li>
+            <li>Ransomware attacks (a form of computer misuse) targeting hospitals and critical infrastructure have grown massively — often linked to nation-state actors.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BRANCH 3: Moral & Ethical Issues -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="branch branch-moral" id="b3">
+      <div class="branch-header" onclick="toggle('b3')">
+        <div class="branch-icon">🧭</div>
+        <div class="branch-title">
+          <h3>Moral &amp; Ethical Issues</h3>
+          <span>Privacy · Inclusion · Civil Liberties · Access · Accessibility · Expression</span>
+        </div>
+        <span class="branch-count">6 sub-sections</span>
+        <div class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="branch-body">
+
+        <p style="font-size:11px; color:var(--text-dim); margin-bottom:12px;">Morals and ethics are a code of conduct for living our lives — they can differ from person to person. Some issues are widely shared as problematic.</p>
+
+        <!-- Privacy -->
+        <div class="sub-section">
+          <div class="sub-label">3A · Privacy</div>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Location Tracking</div>
+              <p>Shopping malls may use facial recognition to track customers. Some welcome it (crime reduction); others see it as a privacy invasion.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">AI &amp; Targeted Advertising</div>
+              <p>AI collects data about user activity, location, interests to send targeted ads. Useful to some; a privacy invasion to others. Age-inappropriate content also an ethical issue.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">CCTV &amp; Consent</div>
+              <p>CCTV in major cities constantly tracks whereabouts. Much of this tracking is done <em>without consent</em> — people are not asked if they agree to being tracked.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Inclusion & Association -->
+        <div class="sub-section">
+          <div class="sub-label">3B · Inclusion &amp; Association</div>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Online Communities</div>
+              <p>The internet allows creation of online communities — generally positive. However, can be used to exclude people (unconsciously or deliberately targeting ethnic/cultural groups).</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">AI Bias &amp; Inclusivity</div>
+              <p>AI can be affected by human bias — opinions and biases of programmers and trainers are programmed into AI. This can perpetuate sexism, racism, ableism.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Extremism Risk</div>
+              <p>Some people use online communities with manipulative techniques to recruit others to dangerous/illegal activities. Highly unethical use of IT systems.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Civil Liberties -->
+        <div class="sub-section">
+          <div class="sub-label">3C · Civil Liberties</div>
+          <div class="card-grid">
+            <div class="card" style="grid-column:span 2">
+              <div class="card-title" style="color:var(--moral)">Government Censorship vs Freedom</div>
+              <p>Governments may limit what people can see via IT systems (e.g. blocking violent content). They may claim this protects citizens. However, others argue this violates basic civil liberties — a government should not censor what people can see.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Access & Digital Divide -->
+        <div class="sub-section">
+          <div class="sub-label">3D · Access &amp; Digital Divide</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;">The <strong style="color:var(--moral)">digital divide</strong> = the divide between people who have access to and can use technology/internet, and those who do not.</p>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Elderly Exclusion</div>
+              <p>Banking and transport services are moving to IT-only. Elderly people who haven't used technology may feel excluded from necessary services — seen as ethical issue.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Bandwidth Inequality</div>
+              <p>Some people have high-speed broadband and can stream HD content. Others in remote areas or developing countries lack infrastructure — excluded from services as a result.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Accessibility -->
+        <div class="sub-section">
+          <div class="sub-label">3E · Accessibility (Features for Disabilities)</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;">IT systems should be accessible to <em>everyone</em>, including those with disabilities. Not including accessibility features is an ethical issue of inclusivity.</p>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Text-to-Speech</div>
+              <p>Allows text to be read aloud for users with sight issues.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Dark Mode</div>
+              <p>Easier for users with sight issues and dyslexia to read text.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Speech Recognition</div>
+              <p>Allows users with limited mobility to control a system using their voice.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Screen Magnifier</div>
+              <p>Enlarges the screen for users with sight issues.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Larger Fonts</div>
+              <p>Makes text more readable for users with sight difficulties.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Keyboard-only Navigation</div>
+              <p>For users who find using a mouse difficult.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--moral)">Sticky Keys</div>
+              <p>Press one key at a time instead of combinations (Ctrl+Alt+Del). Helps users with mobility issues.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Expression -->
+        <div class="sub-section">
+          <div class="sub-label">3F · Expression &amp; Freedom of Speech</div>
+          <div class="card-grid">
+            <div class="card" style="grid-column:span 2">
+              <div class="card-title" style="color:var(--moral)">Freedom of Expression Online</div>
+              <p>Some believe they should freely post any content reflecting their beliefs online. Others believe harmful/offensive content is an ethical issue and should be limited. Social media platforms set regulations on content type and minimum age — trying to act ethically.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Comparison: Legal vs Moral vs Ethical -->
+        <div class="compare-block">
+          <div class="compare-title">
+            <span class="compare-badge">⇄ Compare</span>
+            <span class="compare-label">Legal vs Moral vs Ethical Issues</span>
+          </div>
+          <table class="compare-table">
+            <tr><th>Aspect</th><th>Legal Issue</th><th>Moral Issue</th><th>Ethical Issue</th></tr>
+            <tr><td class="aspect">Defined by</td><td>Laws / legislation</td><td>Personal beliefs &amp; values</td><td>Societal norms / shared standards</td></tr>
+            <tr><td class="aspect">Enforced by</td><td>Government / courts</td><td>Individual conscience</td><td>Social pressure / professional codes</td></tr>
+            <tr><td class="aspect">Varies?</td><td>By country</td><td>Person to person</td><td>By culture/society</td></tr>
+            <tr><td class="aspect">Example in IT</td><td>Computer Misuse Act</td><td>Whether to report a colleague pirating software</td><td>Should AI decisions in hiring be transparent?</td></tr>
+            <tr><td class="aspect">Consequence of breach</td><td>Prosecution / fine</td><td>Personal guilt</td><td>Reputational / professional damage</td></tr>
+          </table>
+        </div>
+
+        <!-- Comparison: Privacy vs Security -->
+        <div class="compare-block" style="margin-top:12px;">
+          <div class="compare-title">
+            <span class="compare-badge">⇄ Compare</span>
+            <span class="compare-label">Privacy vs Security (The Core Tension in ICT Ethics)</span>
+          </div>
+          <table class="compare-table">
+            <tr><th>Aspect</th><th>Privacy</th><th>Security</th></tr>
+            <tr><td class="aspect">Goal</td><td>Individual freedom from monitoring</td><td>Protection of individuals and society</td></tr>
+            <tr><td class="aspect">Technology used</td><td>Encryption, privacy settings, VPNs</td><td>CCTV, facial recognition, data tracking</td></tr>
+            <tr><td class="aspect">Who benefits?</td><td>The individual</td><td>The wider public</td></tr>
+            <tr><td class="aspect">Who may object?</td><td>Governments, law enforcement</td><td>Civil liberties advocates</td></tr>
+            <tr><td class="aspect">IT system example</td><td>End-to-end encrypted messaging</td><td>Government surveillance networks</td></tr>
+          </table>
+        </div>
+
+        <!-- Bonus -->
+        <div class="bonus-block">
+          <div class="bonus-header">
+            <span class="bonus-badge">★ Bonus Tips</span>
+            <span class="bonus-note">Current practice — not in syllabus</span>
+          </div>
+          <ul>
+            <li>The Cambridge Analytica scandal (2018) is a landmark case of personal data being used without true consent to influence elections — useful real-world example for ethics/privacy questions.</li>
+            <li>WCAG (Web Content Accessibility Guidelines) is the global standard for web accessibility — developers are increasingly legally required to follow it.</li>
+            <li>The "filter bubble" effect — algorithms showing users only content matching their existing views — is a growing ethical concern for society-wide polarisation.</li>
+            <li>AI hiring algorithms have been found to be biased (e.g. Amazon's 2018 scrapped recruiting tool that penalised women) — strong example for AI bias questions.</li>
+            <li>The digital divide is widening in some regions despite more devices — the issue is now often <em>digital literacy</em>, not just access.</li>
+            <li>For exam "evaluate ethics" questions: always include a conclusion — state your view and why, weighing both sides. Examiners look for this explicitly.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BRANCH 4: Wireless Access -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="branch branch-wireless" id="b4">
+      <div class="branch-header" onclick="toggle('b4')">
+        <div class="branch-icon">📡</div>
+        <div class="branch-title">
+          <h3>Impact of Wireless Access on a Global Scale</h3>
+          <span>Location Awareness · Smart Cities · Global Impact</span>
+        </div>
+        <span class="branch-count">3 sub-sections</span>
+        <div class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="branch-body">
+
+        <div class="sub-section">
+          <div class="sub-label">4A · Wireless Access Overview</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;">Wireless access is now available almost everywhere — businesses, cities, airports, shopping malls provide free Wi-Fi. This increases inclusivity of who can access services and information. However, it also creates legal, ethical and moral issues.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Location Awareness -->
+        <div class="sub-section">
+          <div class="sub-label">4B · Location Awareness</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;"><strong style="color:var(--wireless)">Location awareness</strong> = devices able to determine their own physical location and share it with others.</p>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--wireless)">✅ Positive: Disaster Zones</div>
+              <p>In natural disasters (earthquakes), people can show others their exact location → rescue teams can locate and save them much quicker.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--wireless)">✅ Positive: GPS Navigation</div>
+              <p>GPS relies on location awareness — helps users navigate city and rural areas. Provides directions for where they want to go.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--wireless)">✅ Positive: Corporate Security</div>
+              <p>Companies set devices to only operate in specific locations (e.g. the office). Prevents employees removing devices and using them in unauthorised ways.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:#ff6b6b">❌ Negative: Constant Tracking</div>
+              <p>Individuals are constantly tracked wherever they go. Privacy is invaded for much of the time — useful info about surroundings, but safety is at risk if malicious actors find the person's location.</p>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:#ff6b6b">❌ Negative: Global Stalking Risk</div>
+              <p>Because wireless access exists globally, a malicious person could track and find someone on a global scale — not just locally.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Smart Cities & Wireless -->
+        <div class="sub-section">
+          <div class="sub-label">4C · Smart Cities &amp; Wireless Access</div>
+          <p style="font-size:11px; color:var(--text-dim); margin-bottom:10px;">Smart cities rely heavily on wireless access — the most efficient and cost-effective way to connect millions of city devices. They collect and transmit huge amounts of real-time data.</p>
+          <div class="card-grid">
+            <div class="card">
+              <div class="card-title" style="color:var(--wireless)">Smart City Benefits</div>
+              <ul>
+                <li>Better public transportation</li>
+                <li>Improved water facilities</li>
+                <li>Improved heating facilities</li>
+                <li>Improved lighting facilities</li>
+                <li>Fewer traffic issues</li>
+                <li>Safer public spaces</li>
+                <li>Reduced crime levels</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title" style="color:var(--wireless)">How Wireless Enables This</div>
+              <p>All city devices and sensors connect wirelessly. Data is transmitted instantly. Enables real-time decisions (e.g. rerouting traffic, switching streetlights automatically, detecting crime).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Comparison: Wired vs Wireless -->
+        <div class="compare-block">
+          <div class="compare-title">
+            <span class="compare-badge">⇄ Compare</span>
+            <span class="compare-label">Wired vs Wireless Access</span>
+          </div>
+          <table class="compare-table">
+            <tr><th>Aspect</th><th>Wired Access</th><th>Wireless Access</th></tr>
+            <tr><td class="aspect">Mobility</td><td>Fixed location required</td><td>Available anywhere in range</td></tr>
+            <tr><td class="aspect">Speed</td><td>Generally faster, more stable</td><td>Can vary; susceptible to interference</td></tr>
+            <tr><td class="aspect">Security</td><td>More secure (harder to intercept)</td><td>Higher interception risk; needs encryption</td></tr>
+            <tr><td class="aspect">Cost</td><td>Higher infrastructure cost</td><td>Lower cost for large-scale deployment</td></tr>
+            <tr><td class="aspect">Smart City use</td><td>Not practical city-wide</td><td>Essential — connects millions of devices</td></tr>
+            <tr><td class="aspect">Privacy risk</td><td>Lower (device must be physically connected)</td><td>Higher — location constantly trackable</td></tr>
+          </table>
+        </div>
+
+        <!-- Bonus -->
+        <div class="bonus-block">
+          <div class="bonus-header">
+            <span class="bonus-badge">★ Bonus Tips</span>
+            <span class="bonus-note">Current practice — not in syllabus</span>
+          </div>
+          <ul>
+            <li>5G is significantly expanding wireless access capability — enabling faster, more reliable city-wide IoT (Internet of Things) deployments essential for next-generation smart cities.</li>
+            <li>AirTags (Apple) and similar Bluetooth trackers have raised global awareness of location tracking abuse — physical stalking using tiny wireless devices is now a real and documented crime.</li>
+            <li>The EU's ePrivacy Directive restricts how companies can use location data collected via wireless networks.</li>
+            <li>Smart city projects like Sidewalk Toronto were cancelled after public outcry over data privacy concerns — a strong example that public trust matters even for beneficial technology.</li>
+            <li>Wi-Fi 6 and 6E are current standards enabling higher density connections — important for smart city infrastructure where thousands of devices need simultaneous connection.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BRANCH 5: Exam Strategy & Key Terms (Bonus) -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="branch branch-full" style="border-left:3px solid var(--bonus); border-color:var(--border);" id="b5">
+      <div class="branch-header" onclick="toggle('b5')" style="background:var(--surface)">
+        <div class="branch-icon" style="background:var(--bonus-dim); color:var(--bonus);">📝</div>
+        <div class="branch-title">
+          <h3 style="color:var(--bonus)">Exam Strategy &amp; Key Terms Quick Reference</h3>
+          <span style="color:var(--text-muted)">Syllabus definitions + exam technique tips</span>
+        </div>
+        <span class="branch-count">2 sub-sections</span>
+        <div class="chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+      <div class="branch-body">
+
+        <div class="sub-section">
+          <div class="sub-label">Key Terms (Syllabus Definitions)</div>
+          <div class="card-grid">
+            <div class="card"><div class="card-title" style="color:var(--env)">Environment</div><p>The surroundings or conditions in which a person, animal or plant lives or operates.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--env)">Resources</div><p>The materials that we have available to us.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--env)">Habitat</div><p>The natural home of an animal or plant.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--env)">Landfill</div><p>A place where non-recyclable waste materials are disposed of and buried in the ground.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--env)">Pollution</div><p>The existence of a substance in the environment that has harmful effects on the environment and the things that live in it.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--env)">Smart Homes</div><p>Homes with devices that can be remotely controlled by another device, such as a smartphone.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--env)">Smart Cities</div><p>Cities that use technology, AI and machine learning to collect data, and monitor and adapt processes in the city to make them more efficient.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--legal)">Copyright</div><p>A legal form of protection applied to intellectual property — gives the owner control over what happens with the property and who can use it.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--legal)">Intellectual Property</div><p>Property that is the result of creative thinking and actions.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--legal)">Cloud Technology</div><p>Technology that includes servers that provide data storage that you can access from a remote location using the internet.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--moral)">Privacy</div><p>Having a place where you can go that your actions are not seen and monitored, and therefore cannot be judged by others.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--moral)">Civil Liberties</div><p>A person's right to basic freedoms as long as they respect other people's rights.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--moral)">Inclusion</div><p>The provision of equal access and opportunities to everyone.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--moral)">Digital Divide</div><p>The divide between people who have access to and can use technology and the internet, and those who do not.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--wireless)">Location Awareness</div><p>Devices that are able to determine their own location.</p></div>
+            <div class="card"><div class="card-title" style="color:var(--wireless)">Wireless Access</div><p>Access to the internet that does not require any cables.</p></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sub-section">
+          <div class="sub-label">Exam Technique Tips <span class="pill pill-bonus">★ Bonus</span></div>
+          <div class="bonus-block">
+            <div class="bonus-header">
+              <span class="bonus-badge">★ Exam Strategy</span>
+              <span class="bonus-note">From the book's exam tips + general ICT exam technique</span>
+            </div>
+            <ul>
+              <li><strong>Ethics evaluation questions:</strong> Always write a balanced conclusion — state your view and justify it by weighing both sides. Examiners explicitly award marks for this. (From the book's Exam Tip on p.124.)</li>
+              <li><strong>"State" questions (1-2 marks):</strong> One clear, distinct point per mark. No need to explain — just state it. E.g. "Disrupting nature" and "Pollution" are two separate points.</li>
+              <li><strong>"Explain" questions (2-4 marks):</strong> State the point + explain HOW or WHY. E.g. "Technology uses fossil fuels to generate electricity [state] which releases carbon emissions, contributing to global warming [explain]."</li>
+              <li><strong>"Discuss" questions (6 marks):</strong> Give multiple points for AND against, with explanations for each. End with a justified conclusion.</li>
+              <li><strong>Comparing concepts:</strong> Use "whereas" or "however" to contrast. E.g. "Copyright is automatic whereas a patent must be registered."</li>
+              <li><strong>Privacy vs Security:</strong> A classic discussion topic — always present both sides. Both are valid and neither is objectively correct.</li>
+              <li><strong>Real-world examples:</strong> Always try to include one (even a brief one) — it shows understanding. E.g. "For example, Coca-Cola holds the trademark for its logo."</li>
+              <li><strong>Moral vs Ethical vs Legal:</strong> Be precise. Legal = laws. Moral = personal. Ethical = societal/shared standards. Using the wrong term loses marks.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /branches -->
+
+  <p style="text-align:center; font-size:10px; color:var(--text-muted); margin-top:48px; letter-spacing:1px;">
+    Pearson AS ICT · Unit 1 · Topic 6 — Wider Issues &nbsp;|&nbsp; Mind Map Reference &nbsp;|&nbsp; ★ = Bonus Tips (not syllabus content)
+  </p>
+
+</div><!-- /container -->
+
+<script>
+  function toggle(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+  function expandAll() {
+    document.querySelectorAll('.branch').forEach(b => b.classList.add('open'));
+  }
+  function collapseAll() {
+    document.querySelectorAll('.branch').forEach(b => b.classList.remove('open'));
+  }
+</script>
+</body>
+</html>

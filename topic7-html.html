@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topic 7 – HTML Functionality | AS ICT Mind Map</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07090f;
+  --surface:#0d1117;
+  --surface2:#111827;
+  --border:#1e2d45;
+  --border2:#243450;
+  --text:#c9d6e8;
+  --text2:#7b8fa8;
+  --text3:#4a5f78;
+  --accent:#3b82f6;
+  --accent-glow:rgba(59,130,246,.15);
+  --green:#22c55e;
+  --green-dim:rgba(34,197,94,.1);
+  --amber:#f59e0b;
+  --amber-dim:rgba(245,158,11,.1);
+  --red:#ef4444;
+  --cyan:#06b6d4;
+  --violet:#8b5cf6;
+  --pink:#ec4899;
+  --bonus:#f97316;
+  --bonus-dim:rgba(249,115,22,.1);
+  --radius:10px;
+  --radius-sm:6px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* dot-grid bg */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:radial-gradient(circle,rgba(59,130,246,.06) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;z-index:0;
+}
+
+/* ══════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════ */
+.site-header{
+  position:relative;z-index:10;
+  text-align:center;
+  padding:48px 24px 36px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(59,130,246,.04) 0%,transparent 100%);
+}
+.site-header::after{
+  content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);
+  width:120px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.header-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Fira Code',monospace;font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--accent);
+  border:1px solid rgba(59,130,246,.3);padding:4px 14px;
+  border-radius:20px;background:var(--accent-glow);margin-bottom:18px;
+}
+.header-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+.site-header h1{
+  font-size:clamp(24px,4vw,44px);font-weight:800;
+  letter-spacing:-1.5px;line-height:1.1;
+  background:linear-gradient(135deg,#e2ecff 0%,#7eb8ff 50%,#3b82f6 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.header-sub{color:var(--text2);font-size:14px;margin-top:8px;font-weight:400}
+.header-controls{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  margin-top:20px;flex-wrap:wrap;
+}
+.ctrl-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'Fira Code',monospace;font-size:11px;
+  padding:7px 16px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--border2);background:var(--surface2);
+  color:var(--text2);transition:all .2s ease;letter-spacing:.5px;
+}
+.ctrl-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-glow)}
+.ctrl-btn .icon{font-size:13px}
+
+/* Legend */
+.legend{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  margin-top:14px;flex-wrap:wrap;
+}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text3)}
+.legend-dot{width:8px;height:8px;border-radius:50%}
+
+/* ══════════════════════════════════════════════
+   MAIN LAYOUT
+══════════════════════════════════════════════ */
+.main{
+  position:relative;z-index:1;
+  max-width:1400px;margin:0 auto;
+  padding:32px 20px 80px;
+}
+
+/* category group label */
+.cat-label{
+  font-family:'Fira Code',monospace;font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--text3);
+  margin:32px 0 12px;padding-left:4px;
+  display:flex;align-items:center;gap:10px;
+}
+.cat-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* grid */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+@media(max-width:1100px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}}
+
+/* ══════════════════════════════════════════════
+   CARD
+══════════════════════════════════════════════ */
+.card{
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  background:var(--surface);
+  overflow:hidden;
+  transition:border-color .25s,box-shadow .25s,transform .2s;
+}
+.card:hover{border-color:var(--border2);transform:translateY(-1px)}
+.card.open{
+  border-color:var(--card-color,var(--accent));
+  box-shadow:0 0 0 1px var(--card-color,var(--accent)),
+             0 8px 32px rgba(0,0,0,.4);
+}
+
+/* card header */
+.card-head{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 16px;cursor:pointer;
+  user-select:none;position:relative;overflow:hidden;
+}
+.card-head::before{
+  content:'';position:absolute;inset:0;
+  background:var(--card-color,var(--accent));
+  opacity:0;transition:opacity .2s;pointer-events:none;
+}
+.card:hover .card-head::before{opacity:.04}
+.card.open .card-head::before{opacity:.06}
+
+.card-icon{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  border:1px solid var(--card-color,var(--accent));
+  background:rgba(0,0,0,.3);
+  color:var(--card-color,var(--accent));
+  position:relative;z-index:1;
+}
+.card-meta{flex:1;position:relative;z-index:1;min-width:0}
+.card-num{
+  font-family:'Fira Code',monospace;font-size:9px;letter-spacing:1.5px;
+  color:var(--card-color,var(--accent));opacity:.7;text-transform:uppercase;
+}
+.card-title{
+  font-size:12.5px;font-weight:700;
+  color:var(--card-color,var(--accent));
+  line-height:1.25;margin-top:1px;
+}
+.card-toggle{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  border:1px solid var(--card-color,var(--accent));
+  color:var(--card-color,var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;line-height:1;
+  position:relative;z-index:1;
+  transition:transform .3s ease,opacity .2s;
+  opacity:.6;
+}
+.card.open .card-toggle{transform:rotate(45deg);opacity:1}
+
+/* card body */
+.card-body{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s cubic-bezier(.4,0,.2,1);
+  border-top:0px solid var(--border);
+}
+.card.open .card-body{
+  max-height:4000px;
+  border-top:1px solid var(--border);
+}
+.card-inner{padding:16px}
+
+/* ══════════════════════════════════════════════
+   CONTENT COMPONENTS
+══════════════════════════════════════════════ */
+.section{margin-bottom:16px}
+.section:last-child{margin-bottom:0}
+
+.sec-title{
+  font-family:'Fira Code',monospace;font-size:9.5px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--card-color,var(--accent));
+  display:flex;align-items:center;gap:7px;
+  margin-bottom:8px;
+}
+.sec-title::before{
+  content:'';width:3px;height:3px;border-radius:50%;
+  background:var(--card-color,var(--accent));flex-shrink:0;
+}
+
+.items{display:flex;flex-direction:column;gap:3px;padding-left:0}
+.item{
+  font-size:12px;color:#8fa8c0;line-height:1.6;
+  padding:4px 10px 4px 10px;
+  border-left:2px solid rgba(255,255,255,.05);
+  display:flex;flex-direction:column;gap:2px;
+}
+.item b,.item strong{color:#c9d6e8;font-weight:600}
+.item em{font-style:normal;color:var(--card-color,var(--accent));opacity:.9}
+
+.divider{height:1px;background:var(--border);margin:12px 0}
+
+/* code block */
+.code{
+  background:#050810;
+  border:1px solid #0f1929;
+  border-radius:var(--radius-sm);
+  padding:10px 12px;
+  font-family:'Fira Code',monospace;
+  font-size:10px;color:#5dde8a;
+  margin-top:5px;overflow-x:auto;
+  white-space:pre;line-height:1.8;
+}
+.code .t{color:#60a5fa}.code .a{color:#fbbf24}.code .v{color:#34d399}.code .c{color:#334e68}
+
+/* comparison table */
+.cmp-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px}
+.cmp-table th{
+  background:rgba(255,255,255,.03);padding:6px 10px;
+  font-family:'Fira Code',monospace;font-size:9px;
+  color:var(--text3);border:1px solid var(--border);text-align:left;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.cmp-table td{
+  padding:5px 10px;border:1px solid var(--border);
+  color:#7b8fa8;vertical-align:top;font-size:11px;line-height:1.5;
+}
+.cmp-table td b{color:#c9d6e8}
+.cmp-table tr:hover td{background:rgba(255,255,255,.015)}
+
+/* tag pills */
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pill{
+  font-family:'Fira Code',monospace;font-size:9px;
+  padding:3px 8px;border-radius:4px;
+  border:1px solid var(--card-color,var(--accent));
+  color:var(--card-color,var(--accent));
+  background:rgba(0,0,0,.4);
+}
+
+/* comparison callout */
+.vs-box{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;
+}
+.vs-side{
+  border-radius:var(--radius-sm);padding:10px 12px;
+  border:1px solid var(--border);background:rgba(0,0,0,.2);
+}
+.vs-label{
+  font-family:'Fira Code',monospace;font-size:9px;font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:6px;padding-bottom:5px;
+  border-bottom:1px solid var(--border);
+}
+.vs-content{font-size:11px;color:#7b8fa8;line-height:1.6}
+.vs-content b{color:#c9d6e8}
+
+/* syllabus note */
+.note{
+  border-radius:var(--radius-sm);padding:8px 12px;
+  font-size:11px;line-height:1.6;margin-top:8px;
+  border-left:3px solid;
+}
+.note-exam{
+  background:rgba(245,158,11,.07);border-color:var(--amber);
+  color:#c4974a;
+}
+.note-exam::before{
+  content:'★ EXAM TIP  ';
+  font-family:'Fira Code',monospace;font-size:9px;font-weight:600;
+  color:var(--amber);letter-spacing:1px;
+}
+
+/* BONUS TIP – clearly separated */
+.bonus-tip{
+  background:var(--bonus-dim);
+  border:1px dashed rgba(249,115,22,.4);
+  border-radius:var(--radius-sm);
+  padding:9px 12px;margin-top:8px;
+  font-size:11px;line-height:1.6;color:#c4844a;
+}
+.bonus-tip-label{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:'Fira Code',monospace;font-size:9px;font-weight:700;
+  color:var(--bonus);letter-spacing:1px;text-transform:uppercase;
+  background:rgba(249,115,22,.15);
+  border:1px solid rgba(249,115,22,.3);
+  border-radius:3px;padding:2px 7px;margin-bottom:5px;
+}
+.bonus-tip-label::before{content:'⚡'}
+
+/* checklist */
+.checklist{display:flex;flex-direction:column;gap:4px}
+.check-item{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:12px;color:#8fa8c0;line-height:1.5;
+}
+.check-item::before{
+  content:'✓';
+  font-family:'Fira Code',monospace;font-size:10px;
+  color:var(--green);flex-shrink:0;margin-top:2px;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════════ */
+@keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.card{animation:fadeUp .5s ease both}
+.card:nth-child(1){animation-delay:.03s}
+.card:nth-child(2){animation-delay:.06s}
+.card:nth-child(3){animation-delay:.09s}
+.card:nth-child(4){animation-delay:.12s}
+.card:nth-child(5){animation-delay:.15s}
+.card:nth-child(6){animation-delay:.18s}
+.card:nth-child(7){animation-delay:.21s}
+.card:nth-child(8){animation-delay:.24s}
+.card:nth-child(9){animation-delay:.27s}
+.card:nth-child(10){animation-delay:.30s}
+.card:nth-child(11){animation-delay:.33s}
+.card:nth-child(12){animation-delay:.36s}
+.card:nth-child(13){animation-delay:.39s}
+.card:nth-child(14){animation-delay:.42s}
+.card:nth-child(15){animation-delay:.45s}
+.card:nth-child(16){animation-delay:.48s}
+
+/* footer */
+.footer{
+  text-align:center;padding:20px;
+  font-family:'Fira Code',monospace;font-size:10px;
+  color:var(--text3);letter-spacing:1px;
+  border-top:1px solid var(--border);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="site-header">
+  <div class="header-badge">Unit 2 · Topic 7 · AS ICT · Pearson</div>
+  <h1>HTML Functionality<br>Mind Map</h1>
+  <p class="header-sub">Click any card to expand · All sections collapsed by default · Includes exam tips &amp; bonus tips</p>
+  <div class="header-controls">
+    <button class="ctrl-btn" onclick="expandAll()"><span class="icon">⊞</span> Expand All</button>
+    <button class="ctrl-btn" onclick="collapseAll()"><span class="icon">⊟</span> Collapse All</button>
+  </div>
+  <div class="legend" style="margin-top:16px">
+    <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>Core Syllabus</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>★ Exam Tip</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f97316;border:1px dashed"></div>⚡ Bonus Tip (current practice)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Comparison / Contrast</div>
+  </div>
+</header>
+
+<main class="main">
+
+<!-- ══════════ CATEGORY: FOUNDATIONS ══════════ -->
+<div class="cat-label">Foundations</div>
+<div class="cards-grid">
+
+  <!-- 01 Document Structure -->
+  <div class="card" style="--card-color:#60a5fa" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">⟨/⟩</div>
+      <div class="card-meta">
+        <div class="card-num">01</div>
+        <div class="card-title">HTML Document Structure</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">DOCTYPE & Root</div><div class="items">
+        <div class="item"><b>&lt;!DOCTYPE html&gt;</b> — must be the very first line; tells browser this is HTML5</div>
+        <div class="item"><b>&lt;html lang="en"&gt;</b> — root element; <em>lang</em> declares page language (IANA registry)</div>
+        <div class="item">Browsers may render HTML differently — always test across browsers</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Two Main Sections</div>
+        <div class="vs-box">
+          <div class="vs-side">
+            <div class="vs-label" style="color:#60a5fa">&lt;head&gt;</div>
+            <div class="vs-content">Metadata, title, scripts, styles, links — <b>not visible</b> to user</div>
+          </div>
+          <div class="vs-side">
+            <div class="vs-label" style="color:#34d399">&lt;body&gt;</div>
+            <div class="vs-content">All <b>visible page content</b> — text, images, forms, media</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Elements & Tags</div><div class="items">
+        <div class="item"><b>Element</b> = opening tag + content + closing tag</div>
+        <div class="item">Closing tag has forward slash: <em>&lt;/tagname&gt;</em></div>
+        <div class="item">Elements are <b>nested</b> — root element is <em>&lt;html&gt;</em></div>
+        <div class="item"><b>Void / self-closing</b> elements have no closing tag: <em>&lt;br&gt; &lt;hr&gt; &lt;meta&gt; &lt;img&gt; &lt;input&gt; &lt;link&gt;</em></div>
+      </div></div>
+
+      <div class="note note-exam">Identify errors in HTML code — missing closing tags &amp; wrong DOCTYPE are common exam questions.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>HTML files are saved with <b>.html</b> extension. Use a code editor like VS Code (modern equivalent of Notepad++) for syntax highlighting, auto-close tags and live preview — far more efficient than plain text editors.</div>
+    </div></div>
+  </div>
+
+  <!-- 02 Head Element & Metadata -->
+  <div class="card" style="--card-color:#a78bfa" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">🗂</div>
+      <div class="card-meta">
+        <div class="card-num">02</div>
+        <div class="card-title">Head Element &amp; Metadata</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Head Contents</div><div class="items">
+        <div class="item"><b>&lt;title&gt;</b> — shown in browser tab, bookmarks &amp; search engine results</div>
+        <div class="item"><b>&lt;script&gt;</b> — JavaScript; starts with &lt;script&gt; ends with &lt;/script&gt;</div>
+        <div class="item"><b>&lt;style&gt;</b> — inline CSS rules</div>
+        <div class="item"><b>&lt;link&gt;</b> — external CSS or JS files (separate style sheet)</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">&lt;meta&gt; Tags — All Key Types</div>
+        <table class="cmp-table">
+          <tr><th>Attribute</th><th>Purpose</th></tr>
+          <tr><td><b>charset="UTF-8"</b></td><td>Character encoding — UTF-8 covers almost all languages</td></tr>
+          <tr><td><b>name="keywords"</b></td><td>Key words for search engine indexing</td></tr>
+          <tr><td><b>name="description"</b></td><td>Short description shown in search snippets — make it engaging</td></tr>
+          <tr><td><b>name="viewport"</b></td><td>Controls page scaling on mobile devices</td></tr>
+          <tr><td><b>http-equiv="refresh"</b></td><td>Auto-reloads page after N seconds (e.g. stock prices)</td></tr>
+        </table>
+        <div class="code"><span class="t">&lt;meta</span> <span class="a">name=</span><span class="v">"viewport"</span>
+     <span class="a">content=</span><span class="v">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span></div>
+      </div>
+
+      <div class="note note-exam">Explain the PURPOSE of each meta tag — e.g. "viewport ensures page width matches device screen for responsive display."</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>Modern SEO: <b>description</b> should be 150–160 chars. The <b>keywords</b> meta tag is now largely ignored by Google but still in the syllabus. <b>Open Graph</b> meta tags (og:title, og:image) are used for social media previews — not on syllabus but widely used.</div>
+    </div></div>
+  </div>
+
+  <!-- 03 Attributes -->
+  <div class="card" style="--card-color:#34d399" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">⚙</div>
+      <div class="card-meta">
+        <div class="card-num">03</div>
+        <div class="card-title">Attributes &amp; Global Attributes</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Attribute Format Rules</div><div class="items">
+        <div class="item">Always inside the <b>opening tag</b> — format: <em>name="value"</em></div>
+        <div class="item">Most attributes are <b>name and value pairs</b></div>
+        <div class="item">Use <b>double quotes</b> for values (single quotes allowed but use double for consistency)</div>
+        <div class="item"><b>Boolean attributes</b> — just write the name, no value: <em>&lt;div hidden&gt;</em> NOT hidden="true"</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Global Attributes (any element)</div>
+        <table class="cmp-table">
+          <tr><th>Attribute</th><th>Purpose</th></tr>
+          <tr><td><b>class</b></td><td>Links to CSS style rules — multiple elements can share</td></tr>
+          <tr><td><b>id</b></td><td>Unique identifier — used by JS &amp; bookmark links</td></tr>
+          <tr><td><b>style</b></td><td>Inline CSS styling</td></tr>
+          <tr><td><b>accesskey</b></td><td>Keyboard shortcut (used with Alt key)</td></tr>
+          <tr><td><b>lang</b></td><td>Language of element's text content</td></tr>
+          <tr><td><b>tabindex</b></td><td>Controls tab navigation order on page</td></tr>
+          <tr><td><b>data-*</b></td><td>Custom data stored in element; accessible by JavaScript</td></tr>
+          <tr><td><b>hidden</b></td><td>Hides element from display; revealed by JS</td></tr>
+        </table>
+        <div class="code"><span class="t">&lt;li</span> <span class="a">data-details=</span><span class="v">"A citrus fruit"</span><span class="t">&gt;</span>Orange<span class="t">&lt;/li&gt;</span></div>
+      </div>
+
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div><b>data-*</b> attributes are heavily used in modern JavaScript frameworks. The <b>id</b> attribute must be unique across the entire page — browsers won't error but JS/CSS behaviour becomes unpredictable if duplicated.</div>
+    </div></div>
+  </div>
+
+  <!-- 04 Syntax Rules -->
+  <div class="card" style="--card-color:#fbbf24" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">✓</div>
+      <div class="card-meta">
+        <div class="card-num">04</div>
+        <div class="card-title">HTML Syntax Rules</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Good Practice Rules</div><div class="items">
+        <div class="item">Write all element names, attributes &amp; values in <b>lowercase</b></div>
+        <div class="item"><b>Indent</b> nested elements — makes code readable, shows nesting clearly</div>
+        <div class="item">Use <b>double quotes</b> around all attribute values consistently</div>
+        <div class="item">Boolean attributes: omit the value — just write the name</div>
+        <div class="item">Self-closing tags: omit the closing / — write <em>&lt;img&gt;</em> not &lt;img/&gt;</div>
+        <div class="item">Always close non-void tags — omitting <em>&lt;/div&gt;</em> causes unpredictable rendering</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Void Tags (no closing tag needed)</div>
+        <div class="pills">
+          <span class="pill">&lt;br&gt;</span><span class="pill">&lt;hr&gt;</span>
+          <span class="pill">&lt;meta&gt;</span><span class="pill">&lt;img&gt;</span>
+          <span class="pill">&lt;input&gt;</span><span class="pill">&lt;link&gt;</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Why Rules Matter</div><div class="items">
+        <div class="item">HTML is <b>not case sensitive</b> but consistency is essential</div>
+        <div class="item">Browser rendering varies — following rules ensures consistent display</div>
+        <div class="item">Easier to debug, maintain and hand to another developer</div>
+      </div></div>
+
+      <div class="note note-exam">Exam question: "What rules should you follow when writing HTML?" — name at least 3: lowercase, indentation, double quotes, close all tags.</div>
+    </div></div>
+  </div>
+
+</div><!-- end grid -->
+
+<!-- ══════════ CATEGORY: STRUCTURE & MARKUP ══════════ -->
+<div class="cat-label">Structure &amp; Markup</div>
+<div class="cards-grid">
+
+  <!-- 05 Semantic Markup -->
+  <div class="card" style="--card-color:#c084fc" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">🔖</div>
+      <div class="card-meta">
+        <div class="card-num">05</div>
+        <div class="card-title">Structural &amp; Semantic Markup</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Block vs Inline (Comparison)</div>
+        <div class="vs-box">
+          <div class="vs-side">
+            <div class="vs-label" style="color:#60a5fa">Block Elements</div>
+            <div class="vs-content">Always start on a <b>new line</b>. Take up <b>full browser width</b>. Examples: <b>&lt;p&gt; &lt;div&gt; &lt;h1&gt;</b></div>
+          </div>
+          <div class="vs-side">
+            <div class="vs-label" style="color:#34d399">Inline Elements</div>
+            <div class="vs-content">Sit <b>within text</b>. Take only <b>needed space</b>. Examples: <b>&lt;img&gt; &lt;a&gt; &lt;em&gt; &lt;strong&gt;</b></div>
+          </div>
+        </div>
+        <div class="items" style="margin-top:8px">
+          <div class="item">Block can <b>contain</b> inline elements</div>
+          <div class="item">Inline elements <b>cannot contain</b> block elements</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">6 Content Models</div>
+        <table class="cmp-table">
+          <tr><th>Model</th><th>Purpose</th><th>Key Tags</th></tr>
+          <tr><td><b>Flow</b></td><td>Standard block layout — body of document</td><td>&lt;div&gt; &lt;form&gt; &lt;p&gt; &lt;table&gt;</td></tr>
+          <tr><td><b>Sectioning</b></td><td>Identifies sections of related content</td><td>&lt;article&gt; &lt;section&gt; &lt;aside&gt; &lt;header&gt; &lt;footer&gt;</td></tr>
+          <tr><td><b>Heading</b></td><td>Hierarchy of headings</td><td>&lt;h1&gt; to &lt;h6&gt;</td></tr>
+          <tr><td><b>Phrasing</b></td><td>Paragraph text &amp; associated markup</td><td>&lt;br&gt; &lt;strong&gt; &lt;em&gt;</td></tr>
+          <tr><td><b>Embedded</b></td><td>Embeds external resources</td><td>&lt;audio&gt; &lt;video&gt; &lt;img&gt; &lt;iframe&gt;</td></tr>
+          <tr><td><b>Interactive</b></td><td>User interaction controls</td><td>&lt;input&gt; &lt;select&gt; &lt;textarea&gt; &lt;button&gt;</td></tr>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Semantic Elements</div><div class="items">
+        <div class="item"><b>&lt;article&gt;</b> — self-contained content (blog post, news article)</div>
+        <div class="item"><b>&lt;section&gt;</b> — group of related content (intro, summary)</div>
+        <div class="item"><b>&lt;header&gt;</b> — introductory content / title for article or page</div>
+        <div class="item"><b>&lt;aside&gt;</b> — non-essential complementary content (sidebar)</div>
+        <div class="item"><b>&lt;footer&gt;</b> — contact info, links at bottom of page</div>
+        <div class="item"><b>&lt;hr&gt;</b> — thematic break; renders as horizontal line</div>
+        <div class="item"><b>&lt;div&gt;</b> — generic non-semantic container; groups related content</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Why Use Semantic Markup?</div><div class="items">
+        <div class="item"><b>Accessibility</b> — screen readers use semantic tags to navigate for visually impaired users</div>
+        <div class="item"><b>SEO</b> — search engine crawlers understand content structure → higher rankings</div>
+        <div class="item"><b>Readability</b> — other developers understand code purpose immediately</div>
+      </div></div>
+
+      <div class="note note-exam">Name TWO benefits of semantic markup: accessibility + SEO. Know all 6 content model names.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>In modern HTML5 practice, <b>&lt;main&gt;</b> is also a key semantic element (one per page, wraps primary content) — not in syllabus but widely used. The <b>&lt;nav&gt;</b> element defines navigation links. Both improve screen reader experience significantly.</div>
+    </div></div>
+  </div>
+
+  <!-- 06 Headings & Text -->
+  <div class="card" style="--card-color:#38bdf8" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">H₁</div>
+      <div class="card-meta">
+        <div class="card-num">06</div>
+        <div class="card-title">Headings &amp; Text Formatting</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Heading Hierarchy Rules</div><div class="items">
+        <div class="item">Only <b>one &lt;h1&gt;</b> per page — main topic</div>
+        <div class="item">Do <b>NOT skip</b> levels — h1 → h3 without h2 is wrong</div>
+        <div class="item">Order by importance: h1 most → h6 least significant</div>
+        <div class="item">Logical sequence helps SEO &amp; screen reader navigation</div>
+      </div>
+      <div class="code"><span class="t">&lt;h1&gt;</span>Main Heading<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;h2&gt;</span>Sub-heading<span class="t">&lt;/h2&gt;</span>
+    <span class="t">&lt;h3&gt;</span>Sub-sub-heading<span class="t">&lt;/h3&gt;</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Text Tags (Comparison)</div>
+        <table class="cmp-table">
+          <tr><th>Tag</th><th>Purpose</th><th>Default Display</th></tr>
+          <tr><td><b>&lt;em&gt;</b></td><td>Emphasis on text</td><td>Italic</td></tr>
+          <tr><td><b>&lt;strong&gt;</b></td><td>Important text</td><td>Bold</td></tr>
+          <tr><td><b>&lt;u&gt;</b></td><td>Underline</td><td>Underlined (avoid — looks like link)</td></tr>
+          <tr><td><b>&lt;i&gt;</b></td><td>Italic (visual only)</td><td>Italic</td></tr>
+          <tr><td><b>&lt;p&gt;</b></td><td>Paragraph</td><td>Block + spacing above/below</td></tr>
+          <tr><td><b>&lt;br&gt;</b></td><td>Line break</td><td>New line, no spacing</td></tr>
+        </table>
+      </div>
+
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div><b>&lt;em&gt;</b> and <b>&lt;strong&gt;</b> are semantic (convey meaning); <b>&lt;i&gt;</b> and <b>&lt;b&gt;</b> are purely visual. Modern best practice prefers semantic tags. CSS can override all default styling (e.g. make &lt;em&gt; bold instead of italic).</div>
+    </div></div>
+  </div>
+
+  <!-- 07 Lists -->
+  <div class="card" style="--card-color:#f472b6" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">≡</div>
+      <div class="card-meta">
+        <div class="card-num">07</div>
+        <div class="card-title">Lists (Unordered, Ordered, Definition)</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Three List Types (Comparison)</div>
+        <div class="vs-box">
+          <div class="vs-side">
+            <div class="vs-label" style="color:#f472b6">Unordered &lt;ul&gt;</div>
+            <div class="vs-content">Bullet points; style changeable with CSS; items with <b>&lt;li&gt;</b></div>
+          </div>
+          <div class="vs-side">
+            <div class="vs-label" style="color:#60a5fa">Ordered &lt;ol&gt;</div>
+            <div class="vs-content">Numbered/lettered list; <b>type</b> &amp; <b>start</b> attrs; items with <b>&lt;li&gt;</b></div>
+          </div>
+        </div>
+        <div class="vs-side" style="margin-top:8px;border-radius:6px">
+          <div class="vs-label" style="color:#34d399">Definition &lt;dl&gt;</div>
+          <div class="vs-content"><b>&lt;dt&gt;</b> = term | <b>&lt;dd&gt;</b> = description (indented); no &lt;li&gt; tag</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Ordered List type= Attribute</div>
+        <div class="pills">
+          <span class="pill">type="1"  numbers</span>
+          <span class="pill">type="A"  uppercase</span>
+          <span class="pill">type="a"  lowercase</span>
+          <span class="pill">type="I"  Roman upper</span>
+          <span class="pill">type="i"  Roman lower</span>
+        </div>
+        <div class="code"><span class="t">&lt;ol</span> <span class="a">type=</span><span class="v">"a"</span> <span class="a">start=</span><span class="v">"2"</span><span class="t">&gt;</span>  <span class="c">← starts at b</span>
+  <span class="t">&lt;li&gt;</span>Item<span class="t">&lt;/li&gt;</span>
+<span class="t">&lt;/ol&gt;</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Nesting Lists</div><div class="items">
+        <div class="item">Place a new <em>&lt;ol&gt;</em> or <em>&lt;ul&gt;</em> <b>inside a &lt;li&gt;</b> element</div>
+        <div class="item">Inner list is indented automatically; outer list continues after</div>
+      </div></div>
+
+      <div class="note note-exam">Know all 3 list types + differences. Lowercase roman numerals = type="i". Know &lt;dt&gt; vs &lt;dd&gt;.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>CSS <b>list-style-type</b> can apply any bullet style — disc, circle, square, or even custom images. The <b>start</b> attribute works with any type value (e.g. start="3" with type="a" starts at "c").</div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════ CATEGORY: PAGE COMPONENTS ══════════ -->
+<div class="cat-label">Page Components</div>
+<div class="cards-grid">
+
+  <!-- 08 Links -->
+  <div class="card" style="--card-color:#22d3ee" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">🔗</div>
+      <div class="card-meta">
+        <div class="card-num">08</div>
+        <div class="card-title">Links &amp; Hyperlinks</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Types of Links (Comparison)</div>
+        <table class="cmp-table">
+          <tr><th>Type</th><th>href Value</th><th>Example</th></tr>
+          <tr><td><b>Internal</b></td><td>Relative path to local file</td><td>href="page2.html"</td></tr>
+          <tr><td><b>External</b></td><td>Full URL with https://</td><td>href="https://bbc.co.uk"</td></tr>
+          <tr><td><b>Email</b></td><td>mailto: prefix</td><td>href="mailto:me@email.com"</td></tr>
+          <tr><td><b>Bookmark/Anchor</b></td><td># + element id</td><td>href="#chapter4"</td></tr>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Anchor Tag &lt;a&gt; Attributes</div><div class="items">
+        <div class="item"><b>href</b> — destination URL or path (required)</div>
+        <div class="item"><b>target="_self"</b> — opens in same tab (default)</div>
+        <div class="item"><b>target="_blank"</b> — opens in new tab/window</div>
+        <div class="item"><b>title</b> — tooltip text shown on hover</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Bookmark Links</div>
+        <div class="code"><span class="c">← Create anchor target:</span>
+<span class="t">&lt;p</span> <span class="a">id=</span><span class="v">"chapter4"</span><span class="t">&gt;</span>Chapter 4 content<span class="t">&lt;/p&gt;</span>
+
+<span class="c">← Link to it:</span>
+<span class="t">&lt;a</span> <span class="a">href=</span><span class="v">"#chapter4"</span><span class="t">&gt;</span>Go to Chapter 4<span class="t">&lt;/a&gt;</span>
+
+<span class="c">← Cross-page anchor:</span>
+<span class="t">&lt;a</span> <span class="a">href=</span><span class="v">"page.html#article2"</span><span class="t">&gt;</span>Go to article<span class="t">&lt;/a&gt;</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Image as Link</div>
+        <div class="code"><span class="t">&lt;a</span> <span class="a">href=</span><span class="v">"home.html"</span> <span class="a">title=</span><span class="v">"Go to home"</span><span class="t">&gt;</span>
+  <span class="t">&lt;img</span> <span class="a">src=</span><span class="v">"logo.jpg"</span> <span class="a">alt=</span><span class="v">"Logo"</span><span class="t">&gt;</span>
+<span class="t">&lt;/a&gt;</span></div>
+      </div>
+
+      <div class="note note-exam">Internal = relative path (no domain). External = full URL with https://. Know the difference + target values.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>Always use <b>rel="noopener noreferrer"</b> with target="_blank" for security — prevents the new tab from accessing the original window object. Also important for accessibility: inform users when a link opens in a new tab.</div>
+    </div></div>
+  </div>
+
+  <!-- 09 Images -->
+  <div class="card" style="--card-color:#60a5fa" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">🖼</div>
+      <div class="card-meta">
+        <div class="card-num">09</div>
+        <div class="card-title">Images &amp; File Formats</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">img Tag &amp; Key Attributes</div>
+        <div class="code"><span class="t">&lt;img</span> <span class="a">src=</span><span class="v">"images/dog.jpg"</span>
+     <span class="a">alt=</span><span class="v">"A golden retriever dog"</span>
+     <span class="a">width=</span><span class="v">"200"</span> <span class="a">height=</span><span class="v">"auto"</span><span class="t">&gt;</span></div>
+        <div class="items" style="margin-top:8px">
+          <div class="item"><b>src</b> — file path (relative or absolute)</div>
+          <div class="item"><b>alt</b> — ALWAYS include: screen readers + text shown if image fails to load</div>
+          <div class="item"><b>width / height</b> — in pixels; set one to "auto" to preserve aspect ratio</div>
+          <div class="item">Images are <b>inline elements</b> — use &lt;div&gt; or CSS to position on own line</div>
+          <div class="item">Resolution does <b>not</b> improve when enlarged — will become pixelated</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Image File Formats (Table 7.2)</div>
+        <table class="cmp-table">
+          <tr><th>Format</th><th>Extension</th><th>Best Used For</th></tr>
+          <tr><td><b>JPEG</b></td><td>.jpg / .jpeg</td><td>Photographs — lossy compression</td></tr>
+          <tr><td><b>PNG</b></td><td>.png</td><td>Diagrams, logos, screenshots — lossless</td></tr>
+          <tr><td><b>GIF</b></td><td>.gif</td><td>Simple animations, limited colours</td></tr>
+          <tr><td><b>SVG</b></td><td>.svg</td><td>Vector diagrams — scales without quality loss</td></tr>
+          <tr><td><b>APNG</b></td><td>.apng</td><td>Animated, more colours than GIF</td></tr>
+          <tr><td><b>ICO</b></td><td>.ico</td><td>Small icons (e.g. favicon)</td></tr>
+        </table>
+      </div>
+
+      <div class="note note-exam">Alt purpose: screen readers + fallback. JPG for photos; PNG/SVG for diagrams. Enlarging = pixelated. Always set width/height to avoid layout shift.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div><b>WebP</b> is now the modern preferred format — smaller file size than JPG/PNG with similar quality; supported by all modern browsers. <b>width</b> and <b>height</b> attributes in HTML are now recommended again (even if CSS resizes them) to prevent Cumulative Layout Shift (CLS) — a key web performance metric.</div>
+    </div></div>
+  </div>
+
+  <!-- 10 Tables -->
+  <div class="card" style="--card-color:#4ade80" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">▦</div>
+      <div class="card-meta">
+        <div class="card-num">10</div>
+        <div class="card-title">Tables</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Core Table Tags</div>
+        <table class="cmp-table">
+          <tr><th>Tag</th><th>Purpose</th></tr>
+          <tr><td><b>&lt;table&gt;</b></td><td>Creates the table</td></tr>
+          <tr><td><b>&lt;tr&gt;</b></td><td>Table row</td></tr>
+          <tr><td><b>&lt;td&gt;</b></td><td>Data cell — normal content</td></tr>
+          <tr><td><b>&lt;th&gt;</b></td><td>Header cell — bold, centred, grey background</td></tr>
+          <tr><td><b>&lt;thead&gt;</b></td><td>Header section — stays visible when body scrolls</td></tr>
+          <tr><td><b>&lt;tbody&gt;</b></td><td>Main data body</td></tr>
+          <tr><td><b>&lt;tfoot&gt;</b></td><td>Footer section — totals, notes</td></tr>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Spanning Cells (Comparison)</div>
+        <div class="vs-box">
+          <div class="vs-side">
+            <div class="vs-label" style="color:#4ade80">colspan="n"</div>
+            <div class="vs-content">Merges <b>n columns</b> horizontally. Row needs fewer &lt;td&gt; elements.</div>
+          </div>
+          <div class="vs-side">
+            <div class="vs-label" style="color:#60a5fa">rowspan="n"</div>
+            <div class="vs-content">Merges <b>n rows</b> vertically. Subsequent rows need fewer cells.</div>
+          </div>
+        </div>
+        <div class="code"><span class="t">&lt;td</span> <span class="a">rowspan=</span><span class="v">"2"</span><span class="t">&gt;</span>80 marks<span class="t">&lt;/td&gt;</span>
+<span class="t">&lt;td</span> <span class="a">colspan=</span><span class="v">"3"</span><span class="t">&gt;</span>Total score is out of 160<span class="t">&lt;/td&gt;</span></div>
+      </div>
+
+      <div class="note note-exam">&lt;th&gt; is for header cells only (bold+centred auto). Table borders are default style — modify with CSS. Know colspan vs rowspan difference.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>HTML tables should only be used for <b>tabular data</b>, never for page layout (that's CSS's job). For accessibility, add <b>scope="col"</b> or <b>scope="row"</b> to &lt;th&gt; elements so screen readers can associate headers with data.</div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════ CATEGORY: FORMS ══════════ -->
+<div class="cat-label">Forms &amp; User Input</div>
+<div class="cards-grid">
+
+  <!-- 11 Forms -->
+  <div class="card" style="--card-color:#fb923c" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">📋</div>
+      <div class="card-meta">
+        <div class="card-num">11</div>
+        <div class="card-title">Forms — Structure &amp; Controls</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Form Tag &amp; Attributes</div>
+        <div class="code"><span class="t">&lt;form</span> <span class="a">action=</span><span class="v">"process.php"</span> <span class="a">method=</span><span class="v">"POST"</span><span class="t">&gt;</span>
+  <span class="c"><!-- form controls go here --></span>
+<span class="t">&lt;/form&gt;</span></div>
+        <div class="items" style="margin-top:8px">
+          <div class="item"><b>action</b> — URL/script that receives and processes the data</div>
+          <div class="item"><b>method</b> — GET or POST (see comparison below)</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Input Controls — All Types</div>
+        <table class="cmp-table">
+          <tr><th>type=</th><th>Creates</th></tr>
+          <tr><td><b>"text"</b></td><td>Single-line text box — use &lt;label&gt; for description</td></tr>
+          <tr><td><b>"radio"</b></td><td>Radio buttons — <b>only ONE</b> from same name group selectable</td></tr>
+          <tr><td><b>"checkbox"</b></td><td>Checkboxes — <b>MULTIPLE</b> can be selected</td></tr>
+          <tr><td><b>"submit"</b></td><td>Submit button — sends form to server</td></tr>
+          <tr><td><b>"button"</b></td><td>Clickable button — needs JS for action (set with value attr)</td></tr>
+          <tr><td><b>"date"</b></td><td>Date picker — ensures valid date input</td></tr>
+          <tr><td><b>"email"</b></td><td>Text box validated for @ symbol and full stop</td></tr>
+          <tr><td><b>"password"</b></td><td>Text box with characters hidden</td></tr>
+          <tr><td><b>"reset"</b></td><td>Clears entire form contents</td></tr>
+          <tr><td><b>"number"</b></td><td>Numbers only; use min= and max= attributes</td></tr>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Other Controls</div><div class="items">
+        <div class="item"><b>&lt;textarea rows="3" cols="20"&gt;</b> — multi-line text box</div>
+        <div class="item"><b>&lt;select&gt; + &lt;option&gt;</b> — drop-down list; add multiple attr for multi-select</div>
+        <div class="item"><b>&lt;label&gt;</b> — descriptive text for input; links via for= attribute matching input id=</div>
+        <div class="item"><b>&lt;fieldset&gt; + &lt;legend&gt;</b> — groups related controls in a labelled box</div>
+      </div></div>
+
+      <div class="note note-exam">Radio = ONE choice only. Checkbox = MULTIPLE choices. Know what fieldset/legend do. Know all input types in Table 7.3.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>Modern practice: always associate labels with inputs using <b>for</b> and <b>id</b> attributes for accessibility. The <b>required</b> attribute provides built-in HTML5 validation. <b>placeholder</b> adds hint text inside input fields. <b>autocomplete</b> helps browsers suggest values — all current best practices.</div>
+    </div></div>
+  </div>
+
+  <!-- 12 GET vs POST + Validation -->
+  <div class="card" style="--card-color:#e879f9" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">⇄</div>
+      <div class="card-meta">
+        <div class="card-num">12</div>
+        <div class="card-title">GET vs POST &amp; Form Validation</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">GET vs POST (Key Comparison)</div>
+        <div class="vs-box">
+          <div class="vs-side">
+            <div class="vs-label" style="color:#fbbf24">GET</div>
+            <div class="vs-content">
+              Data appended to <b>URL as parameters</b><br>
+              Visible in address bar<br>
+              <b>Not suitable</b> for sensitive data<br>
+              Can be bookmarked<br>
+              Limited data length<br>
+              Example: search queries
+            </div>
+          </div>
+          <div class="vs-side">
+            <div class="vs-label" style="color:#34d399">POST</div>
+            <div class="vs-content">
+              Data sent in <b>HTTP request body</b><br>
+              Hidden from address bar<br>
+              <b>Preferred</b> for sensitive data<br>
+              Cannot be bookmarked<br>
+              No data length limit<br>
+              Example: login, registration
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Form Validation (Comparison)</div>
+        <div class="vs-box">
+          <div class="vs-side">
+            <div class="vs-label" style="color:#60a5fa">Client-Side</div>
+            <div class="vs-content">
+              Validation done <b>in the browser</b><br>
+              Via HTML5 input types or JavaScript<br>
+              <b>Fast</b> — no server round-trip<br>
+              No extra server load<br>
+              Can be bypassed by user
+            </div>
+          </div>
+          <div class="vs-side">
+            <div class="vs-label" style="color:#f472b6">Server-Side</div>
+            <div class="vs-content">
+              Validation on <b>web server</b> (e.g. PHP)<br>
+              Required for email confirmation<br>
+              Places extra load on server<br>
+              <b>Cannot be bypassed</b> by user<br>
+              Avoid where possible
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note note-exam">POST hides data from URL — use for passwords/personal info. Know both validation types and when to use each.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>In modern web development, <b>both</b> client-side AND server-side validation are always used together — client-side for user experience speed, server-side as the security backstop since client-side can be disabled. Using only client-side validation is a security vulnerability.</div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════ CATEGORY: MEDIA ══════════ -->
+<div class="cat-label">Media &amp; Embedding</div>
+<div class="cards-grid">
+
+  <!-- 13 Audio & Video -->
+  <div class="card" style="--card-color:#818cf8" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">▶</div>
+      <div class="card-meta">
+        <div class="card-num">13</div>
+        <div class="card-title">Audio &amp; Video Embedding</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Video — &lt;video&gt; Tag</div><div class="items">
+        <div class="item"><b>Recommended formats:</b> MP4 (most supported), WebM, Ogg</div>
+        <div class="item"><b>Avoid:</b> QuickTime, AVI — won't play on all browsers</div>
+        <div class="item">Set width &amp; height for smooth playback</div>
+      </div>
+        <div class="code"><span class="t">&lt;video</span> <span class="a">width=</span><span class="v">"300"</span> <span class="a">height=</span><span class="v">"200"</span> <span class="a">controls</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src=</span><span class="v">"video.mp4"</span> <span class="a">type=</span><span class="v">"video/mp4"</span><span class="t">&gt;</span>
+<span class="t">&lt;/video&gt;</span></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Audio — &lt;audio&gt; Tag</div><div class="items">
+        <div class="item"><b>MP3</b> — widely supported audio format</div>
+        <div class="item"><b>WAV</b> — uncompressed, large file size</div>
+        <div class="item"><b>OGG</b> — not supported by Safari</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Shared Attributes (video &amp; audio)</div>
+        <table class="cmp-table">
+          <tr><th>Attribute</th><th>Effect</th></tr>
+          <tr><td><b>controls</b></td><td>Shows play/pause/volume UI to user</td></tr>
+          <tr><td><b>autoplay</b></td><td>Plays on load (not supported on all browsers)</td></tr>
+          <tr><td><b>loop</b></td><td>Repeats continuously</td></tr>
+          <tr><td><b>muted</b></td><td>Sets audio output to muted</td></tr>
+          <tr><td><b>poster</b></td><td>Video only — thumbnail image shown before play</td></tr>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Multiple Sources (Compatibility Fallback)</div>
+        <div class="code"><span class="t">&lt;audio</span> <span class="a">controls</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src=</span><span class="v">"audio.mp3"</span> <span class="a">type=</span><span class="v">"audio/mpeg"</span><span class="t">&gt;</span>
+  <span class="t">&lt;source</span> <span class="a">src=</span><span class="v">"audio.ogg"</span> <span class="a">type=</span><span class="v">"audio/ogg"</span><span class="t">&gt;</span>
+  Your browser does not support audio <span class="c">← fallback text</span>
+<span class="t">&lt;/audio&gt;</span></div>
+        <div class="items" style="margin-top:6px">
+          <div class="item">Browser uses <b>first supported format</b>; fallback text shown if none work</div>
+        </div>
+      </div>
+
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div><b>autoplay</b> is blocked by most modern browsers unless the video is also <b>muted</b> — browsers introduced this to prevent unwanted noise. For background videos, always set both autoplay and muted. The <b>preload</b> attribute ("auto", "metadata", "none") controls how much is downloaded before play.</div>
+    </div></div>
+  </div>
+
+  <!-- 14 Inline Frames -->
+  <div class="card" style="--card-color:#f87171" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">⧉</div>
+      <div class="card-meta">
+        <div class="card-num">14</div>
+        <div class="card-title">Inline Frames — &lt;iframe&gt;</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">What &amp; Why</div><div class="items">
+        <div class="item">Embeds an <b>external web page or content</b> within the current page</div>
+        <div class="item">Particularly useful for video — avoids browser format compatibility issues</div>
+        <div class="item">Can embed <b>any</b> type of web page, not just YouTube</div>
+      </div></div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Syntax &amp; Attributes</div>
+        <div class="code"><span class="t">&lt;iframe</span>
+  <span class="a">width=</span><span class="v">"400"</span>
+  <span class="a">height=</span><span class="v">"310"</span>
+  <span class="a">src=</span><span class="v">"https://www.youtube.com/embed/VIDEO_ID"</span>
+  <span class="a">title=</span><span class="v">"Video description for screen readers"</span><span class="t">&gt;</span>
+<span class="t">&lt;/iframe&gt;</span></div>
+        <div class="items" style="margin-top:8px">
+          <div class="item"><b>src</b> — must use the <em>/embed/</em> URL for YouTube (not regular watch URL)</div>
+          <div class="item"><b>width / height</b> — frame size in pixels</div>
+          <div class="item"><b>title</b> — describes content for screen readers (accessibility best practice)</div>
+          <div class="item">YouTube video ID — right-click video → "Stats for nerds" → shown at top</div>
+        </div>
+      </div>
+
+      <div class="note note-exam">Exam may ask you to write iframe code — always use /embed/ URL. Title attribute enables screen reader access.</div>
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>Modern practice: add <b>loading="lazy"</b> attribute to defer loading until the iframe is near the viewport — improves page performance. Also use <b>allow="accelerometer; autoplay; encrypted-media; gyroscope"</b> for YouTube embeds to enable full functionality. Some sites block iframe embedding via X-Frame-Options headers.</div>
+    </div></div>
+  </div>
+
+  <!-- 15 Audio/Video Formats Ref -->
+  <div class="card" style="--card-color:#34d399" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">📊</div>
+      <div class="card-meta">
+        <div class="card-num">15</div>
+        <div class="card-title">Supported Formats Reference (Table 7.4)</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Audio &amp; Video Format Support</div>
+        <table class="cmp-table">
+          <tr><th>Format</th><th>Type</th><th>Notes</th></tr>
+          <tr><td><b>MP3</b></td><td>Audio</td><td>Widely supported; recommended for audio</td></tr>
+          <tr><td><b>WAV</b></td><td>Audio</td><td>Uncompressed — large file size</td></tr>
+          <tr><td><b>OGG</b></td><td>Audio + Video</td><td><b>Not</b> supported by Safari</td></tr>
+          <tr><td><b>MP4</b></td><td>Video</td><td>Most widely supported; recommended for video</td></tr>
+          <tr><td><b>WebM</b></td><td>Video</td><td>Google's open format; good compression</td></tr>
+        </table>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Why Multiple Sources?</div><div class="items">
+        <div class="item">Different browsers support different formats</div>
+        <div class="item">Browser tries sources in order — uses <b>first compatible</b> one</div>
+        <div class="item">Fallback text shown only if <b>no format</b> is supported</div>
+        <div class="item">Best practice: MP4 first, then WebM as backup</div>
+      </div></div>
+
+      <div class="bonus-tip"><div class="bonus-tip-label">Bonus Tip</div>In 2024, <b>MP4 (H.264)</b> has essentially universal browser support — you can often get away with just MP4. <b>WebM (VP9)</b> offers better compression for the same quality. <b>AVIF</b> and <b>AV1</b> are emerging video formats with even better compression but limited older browser support.</div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════ CATEGORY: REFERENCE ══════════ -->
+<div class="cat-label">Reference &amp; Exam Prep</div>
+<div class="cards-grid">
+
+  <!-- 16 Key Terms -->
+  <div class="card" style="--card-color:#38bdf8" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">📖</div>
+      <div class="card-meta">
+        <div class="card-num">16</div>
+        <div class="card-title">Key Terms Glossary</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+      <table class="cmp-table">
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td><b>Element</b></td><td>A component/building block of an HTML document</td></tr>
+        <tr><td><b>Tag</b></td><td>Item of markup indicating the beginning and end of an HTML element</td></tr>
+        <tr><td><b>Attribute</b></td><td>Name-value pair providing extra information about an element; placed in opening tag</td></tr>
+        <tr><td><b>Metadata</b></td><td>Data about the web page — character set, keywords, viewport settings, description</td></tr>
+        <tr><td><b>Block element</b></td><td>HTML element that starts on a new line and occupies full browser width</td></tr>
+        <tr><td><b>Inline element</b></td><td>HTML element that sits alongside existing content and takes only needed space</td></tr>
+        <tr><td><b>Semantic element</b></td><td>HTML element that describes the purpose and meaning of the content it contains</td></tr>
+        <tr><td><b>Content model</b></td><td>Grouping of HTML elements that have a similar purpose or behave in a similar way</td></tr>
+        <tr><td><b>Form</b></td><td>A method of collecting user input on a web page</td></tr>
+        <tr><td><b>Checkbox</b></td><td>Form control where any of the options can be selected (multiple allowed)</td></tr>
+        <tr><td><b>Radio button</b></td><td>Form control where only one of the group of options can be selected</td></tr>
+        <tr><td><b>Viewport</b></td><td>The size of the screen that the user is viewing the web page on</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <!-- 17 HTML Template -->
+  <div class="card" style="--card-color:#4ade80" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">📄</div>
+      <div class="card-meta">
+        <div class="card-num">17</div>
+        <div class="card-title">Full HTML Boilerplate Template</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+      <div class="section"><div class="sec-title">Complete Starting Template</div>
+        <div class="code"><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang=</span><span class="v">"en"</span><span class="t">&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">charset=</span><span class="v">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">name=</span><span class="v">"viewport"</span>
+        <span class="a">content=</span><span class="v">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">name=</span><span class="v">"description"</span> <span class="a">content=</span><span class="v">"Page description here"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">name=</span><span class="v">"keywords"</span> <span class="a">content=</span><span class="v">"keyword1, keyword2"</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>Page Title<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;link</span> <span class="a">rel=</span><span class="v">"stylesheet"</span> <span class="a">href=</span><span class="v">"style.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+  <span class="t">&lt;header&gt;</span>
+    <span class="t">&lt;h1&gt;</span>Site Title<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;/header&gt;</span>
+  <span class="t">&lt;main&gt;</span>
+    <span class="t">&lt;section&gt;</span>
+      <span class="t">&lt;article&gt;</span>
+        <span class="t">&lt;h2&gt;</span>Article Heading<span class="t">&lt;/h2&gt;</span>
+        <span class="t">&lt;p&gt;</span>Content here.<span class="t">&lt;/p&gt;</span>
+      <span class="t">&lt;/article&gt;</span>
+    <span class="t">&lt;/section&gt;</span>
+    <span class="t">&lt;aside&gt;</span>Sidebar content<span class="t">&lt;/aside&gt;</span>
+  <span class="t">&lt;/main&gt;</span>
+  <span class="t">&lt;footer&gt;</span>
+    <span class="t">&lt;p&gt;</span>Contact: <span class="t">&lt;a</span> <span class="a">href=</span><span class="v">"mailto:me@email.com"</span><span class="t">&gt;</span>Email<span class="t">&lt;/a&gt;&lt;/p&gt;</span>
+  <span class="t">&lt;/footer&gt;</span>
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- 18 Exam Checklist -->
+  <div class="card" style="--card-color:#facc15" onclick="toggle(this)">
+    <div class="card-head">
+      <div class="card-icon">★</div>
+      <div class="card-meta">
+        <div class="card-num">18</div>
+        <div class="card-title">Exam Checklist &amp; Common Questions</div>
+      </div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-body"><div class="card-inner">
+
+      <div class="section"><div class="sec-title">Can You Do All of These?</div>
+        <div class="checklist">
+          <div class="check-item">Explain the purpose of DOCTYPE, &lt;head&gt;, &lt;body&gt;</div>
+          <div class="check-item">Write all five key &lt;meta&gt; tags and explain each</div>
+          <div class="check-item">Identify errors in a given HTML snippet</div>
+          <div class="check-item">Name and describe all 6 content models with examples</div>
+          <div class="check-item">Explain block vs inline with examples of each</div>
+          <div class="check-item">Write correct semantic HTML structure using article, section, header, aside, footer</div>
+          <div class="check-item">Create ordered list with lowercase roman numerals (type="i")</div>
+          <div class="check-item">Create a nested list with inner and outer lists</div>
+          <div class="check-item">Write internal, external, email and bookmark links</div>
+          <div class="check-item">Write &lt;img&gt; tag with src, alt, width, height correctly</div>
+          <div class="check-item">Choose correct image format: photos (JPG) vs diagrams (PNG/SVG)</div>
+          <div class="check-item">Build a table with thead/tbody/tfoot, colspan and rowspan</div>
+          <div class="check-item">Build a form with radio, checkbox, text, select, submit, fieldset</div>
+          <div class="check-item">Explain GET vs POST — where data goes and which is more secure</div>
+          <div class="check-item">Explain client-side vs server-side validation — advantages of each</div>
+          <div class="check-item">Write &lt;video&gt;/&lt;audio&gt; with multiple &lt;source&gt; fallbacks</div>
+          <div class="check-item">Write &lt;iframe&gt; to embed a YouTube video correctly</div>
+          <div class="check-item">Explain TWO benefits of semantic markup (accessibility + SEO)</div>
+          <div class="check-item">Explain the purpose and importance of the alt attribute</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section"><div class="sec-title">Common Exam Question Patterns</div><div class="items">
+        <div class="item"><b>"Explain the purpose of..."</b> — always mention the specific effect on browser/user</div>
+        <div class="item"><b>"Identify the error in..."</b> — check: missing tags, wrong case, missing quotes, wrong DOCTYPE</div>
+        <div class="item"><b>"Write HTML code to..."</b> — create an iframe/hyperlink/form/table</div>
+        <div class="item"><b>"State two benefits of..."</b> — semantic markup = accessibility + SEO</div>
+        <div class="item"><b>"Compare GET and POST"</b> — data location, security, bookmarkable</div>
+        <div class="item">First few exam questions usually about HTML — practice writing code from memory</div>
+      </div></div>
+
+      <div class="note note-exam">The exam paper usually starts with HTML questions — you may be asked to identify errors, write small code snippets (iframe, hyperlink, meta tag), or explain purposes.</div>
+    </div></div>
+  </div>
+
+</div>
+
+</main>
+
+<footer class="footer">
+  Topic 7 · Understanding the Functionality of HTML · Unit 2 · Pearson AS ICT · Revision Reference
+</footer>
+
+<script>
+function toggle(card){
+  card.classList.toggle('open');
+}
+function expandAll(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('open'));
+}
+function collapseAll(){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('open'));
+}
+</script>
+</body>
+</html>
